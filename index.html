@@ -2,762 +2,858 @@
 <html lang="it">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>L'Armadio - Il tuo Maggiordomo</title>
-    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Sfida dell'Alfabeto - Timer 10s</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font moderno e leggibile per giochi -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800;900&display=swap" rel="stylesheet">
     
-    <!-- FontAwesome per le icone -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
-    
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        serif: ['Playfair Display', 'serif'],
-                    },
-                    colors: {
-                        primary: '#cda434',
-                        dark: '#1a1a1a',
-                        bg: '#faf9f6'
-                    }
-                }
-            }
-        }
-    </script>
     <style>
-        .tab-content { display: none; }
-        .tab-content.active { display: block; animation: fadeIn 0.4s ease-out; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-        /* Scrollbar personalizzata */
-        ::-webkit-scrollbar { width: 6px; }
-        ::-webkit-scrollbar-track { background: transparent; }
-        ::-webkit-scrollbar-thumb { background: #e5e7eb; border-radius: 10px; }
-        ::-webkit-scrollbar-thumb:hover { background: #d1d5db; }
-        .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+        /* Stili personalizzati per estetica da gioco da tavolo moderno */
+        :root {
+            --bg-dark: #0f172a;
+            --card-bg: #1e293b;
+        }
+
+        body {
+            font-family: 'Outfit', system-ui, -apple-system, sans-serif;
+            background: radial-gradient(circle at top center, #1e293b 0%, #0f172a 65%, #020617 100%);
+            min-height: 100vh;
+            color: #f8fafc;
+            touch-action: manipulation; /* Evita doppio tap zoom su mobile */
+            -webkit-tap-highlight-color: transparent;
+            overflow-x: hidden;
+        }
+
+        /* Quadrato lettera in stile tasto fisico 3D */
+        .letter-tile {
+            position: relative;
+            aspect-ratio: 1 / 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 1rem;
+            font-weight: 800;
+            user-select: none;
+            cursor: pointer;
+            transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1),
+                        background-color 0.2s ease,
+                        box-shadow 0.15s ease,
+                        border-color 0.2s ease,
+                        color 0.2s ease;
+            /* Stato attivo / non premuto */
+            background: linear-gradient(145deg, #f8fafc, #e2e8f0);
+            color: #0f172a;
+            border: 2px solid #cbd5e1;
+            box-shadow: 0 6px 0 #94a3b8, 0 10px 15px -3px rgba(0, 0, 0, 0.35);
+        }
+
+        .letter-tile:hover:not(.pressed):not(.locked-idle) {
+            transform: translateY(-2px);
+            background: linear-gradient(145deg, #ffffff, #f1f5f9);
+            box-shadow: 0 8px 0 #94a3b8, 0 14px 20px -3px rgba(56, 189, 248, 0.25);
+            border-color: #38bdf8;
+        }
+
+        .letter-tile:active:not(.pressed) {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 #94a3b8;
+        }
+
+        /* Stato premuto: ROSSO acceso e incassato */
+        .letter-tile.pressed {
+            background: linear-gradient(145deg, #ef4444, #dc2626);
+            color: #ffffff;
+            border-color: #f87171;
+            transform: translateY(4px) scale(0.97);
+            box-shadow: 0 2px 0 #991b1b, inset 0 3px 8px rgba(0, 0, 0, 0.28), 0 0 18px rgba(239, 68, 68, 0.45);
+            cursor: default;
+            animation: popRed 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        /* Piccola spunta o effetto lucido sul quadrato rosso */
+        .letter-tile.pressed::after {
+            content: '';
+            position: absolute;
+            inset: 4px;
+            border-radius: 0.7rem;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            pointer-events: none;
+        }
+
+        /* Stato in attesa prima di premere Comincia */
+        .letter-tile.locked-idle {
+            opacity: 0.85;
+        }
+
+        @keyframes popRed {
+            0% { transform: scale(1); }
+            45% { transform: scale(1.08); }
+            100% { transform: translateY(4px) scale(0.97); }
+        }
+
+        /* Pulsanti di controllo principali in stile arcade */
+        .btn-3d {
+            transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.15s ease;
+            user-select: none;
+        }
+        .btn-3d:active:not(:disabled) {
+            transform: translateY(3px);
+        }
+
+        .btn-start {
+            background: linear-gradient(180deg, #22c55e 0%, #16a34a 100%);
+            box-shadow: 0 5px 0 #15803d, 0 10px 20px -5px rgba(34, 197, 94, 0.45);
+        }
+        .btn-start:active:not(:disabled) {
+            box-shadow: 0 2px 0 #15803d;
+        }
+
+        .btn-pause {
+            background: linear-gradient(180deg, #3b82f6 0%, #2563eb 100%);
+            box-shadow: 0 5px 0 #1d4ed8, 0 10px 20px -5px rgba(59, 130, 246, 0.45);
+        }
+        .btn-pause:active:not(:disabled) {
+            box-shadow: 0 2px 0 #1d4ed8;
+        }
+
+        .btn-reset {
+            background: linear-gradient(180deg, #f59e0b 0%, #d97706 100%);
+            box-shadow: 0 5px 0 #b45309, 0 10px 20px -5px rgba(245, 158, 11, 0.35);
+        }
+        .btn-reset:active:not(:disabled) {
+            box-shadow: 0 2px 0 #b45309;
+        }
+
+        /* Animazione urgenza ultimi 3 secondi */
+        @keyframes urgentPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.06); }
+        }
+        .timer-urgent {
+            animation: urgentPulse 0.5s ease-in-out infinite;
+            color: #f87171 !important;
+            text-shadow: 0 0 25px rgba(239, 68, 68, 0.75);
+        }
+
+        /* Animazione scossa su Tempo Scaduto */
+        @keyframes shakeBoard {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-8px); }
+            40% { transform: translateX(8px); }
+            60% { transform: translateX(-5px); }
+            80% { transform: translateX(5px); }
+        }
+        .shake {
+            animation: shakeBoard 0.45s ease-in-out;
+        }
+
+        /* Animazione invito a premere Comincia */
+        @keyframes glowStart {
+            0%, 100% { box-shadow: 0 5px 0 #15803d, 0 0 0 0 rgba(34, 197, 94, 0.7); }
+            50% { box-shadow: 0 5px 0 #15803d, 0 0 0 12px rgba(34, 197, 94, 0); }
+        }
+        .pulse-start {
+            animation: glowStart 1.6s infinite;
+        }
+
+        /* Toast fluttuante */
+        #toast {
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
     </style>
 </head>
-<body class="bg-bg text-dark font-sans h-[100dvh] overflow-hidden flex flex-col relative">
+<body class="flex flex-col items-center justify-between p-3 sm:p-5">
 
-    <div id="toast" class="fixed top-4 md:top-auto md:bottom-4 left-1/2 transform -translate-x-1/2 z-[200] px-6 py-3 rounded-full shadow-lg text-white font-medium flex items-center space-x-2 transition-all opacity-0 -translate-y-10 md:translate-y-10 pointer-events-none">
-        <i id="toast-icon" class="fa-solid fa-check-circle"></i>
-        <span id="toast-msg"></span>
-    </div>
+    <!-- Contenitore principale centrato e responsivo -->
+    <main id="gameContainer" class="w-full max-w-3xl flex flex-col gap-4 sm:gap-5">
 
-    <!-- AUTH VIEW -->
-    <div id="auth-view" class="h-full w-full flex flex-col items-center justify-center p-6 overflow-y-auto">
-        <div class="max-w-md w-full bg-white p-8 rounded-3xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-gray-100">
-            <div class="text-center mb-8">
-                <h1 class="text-4xl font-serif font-bold text-dark mb-2">L'Armadio</h1>
-                <p class="text-sm text-gray-500 uppercase tracking-widest">Il tuo maggiordomo personale</p>
-            </div>
-            <div id="auth-forms-container">
-                <!-- Injected via JS -->
-            </div>
-        </div>
-    </div>
-
-    <!-- MAIN APP VIEW -->
-    <div id="main-view" class="hidden h-full w-full flex flex-col md:flex-row">
-        
-        <!-- Mobile Header -->
-        <header class="md:hidden flex items-center justify-between p-4 bg-white border-b border-gray-100 shrink-0 z-40">
-            <h1 class="font-serif font-bold text-xl">L'Armadio</h1>
-            <button onclick="window.app.toggleSidebar()" class="p-2 bg-gray-50 rounded-lg"><i class="fa-solid fa-bars text-xl"></i></button>
-        </header>
-
-        <!-- Sidebar / Navigation -->
-        <div id="sidebar-overlay" onclick="window.app.toggleSidebar()" class="fixed inset-0 bg-black/20 z-40 hidden md:hidden"></div>
-        <aside id="sidebar" class="fixed md:static top-0 left-0 h-full w-64 bg-white border-r border-gray-100 shadow-sm z-50 transform -translate-x-full md:translate-x-0 transition-transform duration-300 flex flex-col">
-            <div class="p-6 flex justify-between items-center border-b border-gray-50 shrink-0">
+        <!-- Intestazione: Titolo + Controlli Rapidi (Suono e Tipo Alfabeto) -->
+        <header class="flex flex-wrap items-center justify-between gap-2 bg-slate-800/70 backdrop-blur-md border border-slate-700/70 rounded-2xl px-4 py-3 shadow-lg">
+            <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-rose-500 to-orange-500 flex items-center justify-center shadow-md font-black text-lg text-white">
+                    A
+                </div>
                 <div>
-                    <h2 class="text-2xl font-serif font-bold">L'Armadio</h2>
-                    <p id="sidebar-user-name" class="text-xs text-gray-500 mt-1"></p>
-                </div>
-                <button onclick="window.app.toggleSidebar()" class="md:hidden"><i class="fa-solid fa-xmark text-xl"></i></button>
-            </div>
-            
-            <nav class="flex-1 p-4 space-y-2 overflow-y-auto">
-                <button onclick="window.app.setTab('dashboard')" class="nav-btn w-full flex items-center px-4 py-3 rounded-xl transition-all duration-200" data-tab="dashboard">
-                    <i class="fa-solid fa-house w-6 text-center mr-2"></i> <span class="font-medium">Maggiordomo</span>
-                </button>
-                <button onclick="window.app.setTab('wardrobe')" class="nav-btn w-full flex items-center px-4 py-3 rounded-xl transition-all duration-200" data-tab="wardrobe">
-                    <i class="fa-solid fa-shirt w-6 text-center mr-2"></i> <span class="font-medium">Guardaroba</span>
-                </button>
-                <button onclick="window.app.setTab('laundry')" class="nav-btn w-full flex items-center px-4 py-3 rounded-xl transition-all duration-200" data-tab="laundry">
-                    <i class="fa-solid fa-jug-detergent w-6 text-center mr-2"></i> <span class="font-medium">Lavanderia</span>
-                </button>
-                <button onclick="window.app.setTab('suitcase')" class="nav-btn w-full flex items-center px-4 py-3 rounded-xl transition-all duration-200" data-tab="suitcase">
-                    <i class="fa-solid fa-suitcase w-6 text-center mr-2"></i> <span class="font-medium">Valigia</span>
-                </button>
-                <button onclick="window.app.setTab('shopping')" class="nav-btn w-full flex items-center px-4 py-3 rounded-xl transition-all duration-200" data-tab="shopping">
-                    <i class="fa-solid fa-bag-shopping w-6 text-center mr-2"></i> <span class="font-medium">Acquisti</span>
-                </button>
-            </nav>
-            
-            <div class="p-4 border-t border-gray-50 shrink-0">
-                <button onclick="window.app.logout()" class="flex items-center w-full px-4 py-3 text-red-500 hover:bg-red-50 rounded-xl transition-colors font-medium">
-                    <i class="fa-solid fa-right-from-bracket mr-3"></i> Esci dal Profilo
-                </button>
-            </div>
-        </aside>
-
-        <!-- Content Area -->
-        <main class="flex-1 overflow-y-auto p-4 md:p-8 bg-bg relative pb-24 md:pb-8">
-            
-            <!-- Dashboard Tab -->
-            <div id="tab-dashboard" class="tab-content max-w-5xl mx-auto space-y-6 md:space-y-8">
-                <!-- Butler Message -->
-                <div class="bg-gradient-to-br from-dark to-gray-800 text-white p-8 rounded-3xl shadow-xl relative overflow-hidden">
-                    <div class="relative z-10">
-                        <h2 class="text-3xl font-serif font-bold mb-4">Il tuo Maggiordomo</h2>
-                        <p id="butler-message" class="text-lg text-gray-300 leading-relaxed max-w-2xl italic">Caricamento...</p>
-                    </div>
-                    <i class="fa-solid fa-user-tie absolute -right-4 -bottom-10 text-[200px] opacity-10"></i>
-                </div>
-
-                <!-- Weather Suggestion Block -->
-                <div id="dashboard-weather" class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 hidden">
-                    <div class="flex justify-between items-center mb-4 border-b border-gray-100 pb-4">
-                        <h3 class="text-xl font-serif font-bold flex items-center">
-                            <i id="weather-icon" class="fa-solid fa-cloud-sun mr-3 text-blue-500 text-2xl"></i>
-                            <span id="weather-title">Meteo & Consigli</span>
-                        </h3>
-                        <span id="weather-temp" class="text-2xl font-bold text-gray-700"></span>
-                    </div>
-                    <p id="weather-desc" class="text-gray-600 mb-6 italic text-sm md:text-base"></p>
-                    <div id="weather-outfit-list" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <!-- Wearing Today -->
-                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex flex-col">
-                        <h3 class="text-xl font-serif font-bold mb-4 flex items-center shrink-0">
-                            <i class="fa-solid fa-shirt mr-2 text-primary"></i> Cosa indossi oggi
-                        </h3>
-                        <div id="dashboard-wearing-list" class="space-y-4 flex-1 overflow-y-auto"></div>
-                    </div>
-
-                    <!-- Stats -->
-                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
-                        <h3 class="text-xl font-serif font-bold mb-4 flex items-center">
-                            <i class="fa-solid fa-chart-pie mr-2 text-blue-500"></i> Riepilogo
-                        </h3>
-                        <div id="dashboard-stats" class="grid grid-cols-2 gap-4"></div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Wardrobe Tab -->
-            <div id="tab-wardrobe" class="tab-content max-w-6xl mx-auto space-y-6 h-full flex flex-col">
-                <div class="flex flex-col sm:flex-row gap-4 justify-between items-center bg-white p-4 rounded-2xl shadow-sm border border-gray-100 shrink-0">
-                    <div class="relative w-full sm:w-64">
-                        <i class="fa-solid fa-magnifying-glass absolute left-4 top-3.5 text-gray-400"></i>
-                        <input type="text" id="wardrobe-search" onkeyup="window.app.renderWardrobe()" placeholder="Cerca capo..." class="w-full pl-11 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:ring-2 focus:ring-primary outline-none transition-shadow">
-                    </div>
-                    <div class="flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
-                        <select id="wardrobe-filter" onchange="window.app.renderWardrobe()" class="w-full sm:w-auto px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-sm outline-none cursor-pointer">
-                            <option value="">Tutte le categorie</option>
-                        </select>
-                        <button onclick="window.app.openAddModal()" class="flex items-center justify-center px-6 py-3 bg-dark text-white rounded-xl text-sm font-medium hover:bg-black transition-colors w-full sm:w-auto shadow-md">
-                            <i class="fa-solid fa-plus mr-2"></i> Nuovo Capo
-                        </button>
-                    </div>
-                </div>
-                
-                <div id="wardrobe-grid" class="flex-1 overflow-y-auto grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6 content-start pb-10">
-                    <!-- Items injected via JS -->
-                </div>
-            </div>
-
-            <!-- Laundry Tab -->
-            <div id="tab-laundry" class="tab-content max-w-5xl mx-auto space-y-6">
-                <div class="bg-blue-50 text-blue-900 p-6 md:p-8 rounded-3xl border border-blue-100 flex items-center justify-between">
-                    <div>
-                        <h2 class="text-2xl font-serif font-bold mb-1">Gestione Lavanderia</h2>
-                        <p id="laundry-subtitle" class="text-sm opacity-80">Caricamento...</p>
-                    </div>
-                    <i class="fa-solid fa-jug-detergent text-5xl text-blue-200 hidden md:block"></i>
-                </div>
-                <div id="laundry-groups" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
-            </div>
-
-            <!-- Suitcase Tab -->
-            <div id="tab-suitcase" class="tab-content max-w-5xl mx-auto space-y-6">
-                <div class="bg-dark text-white p-6 md:p-8 rounded-3xl shadow-lg relative overflow-hidden">
-                    <div class="relative z-10">
-                        <h2 class="text-2xl font-serif font-bold mb-2">Prepara la Valigia</h2>
-                        <p class="text-sm text-gray-300 mb-6">Dimmi dove vai e per quanto tempo, il maggiordomo preparerà la valigia usando i capi puliti a disposizione.</p>
-                        
-                        <div class="flex flex-col md:flex-row gap-4 items-stretch md:items-end">
-                            <div class="w-full md:w-auto">
-                                <label class="block text-xs uppercase tracking-wider mb-1 text-gray-400">Giorni</label>
-                                <input type="number" id="suitcase-days" min="1" max="14" value="3" class="w-full md:w-24 p-3 bg-white/10 border border-white/20 rounded-xl focus:ring-2 focus:ring-primary outline-none text-white transition-shadow">
-                            </div>
-                            <div class="w-full md:w-auto flex-1">
-                                <label class="block text-xs uppercase tracking-wider mb-1 text-gray-400">Tipo Viaggio</label>
-                                <select id="suitcase-type" class="w-full p-3 bg-white/10 border border-white/20 rounded-xl focus:ring-2 focus:ring-primary outline-none text-white [&>option]:text-black cursor-pointer">
-                                    <option value="city">Città / Weekend</option>
-                                    <option value="beach">Mare / Relax</option>
-                                    <option value="business">Lavoro / Business</option>
-                                </select>
-                            </div>
-                            <button onclick="window.app.generateSuitcase()" class="w-full md:w-auto px-8 py-3 bg-primary text-white rounded-xl font-bold hover:bg-[#b58c2c] transition-colors shadow-lg mt-2 md:mt-0">
-                                Genera Lista
-                            </button>
-                        </div>
-                    </div>
-                    <i class="fa-solid fa-suitcase absolute -right-4 -bottom-10 text-[150px] opacity-10"></i>
-                </div>
-                <div id="suitcase-result" class="hidden bg-white p-6 rounded-3xl border border-gray-100 shadow-sm space-y-6">
-                    <h3 class="text-xl font-serif font-bold text-center border-b border-gray-100 pb-4">La tua lista perfetta</h3>
-                    <div id="suitcase-lists" class="grid grid-cols-1 md:grid-cols-2 gap-8"></div>
-                </div>
-            </div>
-
-            <!-- Shopping Tab -->
-            <div id="tab-shopping" class="tab-content max-w-5xl mx-auto space-y-6">
-                <div class="bg-gradient-to-r from-purple-900 to-dark text-white p-6 md:p-8 rounded-3xl shadow-lg">
-                    <h2 class="text-2xl font-serif font-bold mb-2 flex items-center">
-                        <i class="fa-solid fa-bag-shopping mr-3 text-purple-300"></i> Personal Shopper
-                    </h2>
-                    <p class="text-gray-300 text-sm max-w-xl">
-                        Analizzo le statistiche del tuo armadio per suggerirti cosa comprare (e cosa evitare) per avere un guardaroba intelligente e funzionale.
+                    <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-white leading-tight">
+                        Sfida dell'Alfabeto
+                    </h1>
+                    <p class="text-xs text-slate-400 font-medium">
+                        Premi una lettera entro 10 secondi!
                     </p>
                 </div>
-                <div id="shopping-suggestions" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
             </div>
-        </main>
-    </div>
 
-    <!-- Add Item Modal -->
-    <div id="modal-add-item" class="fixed inset-0 bg-black/60 z-[100] hidden items-end md:items-center justify-center sm:p-4 backdrop-blur-sm transition-opacity">
-        <div class="bg-white rounded-t-3xl md:rounded-3xl w-full max-w-lg shadow-2xl relative flex flex-col max-h-[90dvh]">
-            <!-- Modal Header (Sticky) -->
-            <div class="p-5 border-b border-gray-100 flex justify-between items-center shrink-0">
-                <h3 class="font-serif font-bold text-xl">Aggiungi Capo</h3>
-                <button onclick="window.app.closeAddModal()" class="p-2 bg-gray-50 text-gray-600 hover:bg-gray-200 rounded-full transition-colors"><i class="fa-solid fa-xmark text-lg w-5 h-5 flex items-center justify-center"></i></button>
+            <div class="flex items-center gap-2">
+                <!-- Selettore Alfabeto: 26 (Completo A-Z) o 21 (Italiano) -->
+                <button id="alphabetToggleBtn"
+                        type="button"
+                        title="Cambia tra alfabeto completo (26) e italiano (21)"
+                        class="px-3 py-1.5 rounded-xl bg-slate-700/80 hover:bg-slate-600 text-xs sm:text-sm font-bold text-slate-200 border border-slate-600 transition cursor-pointer">
+                    26 Lettere (A-Z)
+                </button>
+
+                <!-- Pulsante Audio ON/OFF -->
+                <button id="soundToggleBtn"
+                        type="button"
+                        aria-label="Attiva o disattiva suoni"
+                        class="p-2 rounded-xl bg-slate-700/80 hover:bg-slate-600 text-slate-200 border border-slate-600 transition cursor-pointer">
+                    <span id="soundIcon" class="text-base leading-none block">🔊</span>
+                </button>
             </div>
-            
-            <!-- Modal Body (Scrollable) -->
-            <form id="add-item-form" onsubmit="window.app.submitNewItem(event)" class="overflow-y-auto p-6 space-y-5 flex-1">
-                <div class="flex justify-center">
-                    <label class="w-32 h-32 rounded-3xl border-2 border-dashed border-gray-300 flex flex-col items-center justify-center cursor-pointer hover:border-primary hover:bg-yellow-50/30 transition-all relative overflow-hidden group">
-                        <img id="add-image-preview" src="" class="w-full h-full object-cover hidden" alt="Preview">
-                        <div id="add-image-placeholder" class="flex flex-col items-center text-center p-2">
-                            <i class="fa-solid fa-camera text-gray-400 mb-2 text-3xl group-hover:scale-110 transition-transform"></i>
-                            <span class="text-[10px] text-gray-500 font-bold uppercase tracking-wide">Scatta Foto</span>
-                        </div>
-                        <input type="file" accept="image/*" class="hidden" onchange="window.app.handleImageUpload(event)">
-                    </label>
+        </header>
+
+        <!-- Pannello Timer e Pulsanti Comincia / Reset -->
+        <section class="bg-slate-800/80 backdrop-blur-md border border-slate-700/80 rounded-3xl p-4 sm:p-5 shadow-2xl">
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+                
+                <!-- Display Timer -->
+                <div class="flex flex-col items-center sm:items-start w-full sm:w-auto">
+                    <div class="flex items-center gap-2 mb-1">
+                        <span id="statusDot" class="w-2.5 h-2.5 rounded-full bg-slate-400"></span>
+                        <span id="statusLabel" class="text-xs uppercase tracking-widest font-bold text-slate-400">
+                            Pronto per iniziare
+                        </span>
+                    </div>
+                    <div class="flex items-baseline gap-1.5">
+                        <span id="timerDisplay" class="text-5xl sm:text-6xl font-black tabular-nums tracking-tight text-white transition-colors">
+                            10.0
+                        </span>
+                        <span class="text-lg font-bold text-slate-400">sec</span>
+                    </div>
                 </div>
 
+                <!-- Pulsanti Principali: COMINCIA e RESET -->
+                <div class="flex items-center justify-center gap-3 w-full sm:w-auto">
+                    <button id="startBtn"
+                            type="button"
+                            class="btn-3d btn-start pulse-start flex-1 sm:flex-none px-6 sm:px-8 py-3.5 rounded-2xl text-white font-extrabold text-base sm:text-lg tracking-wide flex items-center justify-center gap-2 cursor-pointer">
+                        <span id="startBtnIcon">▶</span>
+                        <span id="startBtnText">Comincia</span>
+                    </button>
+
+                    <button id="resetBtn"
+                            type="button"
+                            class="btn-3d btn-reset flex-1 sm:flex-none px-5 sm:px-7 py-3.5 rounded-2xl text-white font-extrabold text-base sm:text-lg tracking-wide flex items-center justify-center gap-2 cursor-pointer">
+                        <span>↻</span>
+                        <span>Reset</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Barra di avanzamento fluida dei 10 secondi -->
+            <div class="mt-4 w-full h-3.5 bg-slate-900/90 rounded-full overflow-hidden border border-slate-700/80 p-0.5">
+                <div id="timerBar"
+                     class="h-full rounded-full bg-gradient-to-r from-emerald-400 to-green-500 transition-[background-color] duration-300"
+                     style="width: 100%;">
+                </div>
+            </div>
+
+            <!-- Barra info lettere usate -->
+            <div class="mt-3 flex items-center justify-between text-xs sm:text-sm font-semibold text-slate-400">
+                <span>Lettere premute: <strong id="usedCount" class="text-rose-400">0</strong> / <span id="totalCount">26</span></span>
+                <span id="lastLetterBadge" class="hidden px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/30">
+                    Ultima: <strong id="lastLetterValue">-</strong>
+                </span>
+            </div>
+        </section>
+
+        <!-- Banner Stato Finale (Tempo Scaduto / Vittoria) - Nascosto finché non serve -->
+        <div id="resultBanner" class="hidden rounded-2xl p-4 border shadow-xl flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div class="flex items-center gap-3 text-center sm:text-left">
+                <span id="resultEmoji" class="text-3xl">⏰</span>
                 <div>
-                    <label class="block text-xs font-semibold text-gray-500 uppercase tracking-wide mb-1.5">Nome/Descrizione</label>
-                    <input required type="text" id="add-name" placeholder="es. Camicia Lino Azzurra" class="w-full p-4 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-primary outline-none transition-shadow">
+                    <h2 id="resultTitle" class="text-lg sm:text-xl font-black text-white">TEMPO SCADUTO!</h2>
+                    <p id="resultSubtitle" class="text-sm text-slate-200/90">Il timer è arrivato a zero.</p>
                 </div>
-
-                <div class="grid grid-cols-2 gap-4">
-                    <div>
-                        <label class="block text-xs font-semibold text-gray-500 uppercase tracking-wide mb-1.5">Categoria</label>
-                        <select id="add-category" class="w-full p-4 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-primary outline-none transition-shadow cursor-pointer"></select>
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-gray-500 uppercase tracking-wide mb-1.5">Taglia</label>
-                        <input type="text" id="add-size" placeholder="es. M, 42" class="w-full p-4 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-primary outline-none transition-shadow">
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-2 gap-4">
-                    <div>
-                        <label class="block text-xs font-semibold text-gray-500 uppercase tracking-wide mb-1.5">Colore Base</label>
-                        <select id="add-color" class="w-full p-4 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-primary outline-none transition-shadow cursor-pointer"></select>
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-gray-500 uppercase tracking-wide mb-1.5">Stagione</label>
-                        <select id="add-season" class="w-full p-4 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-primary outline-none transition-shadow cursor-pointer"></select>
-                    </div>
-                </div>
-            </form>
-            
-            <!-- Modal Footer (Sticky) -->
-            <div class="p-5 border-t border-gray-100 bg-white rounded-b-3xl shrink-0">
-                <button type="submit" form="add-item-form" id="add-submit-btn" class="w-full py-4 bg-dark text-white rounded-xl font-bold hover:bg-black transition-colors shadow-lg shadow-dark/20 flex items-center justify-center">
-                    <i class="fa-solid fa-check mr-2"></i> Metti nell'Armadio
+            </div>
+            <div class="flex items-center gap-2 w-full sm:w-auto">
+                <button id="continueRoundBtn"
+                        type="button"
+                        class="hidden flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm transition cursor-pointer shadow-md">
+                    ▶ Riparti 10s
+                </button>
+                <button id="bannerResetBtn"
+                        type="button"
+                        class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-extrabold text-sm transition cursor-pointer border border-white/20">
+                    ↻ Nuovo Gioco
                 </button>
             </div>
         </div>
+
+        <!-- Griglia dei Quadrati delle Lettere -->
+        <section aria-label="Tabellone lettere dell'alfabeto"
+                 class="bg-slate-800/50 backdrop-blur-sm border border-slate-700/60 rounded-3xl p-3 sm:p-5 shadow-xl">
+            <div id="lettersGrid"
+                 class="grid grid-cols-5 sm:grid-cols-6 md:grid-cols-7 gap-2.5 sm:gap-3.5">
+                <!-- I quadrati delle lettere vengono generati dinamicamente via JavaScript -->
+            </div>
+        </section>
+
+        <!-- Suggerimento tastiera (visibile soprattutto su desktop) -->
+        <footer class="text-center text-xs text-slate-500 pb-2">
+            Suggerimento: puoi anche premere le lettere direttamente sulla tastiera (Spazio = Comincia/Pausa).
+        </footer>
+    </main>
+
+    <!-- Notifica Toast (sostituisce alert() per feedback non invasivo) -->
+    <div id="toast"
+         class="fixed bottom-5 left-1/2 -translate-x-1/2 translate-y-4 opacity-0 pointer-events-none z-50 px-5 py-3 rounded-2xl bg-slate-900/95 text-white font-bold text-sm border border-slate-600 shadow-2xl flex items-center gap-2 whitespace-nowrap">
+        <span id="toastIcon">💡</span>
+        <span id="toastMessage">Premi Comincia per avviare il timer!</span>
     </div>
 
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, collection, doc, setDoc, updateDoc, deleteDoc, onSnapshot, query, where } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+    <script>
+        /**
+         * SFIDA DELL'ALFABETO - LOGICA DI GIOCO
+         * Gestisce:
+         * - Griglia delle lettere (26 complete A-Z o 21 alfabeto italiano)
+         * - Timer ad alta precisione da 10.0 secondi
+         * - Stato dei quadrati (diventano rossi e riavviano il timer a 10s)
+         * - Sintetizzatore audio Web Audio API integrato (nessun file esterno)
+         */
 
-        // CREDENZIALI FIREBASE INSERITE CORRETTAMENTE
-        let firebaseConfig = {
-            apiKey: "AIzaSyA9XXTnIsY-VBnPuhjgkXv7wgTwILWMdgA",
-            authDomain: "armadio-digitale-d0748.firebaseapp.com",
-            projectId: "armadio-digitale-d0748",
-            storageBucket: "armadio-digitale-d0748.firebasestorage.app",
-            messagingSenderId: "865126510158",
-            appId: "1:865126510158:web:13b2ddaf8bea3678b35d1f"
-        };
-        const appId = 'armadio-github-app';
-
-        let app, db, auth;
-        try {
-            app = initializeApp(firebaseConfig);
-            db = getFirestore(app);
-            auth = getAuth(app);
-        } catch (e) {
-            console.error("Firebase init err:", e);
-        }
-
-        const STATUS = { CLEAN: 'pulito', WEARING: 'indossato', DIRTY: 'sporco' };
-        const COLORS = [
-            { name: 'Nero', type: 'dark' }, { name: 'Bianco', type: 'light' }, { name: 'Grigio', type: 'mix' },
-            { name: 'Blu Navy', type: 'dark' }, { name: 'Beige', type: 'light' }, { name: 'Rosso', type: 'color' },
-            { name: 'Verde', type: 'color' }, { name: 'Giallo', type: 'color' }, { name: 'Rosa', type: 'light' },
-            { name: 'Azzurro', type: 'light' }, { name: 'Marrone', type: 'dark' }, { name: 'Multicolore', type: 'mix' }
-        ];
-        const CATEGORIES = {
-            M: ['T-Shirt', 'Camicia', 'Maglione', 'Felpa', 'Jeans', 'Pantaloni', 'Pantaloncini', 'Completo', 'Giacca', 'Cappotto', 'Scarpe Sportive', 'Scarpe Eleganti', 'Intimo', 'Calzini', 'Accessori'],
-            F: ['T-Shirt', 'Camicetta', 'Maglione', 'Gonna', 'Vestito', 'Jeans', 'Pantaloni', 'Pantaloncini', 'Giacca', 'Cappotto', 'Scarpe Sportive', 'Tacchi', 'Stivali', 'Borsa', 'Intimo', 'Calzini', 'Accessori'],
-            U: ['T-Shirt', 'Felpa', 'Jeans', 'Giacca', 'Scarpe Sportive', 'Accessori']
-        };
-        const SEASONS = ['Tutte', 'Inverno', 'Primavera', 'Estate', 'Autunno'];
+        // ==========================================
+        // 1. CONFIGURAZIONE E STATO DEL GIOCO
+        // ==========================================
+        const ALPHABET_26 = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+        const ALPHABET_21 = "ABCDEFGHILMNOPQRSTUVZ".split("");
+        const INITIAL_TIME_MS = 10000; // 10 secondi esatti
 
         const state = {
-            user: null, profiles: [], currentProfile: null, items: [],
-            activeTab: 'dashboard', isCreateMode: false, newImageData: null,
-            weatherData: null // Aggiunto per il meteo
+            mode: "IDLE",           // "IDLE" | "RUNNING" | "PAUSED" | "TIME_UP" | "VICTORY"
+            useFullAlphabet: true,  // true = 26 lettere (A-Z), false = 21 lettere (Italiano)
+            usedLetters: new Set(), // Insieme delle lettere già diventate rosse
+            remainingMs: INITIAL_TIME_MS,
+            lastTickTimestamp: null,
+            lastWholeSecond: 10,    // Per gestire il ticchettio sonoro degli ultimi 3 secondi
+            animationFrameId: null,
+            soundEnabled: true,
+            toastTimeoutId: null
         };
 
-        window.app = {};
-
-        const generateId = () => Math.random().toString(36).substring(2, 9);
-        const daysBetween = (d1, d2) => d1 ? Math.floor(Math.abs(new Date(d2) - new Date(d1)) / 86400000) : 0;
-        
-        window.app.showToast = (msg, type = 'success') => {
-            const toast = document.getElementById('toast');
-            document.getElementById('toast-msg').innerText = msg;
-            document.getElementById('toast-icon').className = type === 'error' ? 'fa-solid fa-triangle-exclamation' : 'fa-solid fa-check-circle';
-            const base = `fixed left-1/2 transform -translate-x-1/2 z-[200] px-6 py-3 rounded-full shadow-lg text-white font-medium flex items-center space-x-2 transition-all duration-300 ${type==='error'?'bg-red-500':'bg-green-600'}`;
-            toast.className = `${base} top-4 md:top-auto md:bottom-4 opacity-100 translate-y-0`;
-            setTimeout(() => toast.className = `${base} top-4 md:top-auto md:bottom-4 opacity-0 -translate-y-10 md:translate-y-10 pointer-events-none`, 3000);
+        // ==========================================
+        // 2. RIFERIMENTI DOM
+        // ==========================================
+        const dom = {
+            gameContainer: document.getElementById("gameContainer"),
+            lettersGrid: document.getElementById("lettersGrid"),
+            timerDisplay: document.getElementById("timerDisplay"),
+            timerBar: document.getElementById("timerBar"),
+            statusDot: document.getElementById("statusDot"),
+            statusLabel: document.getElementById("statusLabel"),
+            startBtn: document.getElementById("startBtn"),
+            startBtnIcon: document.getElementById("startBtnIcon"),
+            startBtnText: document.getElementById("startBtnText"),
+            resetBtn: document.getElementById("resetBtn"),
+            usedCount: document.getElementById("usedCount"),
+            totalCount: document.getElementById("totalCount"),
+            lastLetterBadge: document.getElementById("lastLetterBadge"),
+            lastLetterValue: document.getElementById("lastLetterValue"),
+            alphabetToggleBtn: document.getElementById("alphabetToggleBtn"),
+            soundToggleBtn: document.getElementById("soundToggleBtn"),
+            soundIcon: document.getElementById("soundIcon"),
+            resultBanner: document.getElementById("resultBanner"),
+            resultEmoji: document.getElementById("resultEmoji"),
+            resultTitle: document.getElementById("resultTitle"),
+            resultSubtitle: document.getElementById("resultSubtitle"),
+            continueRoundBtn: document.getElementById("continueRoundBtn"),
+            bannerResetBtn: document.getElementById("bannerResetBtn"),
+            toast: document.getElementById("toast"),
+            toastIcon: document.getElementById("toastIcon"),
+            toastMessage: document.getElementById("toastMessage")
         };
 
-        if(auth) {
-            signInAnonymously(auth).catch(e => console.error("Auth error", e));
-            onAuthStateChanged(auth, user => { state.user = user; if(user) listenToProfiles(); });
-        }
+        // ==========================================
+        // 3. MOTORE AUDIO (WEB AUDIO API)
+        // ==========================================
+        let audioCtx = null;
 
-        function listenToProfiles() {
-            onSnapshot(query(collection(db, 'artifacts', appId, 'users', state.user.uid, 'profiles')), snap => {
-                state.profiles = []; snap.forEach(doc => state.profiles.push({ id: doc.id, ...doc.data() }));
-                renderAuthView();
-            });
-        }
-
-        function listenToItems() {
-            if (!state.user || !state.currentProfile) return;
-            onSnapshot(query(collection(db, 'artifacts', appId, 'users', state.user.uid, 'items'), where("profileId", "==", state.currentProfile.id)), snap => {
-                state.items = []; snap.forEach(doc => state.items.push({ id: doc.id, ...doc.data() }));
-                renderActiveTab();
-            });
-        }
-
-        window.app.toggleAuthMode = () => { state.isCreateMode = !state.isCreateMode; renderAuthView(); };
-
-        function renderAuthView() {
-            const container = document.getElementById('auth-forms-container');
-            const hasProfiles = state.profiles.length > 0;
-            if (hasProfiles && !state.isCreateMode) {
-                let options = '<option value="">Scegli il tuo profilo...</option>';
-                state.profiles.forEach(p => options += `<option value="${p.id}">${p.name} (${p.gender})</option>`);
-                container.innerHTML = `
-                    <div class="space-y-4">
-                        <div><label class="block text-sm text-gray-600 mb-1">Seleziona Profilo</label>
-                        <select id="login-profile" class="w-full p-3 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-primary outline-none">${options}</select></div>
-                        <div><label class="block text-sm text-gray-600 mb-1">PIN Segreto</label>
-                        <input type="password" id="login-pin" maxlength="4" placeholder="••••" class="w-full p-3 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-primary text-center tracking-widest text-lg"></div>
-                        <button onclick="window.app.login()" class="w-full py-3 bg-dark text-white rounded-xl font-medium hover:bg-black transition-colors shadow-lg">Entra nell'Armadio</button>
-                        <button onclick="window.app.toggleAuthMode()" class="w-full text-sm text-gray-500 mt-4 hover:text-black">Crea un nuovo profilo</button>
-                    </div>`;
-            } else {
-                container.innerHTML = `
-                    <div class="space-y-4">
-                        <div><label class="block text-sm text-gray-600 mb-1">Nome</label>
-                        <input type="text" id="reg-name" placeholder="Il tuo nome" class="w-full p-3 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-primary outline-none"></div>
-                        <div><label class="block text-sm text-gray-600 mb-1">Genere</label>
-                        <select id="reg-gender" class="w-full p-3 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-primary outline-none"><option value="M">Uomo</option><option value="F">Donna</option><option value="U">Unisex</option></select></div>
-                        <div><label class="block text-sm text-gray-600 mb-1">Crea PIN (4 cifre)</label>
-                        <input type="password" id="reg-pin" maxlength="4" placeholder="••••" class="w-full p-3 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-primary text-center tracking-widest text-lg"></div>
-                        <button onclick="window.app.createProfile()" class="w-full py-3 bg-primary text-white rounded-xl font-medium hover:bg-[#b58c2c] transition-colors shadow-lg">Crea Profilo</button>
-                        ${hasProfiles ? `<button onclick="window.app.toggleAuthMode()" class="w-full text-sm text-gray-500 mt-4 hover:text-black">Torna al login</button>` : ''}
-                    </div>`;
-            }
-        }
-
-        window.app.login = () => {
-            const pid = document.getElementById('login-profile').value;
-            const pin = document.getElementById('login-pin').value;
-            const profile = state.profiles.find(p => p.id === pid);
-            if (profile && profile.pin === pin) {
-                state.currentProfile = profile;
-                document.getElementById('auth-view').classList.add('hidden');
-                document.getElementById('main-view').classList.remove('hidden');
-                document.getElementById('sidebar-user-name').innerText = `Ciao, ${profile.name}`;
-                populateFilters(); listenToItems(); window.app.setTab('dashboard');
-                window.app.showToast(`Benvenuto, ${profile.name}!`);
-            } else window.app.showToast('PIN errato o profilo non selezionato', 'error');
-        };
-
-        window.app.createProfile = async () => {
-            const name = document.getElementById('reg-name').value;
-            const gender = document.getElementById('reg-gender').value;
-            const pin = document.getElementById('reg-pin').value;
-            if (!name || pin.length !== 4) return window.app.showToast('Compila nome e PIN (4 cifre)', 'error');
-            const newProfile = { id: generateId(), name, gender, pin };
+        /**
+         * Inizializza (o riattiva) l'AudioContext al primo gesto dell'utente.
+         */
+        function initAudio() {
+            if (!state.soundEnabled) return null;
             try {
-                await setDoc(doc(db, 'artifacts', appId, 'users', state.user.uid, 'profiles', newProfile.id), newProfile);
-                window.app.showToast('Profilo creato!'); state.isCreateMode = false; renderAuthView();
-            } catch (e) { window.app.showToast('Errore server', 'error'); }
-        };
-
-        window.app.logout = () => {
-            state.currentProfile = null;
-            document.getElementById('auth-view').classList.remove('hidden');
-            document.getElementById('main-view').classList.add('hidden');
-            renderAuthView();
-        };
-
-        window.app.toggleSidebar = () => {
-            const sb = document.getElementById('sidebar');
-            const overlay = document.getElementById('sidebar-overlay');
-            sb.classList.toggle('-translate-x-full');
-            overlay.classList.toggle('hidden');
-        };
-
-        window.app.setTab = (tabId) => {
-            state.activeTab = tabId;
-            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
-            document.getElementById(`tab-${tabId}`).classList.add('active');
-            document.querySelectorAll('.nav-btn').forEach(btn => {
-                btn.className = `nav-btn w-full flex items-center px-4 py-3 rounded-xl transition-all duration-200 ${btn.dataset.tab === tabId ? 'bg-dark text-white shadow-md' : 'text-gray-600 hover:bg-gray-100 hover:text-black'}`;
-            });
-            if(window.innerWidth < 768 && !document.getElementById('sidebar').classList.contains('-translate-x-full')) window.app.toggleSidebar();
-            renderActiveTab();
-        };
-
-        function renderActiveTab() {
-            if (state.activeTab === 'dashboard') window.app.renderDashboard();
-            if (state.activeTab === 'wardrobe') window.app.renderWardrobe();
-            if (state.activeTab === 'laundry') window.app.renderLaundry();
-            if (state.activeTab === 'shopping') window.app.renderShopping();
+                if (!audioCtx) {
+                    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                    audioCtx = new AudioContextClass();
+                }
+                if (audioCtx.state === "suspended") {
+                    audioCtx.resume();
+                }
+                return audioCtx;
+            } catch (e) {
+                return null;
+            }
         }
 
-        // METEO API E LOGICA
-        window.app.fetchWeather = () => {
-            if (!navigator.geolocation) return window.app.showToast("Meteo non supportato dal browser", "error");
-            
-            // UI di caricamento
-            const weatherBlock = document.getElementById('dashboard-weather');
-            weatherBlock.classList.remove('hidden');
-            weatherBlock.innerHTML = `<div class="text-center py-4"><i class="fa-solid fa-spinner fa-spin text-4xl text-blue-500 mb-3"></i><h3 class="font-serif font-bold text-lg">Controllo il cielo...</h3></div>`;
-            
-            navigator.geolocation.getCurrentPosition(async (pos) => {
-                try {
-                    const res = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${pos.coords.latitude}&longitude=${pos.coords.longitude}&current_weather=true`);
-                    const data = await res.json();
-                    state.weatherData = data.current_weather;
-                    window.app.renderDashboard();
-                } catch(e) { window.app.showToast("Errore di rete per il meteo", "error"); }
-            }, () => {
-                window.app.showToast("Devi consentire la posizione per vedere il meteo", "error");
-                document.getElementById('dashboard-weather').classList.add('hidden');
-            });
+        /**
+         * Riproduce una singola nota sintetizzata.
+         */
+        function playTone(freq, duration, type = "sine", volume = 0.18, delay = 0) {
+            const ctx = initAudio();
+            if (!ctx) return;
+            try {
+                const now = ctx.currentTime + delay;
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, now);
+
+                gain.gain.setValueAtTime(0.001, now);
+                gain.gain.exponentialRampToValueAtTime(volume, now + 0.015);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start(now);
+                osc.stop(now + duration + 0.02);
+            } catch (e) {
+                // Ignora eventuali blocchi audio del browser
+            }
+        }
+
+        const sounds = {
+            start: () => {
+                playTone(523.25, 0.12, "triangle", 0.2, 0);     // C5
+                playTone(659.25, 0.16, "triangle", 0.22, 0.09); // E5
+            },
+            letterPress: () => {
+                // Suono scattante stile tasto da gioco da tavolo
+                playTone(440, 0.07, "triangle", 0.22, 0);
+                playTone(783.99, 0.11, "sine", 0.18, 0.04);
+            },
+            tickUrgent: (secLeft) => {
+                // Ticchettio più acuto man mano che ci si avvicina a 0
+                const freq = secLeft === 1 ? 980 : (secLeft === 2 ? 840 : 720);
+                playTone(freq, 0.08, "sine", 0.15, 0);
+            },
+            timeUp: () => {
+                // Buzzer di fine tempo
+                playTone(195, 0.35, "sawtooth", 0.18, 0);
+                playTone(155, 0.5, "sawtooth", 0.2, 0.15);
+            },
+            victory: () => {
+                // Fanfara vittoria tutte lettere completate
+                playTone(523.25, 0.14, "triangle", 0.2, 0);
+                playTone(659.25, 0.14, "triangle", 0.2, 0.12);
+                playTone(783.99, 0.14, "triangle", 0.2, 0.24);
+                playTone(1046.5, 0.35, "triangle", 0.25, 0.36);
+            },
+            reset: () => {
+                playTone(392, 0.1, "sine", 0.14, 0);
+                playTone(523.25, 0.12, "sine", 0.14, 0.07);
+            }
         };
 
-        function getOutfitForWeather(weather) {
-            const clean = state.items.filter(i => i.status === STATUS.CLEAN);
-            const temp = weather.temperature;
-            const code = weather.weathercode;
-            
-            // Codici WMO per pioggia/neve
-            const isRaining = [51,53,55,61,63,65,80,81,82,95,96,99].includes(code);
-            const isSnow = [71,73,75,77,85,86].includes(code);
-            
-            let icon = 'fa-sun', desc = 'Giornata mite, perfetto per abbigliamento comodo.';
-            let tops = ['T-Shirt', 'Camicia', 'Camicetta'], bottoms = ['Pantaloni', 'Jeans', 'Gonna'], jackets = [];
+        // ==========================================
+        // 4. UTILITÀ UI E FEEDBACK
+        // ==========================================
+        function getCurrentAlphabet() {
+            return state.useFullAlphabet ? ALPHABET_26 : ALPHABET_21;
+        }
 
-            if (isRaining || isSnow) {
-                icon = isSnow ? 'fa-snowflake text-blue-300' : 'fa-cloud-rain text-blue-500';
-                desc = isSnow ? `Nevica! Fa freddo (${temp}°C), copriti benissimo.` : `Oggi piove (${temp}°C). Ti consiglio assolutamente una giacca e scarpe chiuse.`;
-                tops = ['Maglione', 'Felpa', 'Camicia', 'Camicetta'];
-                jackets = ['Giacca', 'Cappotto'];
-                bottoms = ['Pantaloni', 'Jeans'];
-            } else if (temp < 15) {
-                icon = 'fa-temperature-arrow-down text-cyan-500';
-                desc = `Fa piuttosto freddo oggi (${temp}°C). Meglio mettersi un maglione per stare al caldo!`;
-                tops = ['Maglione', 'Felpa'];
-                jackets = ['Giacca', 'Cappotto'];
-                bottoms = ['Pantaloni', 'Jeans'];
-            } else if (temp > 24) {
-                icon = 'fa-temperature-arrow-up text-orange-500';
-                desc = `Fa caldo oggi! Ci sono ${temp}°C, opta per tessuti leggeri e chiari.`;
-                tops = ['T-Shirt', 'Camicetta'];
-                bottoms = ['Pantaloncini', 'Gonna', 'Jeans'];
+        /**
+         * Mostra un piccolo messaggio temporaneo in basso (senza usare alert()).
+         */
+        function showToast(message, icon = "💡") {
+            dom.toastMessage.textContent = message;
+            dom.toastIcon.textContent = icon;
+            dom.toast.classList.remove("opacity-0", "translate-y-4");
+            dom.toast.classList.add("opacity-100", "translate-y-0");
+
+            if (state.toastTimeoutId) clearTimeout(state.toastTimeoutId);
+            state.toastTimeoutId = setTimeout(() => {
+                dom.toast.classList.add("opacity-0", "translate-y-4");
+                dom.toast.classList.remove("opacity-100", "translate-y-0");
+            }, 2200);
+        }
+
+        /**
+         * Disegna la griglia di tutti i quadrati delle lettere.
+         */
+        function renderGrid() {
+            const letters = getCurrentAlphabet();
+            dom.lettersGrid.innerHTML = "";
+            dom.totalCount.textContent = letters.length;
+
+            letters.forEach((letter) => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.dataset.letter = letter;
+                btn.textContent = letter;
+                btn.setAttribute("aria-label", `Lettera ${letter}`);
+
+                const isPressed = state.usedLetters.has(letter);
+                btn.className = "letter-tile text-2xl sm:text-3xl md:text-4xl";
+
+                if (isPressed) {
+                    btn.classList.add("pressed");
+                    btn.disabled = true;
+                } else if (state.mode === "IDLE") {
+                    btn.classList.add("locked-idle");
+                }
+
+                btn.addEventListener("click", () => handleLetterPress(letter));
+                dom.lettersGrid.appendChild(btn);
+            });
+
+            updateCounters();
+        }
+
+        /**
+         * Aggiorna il contatore lettere premute.
+         */
+        function updateCounters() {
+            dom.usedCount.textContent = state.usedLetters.size;
+        }
+
+        /**
+         * Aggiorna la visualizzazione del timer (numeri + barra colorata).
+         */
+        function renderTimer() {
+            const clampedMs = Math.max(0, state.remainingMs);
+            const seconds = (clampedMs / 1000).toFixed(1);
+            const percentage = (clampedMs / INITIAL_TIME_MS) * 100;
+
+            dom.timerDisplay.textContent = seconds;
+            dom.timerBar.style.width = `${percentage}%`;
+
+            // Cambio colore barra e animazione urgenza negli ultimi 3 secondi
+            if (clampedMs <= 3000 && state.mode === "RUNNING") {
+                dom.timerDisplay.classList.add("timer-urgent");
+                dom.timerBar.className = "h-full rounded-full bg-gradient-to-r from-red-600 to-rose-500";
+            } else if (clampedMs <= 6000 && state.mode === "RUNNING") {
+                dom.timerDisplay.classList.remove("timer-urgent");
+                dom.timerBar.className = "h-full rounded-full bg-gradient-to-r from-amber-400 to-orange-500";
+            } else if (state.mode === "TIME_UP") {
+                dom.timerDisplay.classList.remove("timer-urgent");
+                dom.timerDisplay.classList.add("text-rose-500");
+                dom.timerBar.className = "h-full rounded-full bg-rose-600";
             } else {
-                icon = 'fa-cloud-sun text-yellow-500';
+                dom.timerDisplay.classList.remove("timer-urgent", "text-rose-500");
+                dom.timerBar.className = "h-full rounded-full bg-gradient-to-r from-emerald-400 to-green-500";
             }
-
-            const pick = (arr) => arr.length ? arr[Math.floor(Math.random() * arr.length)] : null;
-            const res = [
-                jackets.length ? pick(clean.filter(i => jackets.includes(i.category))) : null,
-                pick(clean.filter(i => tops.includes(i.category))),
-                pick(clean.filter(i => bottoms.includes(i.category)))
-            ].filter(x => x);
-
-            return { icon, temp: `${temp}°C`, desc, items: res };
         }
 
-        window.app.renderDashboard = () => {
-            const wearing = state.items.filter(i => i.status === STATUS.WEARING);
-            const dirty = state.items.filter(i => i.status === STATUS.DIRTY);
-            
-            // Butler Msg
-            let msg = "L'outfit che hai scelto oggi è registrato. Sei impeccabile come sempre.";
-            if (wearing.length === 0) msg = "Buongiorno. Non hai registrato nessun capo addosso. Vai nel guardaroba o chiedimi un consiglio per il meteo!";
-            else {
-                const wornTooLong = wearing.find(i => daysBetween(i.lastWornDate, new Date()) > 2);
-                if (wornTooLong) msg = `Ho notato che indossi "${wornTooLong.name}" da più di 2 giorni. Forse è il caso di metterlo a lavare?`;
-            }
-            document.getElementById('butler-message').innerText = msg;
+        /**
+         * Aggiorna l'aspetto dei pulsanti principali e dello stato.
+         */
+        function updateControlsUI() {
+            // Reset classi base pulsante Start/Pausa
+            dom.startBtn.classList.remove("btn-start", "btn-pause", "pulse-start", "opacity-50", "cursor-not-allowed");
+            dom.startBtn.disabled = false;
 
-            // Meteo UI
-            const weatherBlock = document.getElementById('dashboard-weather');
-            if (state.weatherData) {
-                weatherBlock.classList.remove('hidden');
-                const outfit = getOutfitForWeather(state.weatherData);
-                weatherBlock.innerHTML = `
-                    <div class="flex justify-between items-center mb-4 border-b border-gray-100 pb-4">
-                        <h3 class="text-xl font-serif font-bold flex items-center">
-                            <i class="fa-solid ${outfit.icon} mr-3 text-2xl"></i>
-                            <span>Consiglio del Giorno</span>
-                        </h3>
-                        <span class="text-2xl font-bold text-gray-700">${outfit.temp}</span>
-                    </div>
-                    <p class="text-gray-600 mb-6 italic text-sm md:text-base">${outfit.desc}</p>
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                        ${outfit.items.length === 0 
-                            ? `<p class="text-sm text-red-500 bg-red-50 p-4 rounded-xl border border-red-100">Non hai capi puliti adatti a questo meteo (oppure l'armadio è vuoto). Aggiungi vestiti al guardaroba o fai una lavatrice!</p>`
-                            : outfit.items.map(item => `
-                                <div class="bg-gray-50 p-3 rounded-xl border border-gray-100 flex flex-col justify-between">
-                                    <div class="flex items-center space-x-3 mb-3">
-                                        <div class="w-10 h-10 bg-gray-200 rounded-lg overflow-hidden shrink-0">
-                                            ${item.imageUrl ? `<img src="${item.imageUrl}" class="w-full h-full object-cover">` : `<i class="fa-solid fa-shirt text-gray-400 p-2 text-center w-full"></i>`}
-                                        </div>
-                                        <span class="text-sm font-medium leading-tight">${item.name}</span>
-                                    </div>
-                                    <button onclick="window.app.updateStatus('${item.id}', '${STATUS.WEARING}')" class="w-full py-2 bg-dark text-white text-xs font-bold rounded-lg hover:bg-black transition-colors">
-                                        Indossa Subito
-                                    </button>
-                                </div>
-                            `).join('')}
-                    </div>
-                `;
-            } else {
-                weatherBlock.classList.remove('hidden');
-                weatherBlock.innerHTML = `
-                    <div class="text-center py-4">
-                        <i class="fa-solid fa-cloud-sun text-4xl text-gray-300 mb-3"></i>
-                        <h3 class="font-serif font-bold text-lg mb-2">Non so che tempo fa fuori</h3>
-                        <p class="text-sm text-gray-500 mb-4">Permetti al maggiordomo di guardare fuori dalla finestra per suggerirti i vestiti migliori per la giornata.</p>
-                        <button onclick="window.app.fetchWeather()" class="px-6 py-2 bg-blue-50 text-blue-600 font-medium rounded-xl hover:bg-blue-100 transition-colors">
-                            <i class="fa-solid fa-location-dot mr-2"></i> Chiedi al maggiordomo
-                        </button>
-                    </div>`;
+            if (state.mode === "IDLE") {
+                dom.startBtn.classList.add("btn-start", "pulse-start");
+                dom.startBtnIcon.textContent = "▶";
+                dom.startBtnText.textContent = "Comincia";
+                dom.statusDot.className = "w-2.5 h-2.5 rounded-full bg-slate-400";
+                dom.statusLabel.textContent = "Premi Comincia per partire";
+                dom.statusLabel.className = "text-xs uppercase tracking-widest font-bold text-slate-400";
+                dom.resultBanner.classList.add("hidden");
+            } else if (state.mode === "RUNNING") {
+                dom.startBtn.classList.add("btn-pause");
+                dom.startBtnIcon.textContent = "⏸";
+                dom.startBtnText.textContent = "Pausa";
+                dom.statusDot.className = "w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping";
+                dom.statusLabel.textContent = "In corso — Tocca una lettera!";
+                dom.statusLabel.className = "text-xs uppercase tracking-widest font-bold text-emerald-400";
+                dom.resultBanner.classList.add("hidden");
+            } else if (state.mode === "PAUSED") {
+                dom.startBtn.classList.add("btn-start");
+                dom.startBtnIcon.textContent = "▶";
+                dom.startBtnText.textContent = "Riprendi";
+                dom.statusDot.className = "w-2.5 h-2.5 rounded-full bg-amber-400";
+                dom.statusLabel.textContent = "Gioco in pausa";
+                dom.statusLabel.className = "text-xs uppercase tracking-widest font-bold text-amber-400";
+            } else if (state.mode === "TIME_UP") {
+                dom.startBtn.classList.add("btn-start");
+                dom.startBtnIcon.textContent = "▶";
+                dom.startBtnText.textContent = "Riparti 10s";
+                dom.statusDot.className = "w-2.5 h-2.5 rounded-full bg-rose-500";
+                dom.statusLabel.textContent = "Tempo scaduto!";
+                dom.statusLabel.className = "text-xs uppercase tracking-widest font-bold text-rose-400";
+            } else if (state.mode === "VICTORY") {
+                dom.startBtn.classList.add("btn-start", "opacity-50", "cursor-not-allowed");
+                dom.startBtn.disabled = true;
+                dom.startBtnIcon.textContent = "🏆";
+                dom.startBtnText.textContent = "Completato";
+                dom.statusDot.className = "w-2.5 h-2.5 rounded-full bg-amber-400";
+                dom.statusLabel.textContent = "Tutte le lettere usate!";
+                dom.statusLabel.className = "text-xs uppercase tracking-widest font-bold text-amber-300";
             }
 
-            // Wearing List
-            const list = document.getElementById('dashboard-wearing-list');
-            if (wearing.length === 0) list.innerHTML = `<p class="text-gray-500 text-sm">Nessun capo addosso.</p>`;
-            else {
-                list.innerHTML = wearing.map(item => `
-                    <div class="flex items-center space-x-4 bg-gray-50 p-3 rounded-xl border border-gray-100">
-                        <div class="w-12 h-12 rounded-lg bg-gray-200 overflow-hidden flex-shrink-0 relative flex items-center justify-center text-gray-400">
-                            ${item.imageUrl ? `<img src="${item.imageUrl}" class="w-full h-full object-cover">` : `<i class="fa-solid fa-shirt text-xl"></i>`}
-                        </div>
-                        <div class="flex-1 overflow-hidden">
-                            <p class="font-medium text-sm truncate">${item.name}</p>
-                            <p class="text-xs text-gray-500">Da ${daysBetween(item.lastWornDate, new Date())} giorni</p>
-                        </div>
-                        <button onclick="window.app.updateStatus('${item.id}', '${STATUS.DIRTY}')" class="p-2.5 text-red-500 hover:bg-red-50 rounded-lg transition-colors" title="Metti a lavare">
-                            <i class="fa-solid fa-jug-detergent"></i>
-                        </button>
-                    </div>
-                `).join('');
-            }
-
-            document.getElementById('dashboard-stats').innerHTML = `
-                <div class="bg-gray-50 p-4 rounded-xl border border-gray-100 flex flex-col items-center justify-center"><span class="text-3xl font-bold font-serif">${state.items.length}</span><span class="text-[10px] text-gray-500 uppercase mt-1">Totali</span></div>
-                <div class="bg-red-50 p-4 rounded-xl border border-red-100 flex flex-col items-center justify-center"><span class="text-3xl font-bold font-serif text-red-500">${dirty.length}</span><span class="text-[10px] text-red-600 uppercase mt-1">Da Lavare</span></div>
-            `;
-        };
-
-        // WARDROBE LOGIC
-        function populateFilters() {
-            const cats = CATEGORIES[state.currentProfile.gender] || CATEGORIES['U'];
-            document.getElementById('wardrobe-filter').innerHTML = '<option value="">Tutte le categorie</option>' + cats.map(c => `<option value="${c}">${c}</option>`).join('');
-            document.getElementById('add-category').innerHTML = cats.map(c => `<option value="${c}">${c}</option>`).join('');
-            document.getElementById('add-color').innerHTML = COLORS.map(c => `<option value="${c.name}">${c.name}</option>`).join('');
-            document.getElementById('add-season').innerHTML = SEASONS.map(s => `<option value="${s}">${s}</option>`).join('');
-        }
-
-        window.app.renderWardrobe = () => {
-            const search = document.getElementById('wardrobe-search').value.toLowerCase();
-            const filterCat = document.getElementById('wardrobe-filter').value;
-            const grid = document.getElementById('wardrobe-grid');
-            
-            const filtered = state.items.filter(i => (i.name.toLowerCase().includes(search)) && (filterCat === '' || i.category === filterCat));
-            if (filtered.length === 0) return grid.innerHTML = `<div class="col-span-full text-center text-gray-400 mt-10 p-8"><i class="fa-solid fa-shirt text-5xl mb-4 opacity-50"></i><p>Nessun capo trovato.</p></div>`;
-
-            const getC = (s) => s === STATUS.CLEAN ? 'text-green-700 bg-green-50 border-green-200' : s === STATUS.WEARING ? 'text-yellow-700 bg-yellow-50 border-yellow-200' : 'text-red-700 bg-red-50 border-red-200';
-
-            grid.innerHTML = filtered.map(item => `
-                <div class="bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-sm flex flex-col h-full relative">
-                    <div class="h-32 sm:h-40 relative flex items-center justify-center bg-gray-50 border-b border-gray-50">
-                        ${item.imageUrl ? `<img src="${item.imageUrl}" class="w-full h-full object-cover">` : `<i class="fa-solid fa-shirt text-4xl text-gray-300"></i>`}
-                        <div class="absolute top-2 right-2 px-2 py-1 text-[9px] uppercase font-bold rounded-md border backdrop-blur-md bg-white/90 ${getC(item.status)}">${item.status}</div>
-                    </div>
-                    <div class="p-3 flex-1 flex flex-col">
-                        <h4 class="font-bold text-sm leading-tight line-clamp-2" title="${item.name}">${item.name}</h4>
-                        <p class="text-[10px] font-medium text-gray-400 mt-1 mb-3 uppercase tracking-wider">${item.category} • Tg. ${item.size}</p>
-                        <div class="mt-auto grid grid-cols-2 gap-2">
-                            ${item.status === STATUS.CLEAN ? `<button onclick="window.app.updateStatus('${item.id}', '${STATUS.WEARING}')" class="col-span-2 text-[11px] py-2 bg-dark text-white rounded-lg hover:bg-black font-bold">Indossa</button>` : ''}
-                            ${item.status === STATUS.WEARING ? `<button onclick="window.app.updateStatus('${item.id}', '${STATUS.DIRTY}')" class="col-span-2 text-[11px] py-2 bg-orange-100 text-orange-700 rounded-lg font-bold">A lavare</button>` : ''}
-                            ${item.status === STATUS.DIRTY ? `<button onclick="window.app.updateStatus('${item.id}', '${STATUS.CLEAN}')" class="col-span-2 text-[11px] py-2 bg-blue-100 text-blue-700 rounded-lg font-bold">Lavato</button>` : ''}
-                            <button onclick="window.app.deleteItem('${item.id}')" class="col-span-2 mt-1 py-1.5 text-xs text-gray-400 hover:text-red-500 rounded-lg"><i class="fa-solid fa-trash"></i> Elimina</button>
-                        </div>
-                    </div>
-                </div>
-            `).join('');
-        };
-
-        window.app.updateStatus = async (id, newStatus) => {
-            const item = state.items.find(i => i.id === id);
-            const updates = { status: newStatus };
-            if (newStatus === STATUS.WEARING) { updates.lastWornDate = new Date().toISOString(); updates.wearCount = (item.wearCount || 0) + 1; }
-            await updateDoc(doc(db, 'artifacts', appId, 'users', state.user.uid, 'items', id), updates);
-            window.app.showToast('Stato aggiornato');
-        };
-
-        window.app.deleteItem = async (id) => {
-            if(!confirm("Eliminare il capo?")) return;
-            await deleteDoc(doc(db, 'artifacts', appId, 'users', state.user.uid, 'items', id));
-            window.app.showToast('Capo eliminato');
-        };
-
-        window.app.openAddModal = () => {
-            document.getElementById('modal-add-item').classList.remove('hidden'); document.getElementById('modal-add-item').classList.add('flex');
-            state.newImageData = null; document.getElementById('add-image-preview').classList.add('hidden'); document.getElementById('add-image-placeholder').classList.remove('hidden');
-            document.getElementById('add-name').value = ''; document.getElementById('add-size').value = '';
-        };
-        
-        window.app.closeAddModal = () => { document.getElementById('modal-add-item').classList.add('hidden'); document.getElementById('modal-add-item').classList.remove('flex'); };
-
-        window.app.handleImageUpload = (e) => {
-            const file = e.target.files[0]; if (!file) return;
-            const reader = new FileReader();
-            reader.onload = (ev) => {
-                const img = new Image();
-                img.onload = () => {
-                    const canvas = document.createElement('canvas');
-                    let w = img.width, h = img.height; const MAX = 400;
-                    if (w > MAX) { h = Math.round(h * (MAX / w)); w = MAX; }
-                    canvas.width = w; canvas.height = h;
-                    canvas.getContext('2d').drawImage(img, 0, 0, w, h);
-                    state.newImageData = canvas.toDataURL('image/jpeg', 0.6);
-                    document.getElementById('add-image-preview').src = state.newImageData;
-                    document.getElementById('add-image-preview').classList.remove('hidden');
-                    document.getElementById('add-image-placeholder').classList.add('hidden');
-                }; img.src = ev.target.result;
-            }; reader.readAsDataURL(file);
-        };
-
-        window.app.submitNewItem = async (e) => {
-            e.preventDefault();
-            const btn = document.getElementById('add-submit-btn'); btn.disabled = true; btn.innerText = "Salvataggio...";
-            const newItem = {
-                id: generateId(), profileId: state.currentProfile.id,
-                name: document.getElementById('add-name').value, category: document.getElementById('add-category').value,
-                size: document.getElementById('add-size').value || 'Unica', color: document.getElementById('add-color').value,
-                season: document.getElementById('add-season').value, imageUrl: state.newImageData,
-                status: STATUS.CLEAN, wearCount: 0, lastWornDate: null, dateAdded: new Date().toISOString()
-            };
-            await setDoc(doc(db, 'artifacts', appId, 'users', state.user.uid, 'items', newItem.id), newItem);
-            window.app.showToast('Capo aggiunto!'); window.app.closeAddModal();
-            btn.disabled = false; btn.innerHTML = `<i class="fa-solid fa-check mr-2"></i> Metti nell'Armadio`;
-        };
-
-        window.app.renderLaundry = () => {
-            const dirty = state.items.filter(i => i.status === STATUS.DIRTY);
-            document.getElementById('laundry-subtitle').innerText = `Hai ${dirty.length} capi nel cesto.`;
-            const container = document.getElementById('laundry-groups');
-            if (dirty.length === 0) return container.innerHTML = `<div class="col-span-full text-center py-20 bg-white rounded-3xl"><p class="text-gray-500">Cesto vuoto!</p></div>`;
-
-            const grps = { Chiari: [], Scuri: [], Colori: [] };
-            dirty.forEach(i => {
-                const c = COLORS.find(x => x.name === i.color);
-                if (!c) grps.Colori.push(i); else if (c.type === 'light') grps.Chiari.push(i); else if (c.type === 'dark') grps.Scuri.push(i); else grps.Colori.push(i);
+            // Rimuove lo stato visuale "locked-idle" dalle tessere non appena si inizia
+            const tiles = dom.lettersGrid.querySelectorAll(".letter-tile:not(.pressed)");
+            tiles.forEach((tile) => {
+                if (state.mode === "IDLE") {
+                    tile.classList.add("locked-idle");
+                } else {
+                    tile.classList.remove("locked-idle");
+                }
             });
+        }
 
-            container.innerHTML = ['Chiari🤍', 'Scuri🖤', 'Colori🎨'].map(g => {
-                const name = g.slice(0,-2), icon = g.slice(-2), items = grps[name];
-                if(items.length === 0) return '';
-                return `<div class="bg-white p-5 rounded-2xl border border-gray-100 flex flex-col"><div class="flex justify-between items-center mb-4"><h3 class="font-bold text-lg">${icon} ${name}</h3><span class="bg-gray-100 text-xs px-2 py-1 rounded-md">${items.length} capi</span></div><div class="flex-1 space-y-2 mb-6 text-sm">${items.map(i => `<div class="flex items-center"><div class="w-1.5 h-1.5 rounded-full bg-gray-300 mr-2"></div><span class="truncate">${i.name}</span></div>`).join('')}</div><button onclick="window.app.washGroup('${items.map(i=>i.id).join(',')}')" class="w-full py-3 bg-blue-600 text-white rounded-xl text-sm font-medium hover:bg-blue-700">Segna Lavati</button></div>`;
-            }).join('');
-        };
+        // ==========================================
+        // 5. MOTORE DEL TIMER (LOOP FLUIDO)
+        // ==========================================
+        function stopTimerLoop() {
+            if (state.animationFrameId !== null) {
+                cancelAnimationFrame(state.animationFrameId);
+                state.animationFrameId = null;
+            }
+        }
 
-        window.app.washGroup = async (ids) => {
-            for (let id of ids.split(',')) await updateDoc(doc(db, 'artifacts', appId, 'users', state.user.uid, 'items', id), { status: STATUS.CLEAN });
-            window.app.showToast('Lavatrice completata!');
-        };
+        function timerTick(timestamp) {
+            if (state.mode !== "RUNNING") return;
 
-        window.app.generateSuitcase = () => {
-            const d = parseInt(document.getElementById('suitcase-days').value) || 3;
-            const c = state.items.filter(i => i.status === STATUS.CLEAN);
-            const getI = (cats, max) => c.filter(i => cats.includes(i.category)).slice(0, max);
-            
-            const req = { t: d+1, b: Math.max(1, Math.ceil(d/2)), u: d+2, s: 2 };
-            const lists = { t: getI(['T-Shirt','Camicia','Camicetta','Maglione'], req.t), b: getI(['Pantaloni','Jeans','Pantaloncini','Gonna'], req.b), u: getI(['Intimo','Calzini'], req.u), s: getI(['Scarpe Sportive','Scarpe Eleganti','Tacchi','Stivali'], req.s) };
+            if (state.lastTickTimestamp === null) {
+                state.lastTickTimestamp = timestamp;
+            }
 
-            document.getElementById('suitcase-result').classList.remove('hidden');
-            const ren = (title, tar, itms, ic) => `<div><h4 class="font-bold mb-3 border-b pb-1">${ic} ${title} <span class="text-gray-400 text-sm">(${tar})</span></h4>${itms.length===0?`<p class="text-sm text-red-500 bg-red-50 p-2 rounded-xl">Vuoto!</p>`:`<ul class="space-y-2">${itms.map(i=>`<li class="flex items-center text-sm bg-gray-50 p-2 rounded-xl"><div class="w-8 h-8 rounded bg-gray-200 mr-3 overflow-hidden">${i.imageUrl?`<img src="${i.imageUrl}" class="w-full h-full object-cover">`:''}</div><span class="truncate flex-1">${i.name}</span><i class="fa-solid fa-check text-green-500 ml-2"></i></li>`).join('')}${tar>itms.length?`<li class="text-sm text-orange-600 mt-2">Mancano ${tar-itms.length} capi!</li>`:''}</ul>`}</div>`;
-            document.getElementById('suitcase-lists').innerHTML = ren('Sopra', req.t, lists.t, '👕') + ren('Sotto', req.b, lists.b, '👖') + ren('Intimo', req.u, lists.u, '🧦') + ren('Scarpe', req.s, lists.s, '👟');
-        };
+            const delta = timestamp - state.lastTickTimestamp;
+            state.lastTickTimestamp = timestamp;
+            state.remainingMs = Math.max(0, state.remainingMs - delta);
 
-        window.app.renderShopping = () => {
-            const cats = {}, cols = {};
-            state.items.forEach(i => { cats[i.category] = (cats[i.category]||0)+1; cols[i.color] = (cols[i.color]||0)+1; });
-            const suggs = [];
-            const t = (cats['T-Shirt']||0)+(cats['Camicia']||0)+(cats['Camicetta']||0), b = (cats['Pantaloni']||0)+(cats['Jeans']||0)+(cats['Gonna']||0);
+            // Controllo suono ticchettio negli ultimi 3 secondi (3, 2, 1)
+            const currentWholeSec = Math.ceil(state.remainingMs / 1000);
+            if (currentWholeSec < state.lastWholeSecond && currentWholeSec > 0 && currentWholeSec <= 3) {
+                sounds.tickUrgent(currentWholeSec);
+            }
+            state.lastWholeSecond = currentWholeSec;
 
-            if (t>0 && b>0 && t/b > 4) suggs.push({ t: "Sbilanciamento", d: "Hai moltissime maglie rispetto ai pantaloni. Compra un pantalone base.", c: "border-orange-400 bg-orange-50" });
-            if (!cols['Nero'] && !cols['Bianco']) suggs.push({ t: "Colori Base", d: "Mancano capi bianchi o neri, essenziali per gli abbinamenti.", c: "border-blue-400 bg-blue-50" });
-            if (cols['Nero'] > (state.items.length * 0.5)) suggs.push({ t: "Troppo Nero", d: "Più di metà armadio è nero! Inserisci colori chiari.", c: "border-purple-400 bg-purple-50" });
-            if (state.items.length > 0 && suggs.length === 0) suggs.push({ t: "Armadio Perfetto", d: "Il tuo guardaroba è ben bilanciato!", c: "border-green-400 bg-green-50" });
+            renderTimer();
 
-            document.getElementById('shopping-suggestions').innerHTML = state.items.length===0 ? `<p class="col-span-full text-center py-10 bg-white rounded-2xl">Aggiungi capi per i consigli.</p>` : suggs.map(s => `<div class="p-6 rounded-2xl border-l-4 shadow-sm ${s.c}"><h3 class="font-bold mb-2">${s.t}</h3><p class="text-sm">${s.d}</p></div>`).join('');
-        };
+            if (state.remainingMs <= 0) {
+                handleTimeUp();
+                return;
+            }
+
+            state.animationFrameId = requestAnimationFrame(timerTick);
+        }
+
+        function startTimerFromTen() {
+            stopTimerLoop();
+            state.remainingMs = INITIAL_TIME_MS;
+            state.lastWholeSecond = 10;
+            state.lastTickTimestamp = null;
+            state.mode = "RUNNING";
+            renderTimer();
+            updateControlsUI();
+            state.animationFrameId = requestAnimationFrame(timerTick);
+        }
+
+        // ==========================================
+        // 6. AZIONI PRINCIPALI DEL GIOCO
+        // ==========================================
+
+        /**
+         * Gestisce il clic sul pulsante Comincia / Pausa / Riprendi / Riparti.
+         */
+        function handleStartOrPause() {
+            initAudio();
+
+            if (state.mode === "IDLE" || state.mode === "TIME_UP") {
+                sounds.start();
+                startTimerFromTen();
+            } else if (state.mode === "RUNNING") {
+                // Metti in pausa
+                stopTimerLoop();
+                state.mode = "PAUSED";
+                updateControlsUI();
+                renderTimer();
+            } else if (state.mode === "PAUSED") {
+                // Riprendi dal tempo rimanente
+                sounds.start();
+                state.mode = "RUNNING";
+                state.lastTickTimestamp = null;
+                updateControlsUI();
+                state.animationFrameId = requestAnimationFrame(timerTick);
+            }
+        }
+
+        /**
+         * Gestisce il clic su un quadrato lettera:
+         * - Lo colora di ROSSO
+         * - Fa ripartire subito il timer da 10 secondi!
+         */
+        function handleLetterPress(letter) {
+            // Se la lettera è già rossa, ignora
+            if (state.usedLetters.has(letter)) return;
+
+            // Se il gioco non è ancora avviato, invita a premere Comincia
+            if (state.mode === "IDLE") {
+                showToast("Premi prima 'Comincia' per far partire i 10 secondi!", "▶");
+                dom.startBtn.classList.add("scale-105");
+                setTimeout(() => dom.startBtn.classList.remove("scale-105"), 200);
+                return;
+            }
+
+            if (state.mode === "PAUSED") {
+                showToast("Il gioco è in pausa: premi 'Riprendi'!", "⏸");
+                return;
+            }
+
+            if (state.mode === "TIME_UP") {
+                showToast("Tempo scaduto! Premi 'Riparti 10s' o 'Reset'.", "⏰");
+                return;
+            }
+
+            if (state.mode !== "RUNNING") return;
+
+            // 1. Segna la lettera come usata e rendi il quadrato ROSSO
+            state.usedLetters.add(letter);
+            const tile = dom.lettersGrid.querySelector(`[data-letter="${letter}"]`);
+            if (tile) {
+                tile.classList.add("pressed");
+                tile.disabled = true;
+            }
+
+            // Aggiorna contatore e badge ultima lettera
+            updateCounters();
+            dom.lastLetterValue.textContent = letter;
+            dom.lastLetterBadge.classList.remove("hidden");
+
+            // 2. Controlla se tutte le lettere sono state completate
+            if (state.usedLetters.size >= getCurrentAlphabet().length) {
+                handleVictory();
+                return;
+            }
+
+            // 3. Suono + riavvio immediato del timer a 10 secondi
+            sounds.letterPress();
+            startTimerFromTen();
+        }
+
+        /**
+         * Gestisce lo scadere dei 10 secondi.
+         */
+        function handleTimeUp() {
+            stopTimerLoop();
+            state.mode = "TIME_UP";
+            state.remainingMs = 0;
+            renderTimer();
+            updateControlsUI();
+            sounds.timeUp();
+
+            // Effetto scossa sul tabellone
+            dom.gameContainer.classList.remove("shake");
+            void dom.gameContainer.offsetWidth; // Forza reflow per ripetere animazione
+            dom.gameContainer.classList.add("shake");
+
+            // Mostra banner Tempo Scaduto
+            const remainingLetters = getCurrentAlphabet().length - state.usedLetters.size;
+            dom.resultBanner.className = "rounded-2xl p-4 border shadow-xl flex flex-col sm:flex-row items-center justify-between gap-3 bg-rose-950/85 border-rose-500/60";
+            dom.resultEmoji.textContent = "⏰";
+            dom.resultTitle.textContent = "TEMPO SCADUTO!";
+            dom.resultSubtitle.textContent = `Hai completato ${state.usedLetters.size} lettere (${remainingLetters} rimaste). Puoi continuare o fare Reset.`;
+            dom.continueRoundBtn.classList.remove("hidden");
+        }
+
+        /**
+         * Gestisce il completamento di tutte le lettere dell'alfabeto.
+         */
+        function handleVictory() {
+            stopTimerLoop();
+            state.mode = "VICTORY";
+            renderTimer();
+            updateControlsUI();
+            sounds.victory();
+
+            dom.resultBanner.className = "rounded-2xl p-4 border shadow-xl flex flex-col sm:flex-row items-center justify-between gap-3 bg-emerald-950/85 border-emerald-500/60";
+            dom.resultEmoji.textContent = "🏆";
+            dom.resultTitle.textContent = "ALFABETO COMPLETATO!";
+            dom.resultSubtitle.textContent = "Fantastico! Avete colorato di rosso tutte le lettere. Premi Reset per una nuova partita.";
+            dom.continueRoundBtn.classList.add("hidden");
+        }
+
+        /**
+         * Resetta completamente la partita: pulisce tutte le lettere rosse e riporta il timer a 10.0s.
+         */
+        function handleReset() {
+            stopTimerLoop();
+            sounds.reset();
+
+            state.mode = "IDLE";
+            state.usedLetters.clear();
+            state.remainingMs = INITIAL_TIME_MS;
+            state.lastWholeSecond = 10;
+            state.lastTickTimestamp = null;
+
+            dom.lastLetterBadge.classList.add("hidden");
+            dom.gameContainer.classList.remove("shake");
+
+            renderGrid();
+            renderTimer();
+            updateControlsUI();
+            showToast("Tabellone azzerato! Premi Comincia quando vuoi.", "↻");
+        }
+
+        /**
+         * Alterna tra Alfabeto Completo (26 lettere A-Z) e Alfabeto Italiano (21 lettere).
+         */
+        function handleToggleAlphabet() {
+            state.useFullAlphabet = !state.useFullAlphabet;
+            dom.alphabetToggleBtn.textContent = state.useFullAlphabet
+                ? "26 Lettere (A-Z)"
+                : "21 Lettere (ITA)";
+            handleReset();
+        }
+
+        /**
+         * Attiva o disattiva gli effetti sonori.
+         */
+        function handleToggleSound() {
+            state.soundEnabled = !state.soundEnabled;
+            dom.soundIcon.textContent = state.soundEnabled ? "🔊" : "🔇";
+            showToast(state.soundEnabled ? "Suoni attivati" : "Suoni disattivati", state.soundEnabled ? "🔊" : "🔇");
+        }
+
+        // ==========================================
+        // 7. EVENT LISTENERS E SCORCIATOIE TASTIERA
+        // ==========================================
+        dom.startBtn.addEventListener("click", handleStartOrPause);
+        dom.resetBtn.addEventListener("click", handleReset);
+        dom.bannerResetBtn.addEventListener("click", handleReset);
+        dom.continueRoundBtn.addEventListener("click", () => {
+            initAudio();
+            sounds.start();
+            startTimerFromTen();
+        });
+        dom.alphabetToggleBtn.addEventListener("click", handleToggleAlphabet);
+        dom.soundToggleBtn.addEventListener("click", handleToggleSound);
+
+        // Supporto tastiera fisica (A-Z per selezionare la lettera, Spazio per Comincia/Pausa)
+        window.addEventListener("keydown", (event) => {
+            if (event.metaKey || event.ctrlKey || event.altKey) return;
+
+            if (event.code === "Space") {
+                event.preventDefault();
+                if (state.mode !== "VICTORY") {
+                    handleStartOrPause();
+                }
+                return;
+            }
+
+            const key = event.key.toUpperCase();
+            if (key.length === 1 && getCurrentAlphabet().includes(key)) {
+                handleLetterPress(key);
+            }
+        });
+
+        // ==========================================
+        // 8. AVVIO INIZIALE
+        // ==========================================
+        window.addEventListener("load", () => {
+            renderGrid();
+            renderTimer();
+            updateControlsUI();
+        });
     </script>
 </body>
 </html>
