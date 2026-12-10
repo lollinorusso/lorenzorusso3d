@@ -140,7 +140,7 @@
                         <span aria-hidden="true">→</span>
                     </a>
 
-                    <!-- Accesso Discreto Area Riservata (Protetta da Password) -->
+                    <!-- Accesso Discreto Area Riservata -->
                     <button id="header-lock-btn" type="button" title="Area Riservata Lorenzo" aria-label="Area Riservata" class="w-10 h-10 rounded-lg bg-studio-paper hover:bg-studio-panel border border-studio-line hover:border-studio-orange/70 text-studio-muted hover:text-studio-orange flex items-center justify-center transition-colors">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
                     </button>
@@ -214,7 +214,7 @@
                             </a>
                         </div>
 
-                        <!-- Specifiche Officina (Filetto netto, nessuna card ridondante) -->
+                        <!-- Specifiche Officina -->
                         <div class="grid grid-cols-3 gap-4 pt-6 border-t border-studio-line">
                             <div>
                                 <div class="font-mono text-lg sm:text-2xl font-semibold text-studio-ink tabular">0.12<span class="text-studio-orange text-xs sm:text-sm ml-0.5">mm</span></div>
@@ -235,16 +235,13 @@
                 <!-- Colonna Destra: Cartiglio Tecnico LR -->
                 <div class="lg:col-span-5 flex">
                     <div class="w-full rounded-lg bg-studio-paper border border-studio-line reg-corner flex flex-col justify-between overflow-hidden">
-                        <!-- Header Tavola -->
                         <div class="px-5 py-3.5 border-b border-studio-line flex items-center justify-between font-mono text-[11px] text-studio-muted">
                             <span>SCHEDA // LR-FDM</span>
                             <span class="text-studio-orange">SCALA 1:1</span>
                         </div>
 
-                        <!-- Emblema LR Tecnico -->
                         <div class="p-6 sm:p-8 flex-1 flex items-center justify-center bg-[#171A20]">
                             <svg viewBox="0 0 260 180" class="w-full max-w-[270px] h-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <!-- Assi CAD -->
                                 <line x1="128" y1="16" x2="128" y2="156" stroke="#3B4250" stroke-width="1"/>
                                 <polygon points="128,11 124,19 132,19" fill="#646D7E"/>
                                 <text x="135" y="19" fill="#646D7E" font-family="JetBrains Mono" font-size="10">Z</text>
@@ -252,7 +249,6 @@
                                 <polygon points="245,146 237,142 237,150" fill="#646D7E"/>
                                 <text x="234" y="138" fill="#646D7E" font-family="JetBrains Mono" font-size="10">X</text>
 
-                                <!-- Quote dimensionali sulla L -->
                                 <line x1="34" y1="42" x2="34" y2="146" stroke="#F07F19" stroke-width="1"/>
                                 <line x1="30" y1="42" x2="38" y2="42" stroke="#F07F19" stroke-width="1"/>
                                 <line x1="30" y1="146" x2="38" y2="146" stroke="#F07F19" stroke-width="1"/>
@@ -260,26 +256,22 @@
                                 <line x1="46" y1="26" x2="46" y2="34" stroke="#F07F19" stroke-width="1"/>
                                 <line x1="76" y1="26" x2="76" y2="34" stroke="#F07F19" stroke-width="1"/>
 
-                                <!-- L in Wireframe -->
                                 <path d="M46 42H76V116H118V146H46V42Z" stroke="#F07F19" stroke-width="2"/>
                                 <path d="M46 42L76 80M76 42L46 80M46 80H76M46 80L76 116M76 80L46 116M46 116H76M46 116L76 146M76 116L46 146M76 116L118 146M76 146L118 116" stroke="#F07F19" stroke-width="0.9" stroke-opacity="0.7"/>
                                 <rect x="96" y="116" width="22" height="30" stroke="#F2F1EC" stroke-width="1.2"/>
                                 <path d="M96 116L118 146M118 116L96 146" stroke="#F2F1EC" stroke-width="0.8" stroke-opacity="0.55"/>
 
-                                <!-- Estrusore -->
                                 <path d="M174 8C180 8 186 11 188 18" stroke="#F07F19" stroke-width="2.4" stroke-linecap="round"/>
                                 <rect x="160" y="17" width="22" height="14" rx="2" fill="#9E4B07" stroke="#F07F19" stroke-width="1.2"/>
                                 <rect x="150" y="21" width="10" height="4" rx="1" fill="#4B5262"/>
                                 <rect x="182" y="21" width="10" height="4" rx="1" fill="#4B5262"/>
                                 <polygon points="164,31 178,31 171,41" fill="#F07F19"/>
 
-                                <!-- R Solida a Layer -->
                                 <path d="M132 42H184C204 42 217 54 217 74C217 90 207 101 193 105L220 146H190L166 108H156V146H132V42ZM156 62V88H179C188 88 193 83 193 75C193 67 188 62 179 62H156Z" fill="#F07F19"/>
                                 <path d="M134 48H198M134 54H208M134 60H213M134 94H205M134 100H198M134 115H155M134 123H155M134 131H155M134 139H155" stroke="#8F3D04" stroke-width="1" stroke-opacity="0.6"/>
                             </svg>
                         </div>
 
-                        <!-- Cartiglio Inferiore -->
                         <div class="grid grid-cols-2 border-t border-studio-line divide-x divide-studio-line font-mono text-[11px]">
                             <div class="p-3.5">
                                 <span class="block text-studio-muted text-[10px]">PROGETTISTA</span>
@@ -332,7 +324,6 @@
 
                     <!-- PANNELLO STL -->
                     <div id="panel-stl" class="rounded-lg bg-studio-paper border border-studio-line overflow-hidden">
-                        <!-- Area Upload -->
                         <div id="stl-dropzone" class="p-5 sm:p-6 border-b border-studio-line hover:bg-studio-panel/60 transition-colors cursor-pointer">
                             <input id="stl-file-input" type="file" accept=".stl,.STL" class="hidden">
                             <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
@@ -351,7 +342,6 @@
                             </div>
                         </div>
 
-                        <!-- Barra Controlli Viewer -->
                         <div class="px-4 py-2.5 bg-studio-bg border-b border-studio-line flex flex-wrap items-center justify-between gap-2 text-xs">
                             <span id="viewer-filename" class="font-mono text-studio-ink truncate max-w-[200px] sm:max-w-sm">Demo: Staffa Tecnica LR</span>
                             <div class="flex items-center gap-2">
@@ -364,14 +354,12 @@
                             </div>
                         </div>
 
-                        <!-- Canvas Three.js -->
                         <div id="stl-canvas-container" class="w-full h-60 sm:h-80 relative bg-[#111317]">
                             <div class="pointer-events-none absolute bottom-3 left-3 px-2.5 py-1 rounded bg-black/65 font-mono text-[10px] text-studio-muted">
                                 1 dito / mouse: ruota • scroll / pinch: zoom
                             </div>
                         </div>
 
-                        <!-- Striscia Dati Rilevati -->
                         <div class="grid grid-cols-2 sm:grid-cols-4 border-t border-studio-line divide-y sm:divide-y-0 sm:divide-x divide-studio-line bg-studio-bg">
                             <div class="p-3.5">
                                 <div class="font-mono text-[10px] uppercase text-studio-muted">Ingombro X×Y×Z</div>
@@ -422,7 +410,6 @@
                             </button>
                         </div>
 
-                        <!-- Opzione Disegno CAD -->
                         <div class="pt-5 border-t border-studio-line flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                             <div>
                                 <div class="font-semibold text-sm text-studio-ink">Serve modellazione CAD 3D?</div>
@@ -444,14 +431,12 @@
                             <span class="font-mono text-[11px] text-studio-muted">4 POLIMERI DISPONIBILI</span>
                         </div>
 
-                        <!-- Selezione Materiale (Solo FDM, 4 opzioni pulite) -->
                         <div>
                             <label class="block font-mono text-[11px] uppercase tracking-wider text-studio-muted mb-2.5">Filamento</label>
                             <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" id="material-selector"></div>
                             <p id="material-desc" class="text-xs text-studio-muted mt-3 pl-3 border-l-2 border-studio-orange"></p>
                         </div>
 
-                        <!-- Selezione Colore -->
                         <div>
                             <div class="flex items-center justify-between mb-2.5">
                                 <label class="font-mono text-[11px] uppercase tracking-wider text-studio-muted">Colore</label>
@@ -460,7 +445,6 @@
                             <div class="flex flex-wrap gap-3" id="color-selector"></div>
                         </div>
 
-                        <!-- Specifiche Tecniche -->
                         <div class="grid sm:grid-cols-2 gap-4 pt-5 border-t border-studio-line">
                             <div>
                                 <label for="layer-select" class="block font-mono text-[11px] uppercase tracking-wider text-studio-muted mb-2">Altezza Layer</label>
@@ -506,7 +490,6 @@
                 <!-- DESTRA: SCHEDA DISTINTA / RIEPILOGO PREVENTIVO (4 colonne) -->
                 <div class="lg:col-span-4 lg:sticky lg:top-24 min-w-0">
                     <div class="rounded-lg bg-studio-paper border border-studio-line overflow-hidden">
-                        <!-- Intestazione Distinta -->
                         <div class="p-6 bg-[#171A20] border-b border-studio-line">
                             <div class="flex items-center justify-between font-mono text-[11px] uppercase tracking-wider text-studio-muted">
                                 <span>Distinta di Stima</span>
@@ -520,7 +503,6 @@
                             </p>
                         </div>
 
-                        <!-- Voci di Costo -->
                         <div class="p-6 space-y-5">
                             <div class="space-y-2.5 text-sm">
                                 <div class="flex justify-between gap-2 text-studio-muted">
@@ -543,7 +525,6 @@
 
                             <div class="border-t border-dashed border-studio-line"></div>
 
-                            <!-- Campi Cliente -->
                             <div class="space-y-3">
                                 <div>
                                     <label for="client-name" class="block font-mono text-[11px] uppercase text-studio-muted mb-1">Il tuo nome</label>
@@ -555,7 +536,6 @@
                                 </div>
                             </div>
 
-                            <!-- Azioni Invio -->
                             <div class="space-y-2.5">
                                 <button id="send-whatsapp-btn" type="button" class="w-full py-3.5 px-4 rounded-lg bg-[#25D366] hover:bg-[#20BD5A] text-black font-bold text-sm flex items-center justify-center gap-2 transition-colors">
                                     <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.391c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.812 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.188.109-1.922-.125-.453-.141-1.031-.344-1.766-.656-3.109-1.344-5.141-4.5-5.297-4.703-.156-.203-1.266-1.688-1.266-3.219 0-1.531.797-2.281 1.078-2.594.281-.312.625-.391.828-.391.203 0 .422.016.609.016.188 0 .453-.078.703.531.266.625.891 2.188.969 2.344.078.156.125.344.031.547-.094.203-.141.328-.297.516-.156.188-.328.406-.469.547-.156.156-.312.328-.141.641.188.312.812 1.344 1.75 2.172 1.203 1.078 2.219 1.406 2.531 1.562.312.156.5.125.688-.078.188-.203.797-.922 1.016-1.25.219-.312.422-.266.719-.156.297.109 1.875.891 2.203 1.047.328.156.547.234.625.375.078.141.078.812-.172 1.516z"/></svg>
@@ -598,7 +578,6 @@
                     </p>
                 </div>
 
-                <!-- Filtri Categoria -->
                 <div class="flex flex-wrap gap-2" id="portfolio-filters">
                     <button type="button" data-filter="all" class="filter-btn px-3.5 py-2 rounded-md text-xs font-mono uppercase tracking-wider bg-studio-orange text-black font-semibold transition-colors">Tutti</button>
                     <button type="button" data-filter="ricambi" class="filter-btn px-3.5 py-2 rounded-md text-xs font-mono uppercase tracking-wider bg-studio-paper border border-studio-line text-studio-muted hover:text-studio-ink transition-colors">Ricambi</button>
@@ -608,10 +587,8 @@
                 </div>
             </div>
 
-            <!-- Griglia Pezzi -->
             <div id="portfolio-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-8"></div>
 
-            <!-- Stato Vuoto -->
             <div id="portfolio-empty" class="hidden py-14 text-center border border-dashed border-studio-line rounded-lg mt-8">
                 <p class="font-mono text-sm text-studio-muted">Nessun pezzo in questa categoria al momento.</p>
             </div>
@@ -619,7 +596,7 @@
     </section>
 
     <!-- =========================================================
-         SEZIONE 03 — METODO DI LAVORO (LAYOUT EDITORIALE A RIGHE)
+         SEZIONE 03 — METODO DI LAVORO
     ========================================================== -->
     <section id="metodo" class="py-14 sm:py-20 border-b border-studio-line">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -726,248 +703,6 @@
     </footer>
 
     <!-- =========================================================
-         MODALE 1: ACCESSO CON PASSWORD (GATE)
-    ========================================================== -->
-    <div id="auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
-        <div class="w-full max-w-sm rounded-lg bg-studio-paper border border-studio-line shadow-2xl overflow-hidden">
-            <div class="px-5 py-4 border-b border-studio-line flex items-center justify-between">
-                <div class="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-studio-orange">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
-                    <span>Accesso Riservato</span>
-                </div>
-                <button id="close-auth-btn" type="button" aria-label="Chiudi" class="w-8 h-8 rounded-md hover:bg-studio-panel text-studio-muted hover:text-studio-ink flex items-center justify-center">✕</button>
-            </div>
-
-            <form id="auth-form" class="p-5 space-y-4">
-                <p class="text-sm text-studio-muted leading-relaxed">
-                    Inserisci la password del laboratorio per modificare le <strong class="text-studio-ink">tariffe</strong> e gestire i pezzi della <strong class="text-studio-ink">vetrina</strong>.
-                </p>
-
-                <div>
-                    <label for="auth-password-input" class="block font-mono text-[11px] uppercase text-studio-muted mb-1.5">Password</label>
-                    <input id="auth-password-input" type="password" autocomplete="current-password" placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-lg bg-studio-bg border border-studio-line font-mono text-sm text-studio-ink focus:border-studio-orange focus:outline-none">
-                    <p id="auth-error-msg" class="hidden text-xs text-red-400 font-mono mt-1.5">Password errata. Riprova.</p>
-                </div>
-
-                <button type="submit" class="w-full py-3 rounded-lg bg-studio-orange hover:bg-[#ff8d29] text-black font-semibold text-sm transition-colors">
-                    Sblocca Console Lab
-                </button>
-            </form>
-        </div>
-    </div>
-
-    <!-- =========================================================
-         MODALE 2: CONSOLE ADMIN (TARIFFE + GESTIONE VETRINA)
-    ========================================================== -->
-    <div id="admin-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-3 sm:p-5">
-        <div class="w-full max-w-4xl max-h-[92vh] flex flex-col rounded-lg bg-studio-paper border border-studio-line shadow-2xl overflow-hidden">
-
-            <!-- Header Console -->
-            <div class="px-5 py-4 bg-[#171A20] border-b border-studio-line flex flex-wrap items-center justify-between gap-3 shrink-0">
-                <div>
-                    <div class="flex flex-wrap items-center gap-2">
-                        <span class="font-display font-bold text-base sm:text-lg text-studio-ink">Console Laboratorio LR</span>
-                        <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400 font-mono text-[10px] uppercase">Sbloccata</span>
-                        <span id="cloud-status-badge" class="px-2 py-0.5 rounded bg-studio-bg border border-studio-line text-studio-muted font-mono text-[10px] uppercase">Connessione cloud...</span>
-                    </div>
-                    <p class="text-xs text-studio-muted mt-0.5">Le modifiche a tariffe e vetrina vengono salvate nel cloud e aggiornate dal vivo per tutti i clienti.</p>
-                </div>
-
-                <div class="flex items-center gap-2">
-                    <button id="lock-session-btn" type="button" class="px-3 py-2 rounded-md bg-studio-paper hover:bg-studio-panel border border-studio-line font-mono text-xs text-studio-muted hover:text-studio-orange transition-colors">
-                        Blocca
-                    </button>
-                    <button id="close-admin-btn" type="button" aria-label="Chiudi console" class="w-9 h-9 rounded-md bg-studio-paper hover:bg-studio-panel border border-studio-line text-studio-muted hover:text-studio-ink flex items-center justify-center">✕</button>
-                </div>
-            </div>
-
-            <!-- Tabs Console -->
-            <div class="px-5 pt-3 bg-[#171A20] border-b border-studio-line flex gap-2 shrink-0 overflow-x-auto">
-                <button id="admin-tab-pricing" type="button" class="px-4 py-2.5 font-mono text-xs uppercase tracking-wider border-b-2 border-studio-orange text-studio-orange font-semibold whitespace-nowrap">
-                    1. Tariffe & Contatti
-                </button>
-                <button id="admin-tab-showcase" type="button" class="px-4 py-2.5 font-mono text-xs uppercase tracking-wider border-b-2 border-transparent text-studio-muted hover:text-studio-ink whitespace-nowrap">
-                    2. Gestione Vetrina (<span id="admin-showcase-count">6</span>)
-                </button>
-            </div>
-
-            <!-- Corpo Scorrevole -->
-            <div class="p-5 sm:p-6 overflow-y-auto flex-1 space-y-6">
-
-                <!-- TAB 1: TARIFFE, CONTATTI E PASSWORD -->
-                <div id="admin-panel-pricing" class="space-y-6 text-sm">
-                    <!-- Contatti e Sicurezza -->
-                    <div class="space-y-3">
-                        <h4 class="font-mono text-xs uppercase tracking-wider text-studio-orange">Contatti & Sicurezza</h4>
-                        <div class="grid sm:grid-cols-3 gap-3">
-                            <div>
-                                <label class="block text-xs text-studio-muted mb-1">WhatsApp (con 39)</label>
-                                <input id="cfg-whatsapp" type="text" class="w-full px-3 py-2.5 rounded-lg bg-studio-bg border border-studio-line font-mono text-studio-ink focus:border-studio-orange focus:outline-none">
-                            </div>
-                            <div>
-                                <label class="block text-xs text-studio-muted mb-1">Email Preventivi</label>
-                                <input id="cfg-email" type="email" class="w-full px-3 py-2.5 rounded-lg bg-studio-bg border border-studio-line font-mono text-studio-ink focus:border-studio-orange focus:outline-none">
-                            </div>
-                            <div>
-                                <label class="block text-xs text-studio-muted mb-1">Password Area Riservata</label>
-                                <input id="cfg-password" type="text" class="w-full px-3 py-2.5 rounded-lg bg-studio-bg border border-studio-line font-mono text-studio-ink focus:border-studio-orange focus:outline-none">
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Parametri Macchina -->
-                    <div class="space-y-3 pt-4 border-t border-studio-line">
-                        <h4 class="font-mono text-xs uppercase tracking-wider text-studio-orange">Parametri Calcolo Costi (dal tuo Excel)</h4>
-                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                            <div>
-                                <label class="block text-xs text-studio-muted mb-1">Tariffa Macchina (€/ora)</label>
-                                <input id="cfg-hourly" type="number" step="0.1" class="w-full px-3 py-2.5 rounded-lg bg-studio-bg border border-studio-line font-mono text-studio-ink focus:border-studio-orange focus:outline-none">
-                            </div>
-                            <div>
-                                <label class="block text-xs text-studio-muted mb-1">Costo Fisso Avvio (€)</label>
-                                <input id="cfg-setup" type="number" step="0.5" class="w-full px-3 py-2.5 rounded-lg bg-studio-bg border border-studio-line font-mono text-studio-ink focus:border-studio-orange focus:outline-none">
-                            </div>
-                            <div>
-                                <label class="block text-xs text-studio-muted mb-1">Disegno CAD (€/ora)</label>
-                                <input id="cfg-cad-rate" type="number" step="1" class="w-full px-3 py-2.5 rounded-lg bg-studio-bg border border-studio-line font-mono text-studio-ink focus:border-studio-orange focus:outline-none">
-                            </div>
-                            <div>
-                                <label class="block text-xs text-studio-muted mb-1">Margine / Ricarico (%)</label>
-                                <input id="cfg-margin" type="number" step="5" class="w-full px-3 py-2.5 rounded-lg bg-studio-bg border border-studio-line font-mono text-studio-ink focus:border-studio-orange focus:outline-none">
-                            </div>
-                            <div>
-                                <label class="block text-xs text-studio-muted mb-1">Scarto / Supporti (%)</label>
-                                <input id="cfg-waste" type="number" step="1" class="w-full px-3 py-2.5 rounded-lg bg-studio-bg border border-studio-line font-mono text-studio-ink focus:border-studio-orange focus:outline-none">
-                            </div>
-                            <div>
-                                <label class="block text-xs text-studio-muted mb-1">Ordine Minimo (€)</label>
-                                <input id="cfg-min-order" type="number" step="1" class="w-full px-3 py-2.5 rounded-lg bg-studio-bg border border-studio-line font-mono text-studio-ink focus:border-studio-orange focus:outline-none">
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Costo Filamenti FDM (Senza Resina) -->
-                    <div class="space-y-3 pt-4 border-t border-studio-line">
-                        <h4 class="font-mono text-xs uppercase tracking-wider text-studio-orange">Prezzo Filamenti FDM (€/kg)</h4>
-                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                            <div>
-                                <label class="block text-xs text-studio-muted mb-1">PLA+ (€/kg)</label>
-                                <input id="cfg-mat-pla" type="number" step="1" class="w-full px-3 py-2.5 rounded-lg bg-studio-bg border border-studio-line font-mono text-studio-ink focus:border-studio-orange focus:outline-none">
-                            </div>
-                            <div>
-                                <label class="block text-xs text-studio-muted mb-1">PETG (€/kg)</label>
-                                <input id="cfg-mat-petg" type="number" step="1" class="w-full px-3 py-2.5 rounded-lg bg-studio-bg border border-studio-line font-mono text-studio-ink focus:border-studio-orange focus:outline-none">
-                            </div>
-                            <div>
-                                <label class="block text-xs text-studio-muted mb-1">TPU Flex (€/kg)</label>
-                                <input id="cfg-mat-tpu" type="number" step="1" class="w-full px-3 py-2.5 rounded-lg bg-studio-bg border border-studio-line font-mono text-studio-ink focus:border-studio-orange focus:outline-none">
-                            </div>
-                            <div>
-                                <label class="block text-xs text-studio-muted mb-1">ASA / ABS (€/kg)</label>
-                                <input id="cfg-mat-asa" type="number" step="1" class="w-full px-3 py-2.5 rounded-lg bg-studio-bg border border-studio-line font-mono text-studio-ink focus:border-studio-orange focus:outline-none">
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Pulsanti Salvataggio Tariffe -->
-                    <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-studio-line">
-                        <button id="reset-cfg-btn" type="button" class="px-3.5 py-2.5 rounded-lg bg-studio-bg hover:bg-studio-panel border border-studio-line text-xs text-studio-muted">
-                            Ripristina Default
-                        </button>
-                        <div class="flex flex-wrap gap-2.5">
-                            <button id="export-cfg-btn" type="button" class="px-4 py-2.5 rounded-lg bg-studio-bg hover:bg-studio-panel border border-studio-line font-mono text-xs text-studio-orange">
-                                Copia JSON Dati
-                            </button>
-                            <button id="save-cfg-btn" type="button" class="px-5 py-2.5 rounded-lg bg-studio-orange hover:bg-[#ff8d29] text-black font-semibold text-sm transition-colors">
-                                Salva Tariffe nel Cloud
-                            </button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- TAB 2: GESTIONE VETRINA (AGGIUNGI / RIMUOVI PEZZI) -->
-                <div id="admin-panel-showcase" class="hidden space-y-6 text-sm">
-
-                    <!-- Form Aggiunta Nuovo Pezzo -->
-                    <form id="add-item-form" class="p-4 sm:p-5 rounded-lg bg-studio-bg border border-studio-line space-y-4">
-                        <div class="flex items-center justify-between">
-                            <h4 class="font-mono text-xs uppercase tracking-wider text-studio-orange">+ Aggiungi Nuovo Pezzo in Vetrina</h4>
-                            <span class="font-mono text-[10px] text-studio-muted">Appare subito sul sito</span>
-                        </div>
-
-                        <div class="grid sm:grid-cols-2 gap-3">
-                            <div>
-                                <label class="block text-xs text-studio-muted mb-1">Nome del pezzo *</label>
-                                <input id="new-item-title" type="text" required placeholder="Es. Supporto Cuffie da Scrivania" class="w-full px-3 py-2.5 rounded-lg bg-studio-paper border border-studio-line text-studio-ink focus:border-studio-orange focus:outline-none">
-                            </div>
-                            <div>
-                                <label class="block text-xs text-studio-muted mb-1">Categoria</label>
-                                <select id="new-item-cat" class="w-full px-3 py-2.5 rounded-lg bg-studio-paper border border-studio-line text-studio-ink focus:border-studio-orange focus:outline-none">
-                                    <option value="ricambi">Ricambi Tecnici</option>
-                                    <option value="business">Business & NFC</option>
-                                    <option value="prototipi">Prototipi</option>
-                                    <option value="design">Design & Gadget</option>
-                                </select>
-                            </div>
-                            <div>
-                                <label class="block text-xs text-studio-muted mb-1">Materiale (etichetta)</label>
-                                <input id="new-item-mat-label" type="text" placeholder="Es. PETG Nero Opaco" class="w-full px-3 py-2.5 rounded-lg bg-studio-paper border border-studio-line text-studio-ink focus:border-studio-orange focus:outline-none">
-                            </div>
-                            <div>
-                                <label class="block text-xs text-studio-muted mb-1">Specifiche tecniche brevi</label>
-                                <input id="new-item-specs" type="text" placeholder="Es. 0.20mm • 40% Infill" class="w-full px-3 py-2.5 rounded-lg bg-studio-paper border border-studio-line text-studio-ink focus:border-studio-orange focus:outline-none">
-                            </div>
-                        </div>
-
-                        <div>
-                            <label class="block text-xs text-studio-muted mb-1">Descrizione breve *</label>
-                            <textarea id="new-item-desc" rows="2" required placeholder="Descrivi brevemente a cosa serve il pezzo e come è stato stampato..." class="w-full px-3 py-2.5 rounded-lg bg-studio-paper border border-studio-line text-studio-ink focus:border-studio-orange focus:outline-none resize-none"></textarea>
-                        </div>
-
-                        <div class="grid sm:grid-cols-3 gap-3">
-                            <div class="sm:col-span-2">
-                                <label class="block text-xs text-studio-muted mb-1">URL Foto del pezzo (opzionale)</label>
-                                <input id="new-item-img" type="url" placeholder="https://... (lascia vuoto per usare grafica tecnica SVG)" class="w-full px-3 py-2.5 rounded-lg bg-studio-paper border border-studio-line font-mono text-xs text-studio-ink focus:border-studio-orange focus:outline-none">
-                            </div>
-                            <div>
-                                <label class="block text-xs text-studio-muted mb-1">Taglia per Preventivatore</label>
-                                <select id="new-item-size" class="w-full px-3 py-2.5 rounded-lg bg-studio-paper border border-studio-line text-studio-ink focus:border-studio-orange focus:outline-none">
-                                    <option value="xs">XS (~15g)</option>
-                                    <option value="sm" selected>S (~45g)</option>
-                                    <option value="md">M (~120g)</option>
-                                    <option value="lg">L (~260g)</option>
-                                </select>
-                            </div>
-                        </div>
-
-                        <div class="flex justify-end">
-                            <button id="add-item-submit-btn" type="submit" class="px-5 py-2.5 rounded-lg bg-studio-orange hover:bg-[#ff8d29] text-black font-semibold text-sm transition-colors">
-                                Pubblica in Vetrina
-                            </button>
-                        </div>
-                    </form>
-
-                    <!-- Lista Pezzi Esistenti con Rimozione Sicura -->
-                    <div class="space-y-3">
-                        <div class="flex items-center justify-between">
-                            <h4 class="font-mono text-xs uppercase tracking-wider text-studio-muted">Pezzi attualmente in Vetrina</h4>
-                            <button id="export-showcase-btn" type="button" class="font-mono text-xs text-studio-orange hover:underline">Copia JSON Vetrina</button>
-                        </div>
-                        <div id="admin-showcase-list" class="divide-y divide-studio-line border border-studio-line rounded-lg bg-studio-bg overflow-hidden"></div>
-                    </div>
-
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- TOAST NOTIFICA (Mai alert/confirm) -->
-    <div id="toast" class="fixed bottom-4 right-4 left-4 sm:left-auto z-50 translate-y-24 opacity-0 pointer-events-none transition-all duration-300 sm:max-w-sm rounded-lg bg-studio-panel border border-studio-orange px-4 py-3 shadow-2xl flex items-center gap-3">
-        <span class="w-2 h-2 rounded-full bg-studio-orange shrink-0"></span>
-        <span id="toast-message" class="text-sm text-studio-ink font-medium"></span>
-    </div>
-
-    <!-- =========================================================
          MODALE 1: ACCESSO CON EMAIL & PASSWORD (FIREBASE AUTH)
     ========================================================== -->
     <div id="auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
@@ -1043,7 +778,6 @@
 
                 <!-- TAB 1: TARIFFE E CONTATTI -->
                 <div id="admin-panel-pricing" class="space-y-6 text-sm">
-                    <!-- Contatti e Sicurezza -->
                     <div class="space-y-3">
                         <h4 class="font-mono text-xs uppercase tracking-wider text-studio-orange">Contatti & Account Admin</h4>
                         <div class="grid sm:grid-cols-3 gap-3">
@@ -1064,7 +798,6 @@
                         </div>
                     </div>
 
-                    <!-- Parametri Macchina -->
                     <div class="space-y-3 pt-4 border-t border-studio-line">
                         <h4 class="font-mono text-xs uppercase tracking-wider text-studio-orange">Parametri Calcolo Costi (dal tuo Excel)</h4>
                         <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
@@ -1095,7 +828,6 @@
                         </div>
                     </div>
 
-                    <!-- Costo Filamenti FDM (Senza Resina) -->
                     <div class="space-y-3 pt-4 border-t border-studio-line">
                         <h4 class="font-mono text-xs uppercase tracking-wider text-studio-orange">Prezzo Filamenti FDM (€/kg)</h4>
                         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
@@ -1118,7 +850,6 @@
                         </div>
                     </div>
 
-                    <!-- Pulsanti Salvataggio Tariffe -->
                     <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-studio-line">
                         <button id="reset-cfg-btn" type="button" class="px-3.5 py-2.5 rounded-lg bg-studio-bg hover:bg-studio-panel border border-studio-line text-xs text-studio-muted">
                             Ripristina Default
@@ -1134,10 +865,9 @@
                     </div>
                 </div>
 
-                <!-- TAB 2: GESTIONE VETRINA (AGGIUNGI / RIMUOVI PEZZI) -->
+                <!-- TAB 2: GESTIONE VETRINA -->
                 <div id="admin-panel-showcase" class="hidden space-y-6 text-sm">
 
-                    <!-- Form Aggiunta Nuovo Pezzo -->
                     <form id="add-item-form" class="p-4 sm:p-5 rounded-lg bg-studio-bg border border-studio-line space-y-4">
                         <div class="flex items-center justify-between">
                             <h4 class="font-mono text-xs uppercase tracking-wider text-studio-orange">+ Aggiungi Nuovo Pezzo in Vetrina</h4>
@@ -1196,7 +926,6 @@
                         </div>
                     </form>
 
-                    <!-- Lista Pezzi Esistenti con Rimozione Sicura -->
                     <div class="space-y-3">
                         <div class="flex items-center justify-between">
                             <h4 class="font-mono text-xs uppercase tracking-wider text-studio-muted">Pezzi attualmente in Vetrina</h4>
@@ -1210,7 +939,7 @@
         </div>
     </div>
 
-    <!-- TOAST NOTIFICA (Mai alert/confirm) -->
+    <!-- TOAST NOTIFICA -->
     <div id="toast" class="fixed bottom-4 right-4 left-4 sm:left-auto z-50 translate-y-24 opacity-0 pointer-events-none transition-all duration-300 sm:max-w-sm rounded-lg bg-studio-panel border border-studio-orange px-4 py-3 shadow-2xl flex items-center gap-3">
         <span class="w-2 h-2 rounded-full bg-studio-orange shrink-0"></span>
         <span id="toast-message" class="text-sm text-studio-ink font-medium"></span>
@@ -1378,7 +1107,7 @@
         let portfolioItems = JSON.parse(JSON.stringify(INITIAL_PORTFOLIO));
 
         const state = {
-            mode: 'stl', // 'stl' | 'manual'
+            mode: 'stl',
             stlLoaded: false,
             stlFileName: 'Demo: Staffa Tecnica LR',
             stlVolumeCm3: 24.8,
@@ -1475,7 +1204,6 @@
             }
         }
 
-        // Al primo accesso admin su database vuoto, carica automaticamente tariffe e pezzi demo in Firestore
         async function ensureInitialCloudSeed() {
             if (!db || !currentUser) return;
             try {
@@ -1506,7 +1234,7 @@
                 console.error('Errore seed iniziale Firestore:', err);
                 if (err && err.code === 'permission-denied') {
                     setCloudStatusBadge('Regole Firestore!', 'warn');
-                    showToast('Attenzione: incolla prima le Regole di Sicurezza su Firebase Firestore.');
+                    showToast('Attenzione: verifica le Regole di Sicurezza su Firebase Firestore.');
                 }
             }
         }
@@ -1517,7 +1245,6 @@
                 auth = getAuth(app);
                 db = getFirestore(app);
 
-                // Monitora la sessione di accesso Admin (rimane salvata anche ricaricando la pagina)
                 onAuthStateChanged(auth, async (user) => {
                     currentUser = user;
                     state.isAdminUnlocked = Boolean(user);
@@ -1533,7 +1260,6 @@
                     }
                 });
 
-                // Lettura in tempo reale delle Tariffe & Contatti (pubblica)
                 onSnapshot(
                     getSettingsDocRef(),
                     (snap) => {
@@ -1559,7 +1285,6 @@
                     }
                 );
 
-                // Lettura in tempo reale della Vetrina Pezzi (ordinamento in memoria JS)
                 onSnapshot(
                     getShowcaseColRef(),
                     (snapshot) => {
@@ -1573,7 +1298,6 @@
                             }
                         });
 
-                        // Se il database non è ancora stato inizializzato dall'admin, mostra i pezzi demo
                         if (cloudItems.length === 0 && !showcaseInitializedInCloud) {
                             portfolioItems = JSON.parse(JSON.stringify(INITIAL_PORTFOLIO));
                         } else {
@@ -1654,7 +1378,7 @@
         }
 
         /* ======================================================
-           4. UTILITY UI (TOAST, CLIPBOARD, FORMATTAZIONE, ESCAPE)
+           4. UTILITY UI
         ======================================================= */
         let toastTimer = null;
         function showToast(msg) {
@@ -1715,7 +1439,6 @@
                 ? Math.max(1, state.stlVolumeCm3)
                 : (SIZE_PRESETS[state.manualPreset]?.volCm3 || 72);
 
-            // Fattore riempimento realistico (pareti perimetrali + top/bottom + infill interno)
             const infillFactor = state.infill === 100 ? 1.0 : (state.infill === 50 ? 0.64 : 0.36);
             const layerSpeedMult = state.layer === 'fine' ? 1.48 : (state.layer === 'draft' ? 0.72 : 1.0);
 
@@ -1723,7 +1446,6 @@
             const rawWeightGrams = effectiveVolCm3 * mat.density;
             const totalWeightGrams = Math.max(4, rawWeightGrams * (1 + config.wastePercent / 100));
 
-            // Stima tempo di stampa (circa 11–14 cm³/ora di materiale depositato in media)
             const baseHours = Math.max(0.35, (effectiveVolCm3 / 11.5) * layerSpeedMult * mat.speedFactor);
             const qty = Math.max(1, Math.min(500, parseInt(state.qty, 10) || 1));
 
@@ -1737,7 +1459,6 @@
 
             let subtotal = matTotalWithMargin + machineTotalWithMargin;
 
-            // Sconto serie automatico
             let discountRate = 0;
             if (qty >= 50) discountRate = 0.25;
             else if (qty >= 20) discountRate = 0.18;
@@ -1747,16 +1468,13 @@
             const discountAmount = subtotal * discountRate;
             subtotal -= discountAmount;
 
-            // Priorità Express
             if (state.urgency === 'express') {
                 subtotal *= 1.25;
             }
 
-            // Modellazione CAD (solo se modalità manuale)
             const cadCost = state.mode === 'manual' ? (state.cadHours * config.cadHourlyRate) : 0;
             let finalEstimate = Math.max(config.minOrderPrice, subtotal) + cadCost;
 
-            // Fascia indicativa ±10% arrotondata ai 50 centesimi
             const minPrice = Math.max(config.minOrderPrice, Math.floor((finalEstimate * 0.92) * 2) / 2);
             const maxPrice = Math.max(minPrice + 1.5, Math.ceil((finalEstimate * 1.10) * 2) / 2);
 
@@ -1767,13 +1485,11 @@
                 timeHours: baseHours
             };
 
-            // Aggiorna UI Viewer Stats
             document.getElementById('stat-dims').textContent = state.stlDimsText;
             document.getElementById('stat-volume').textContent = `${state.stlVolumeCm3.toFixed(1)} cm³`;
             document.getElementById('stat-weight').textContent = `${Math.round(totalWeightGrams)} g`;
             document.getElementById('stat-time').textContent = formatHours(baseHours);
 
-            // Aggiorna Distinta Prezzo
             document.getElementById('price-range').textContent = `${formatEuro(minPrice)} – ${formatEuro(maxPrice)}`;
             document.getElementById('unit-price-note').textContent = qty > 1
                 ? `${qty} pezzi • ~${formatEuro(finalEstimate / qty)} / pz`
@@ -2005,7 +1721,6 @@
             renderer.setSize(width, height, false);
             container.appendChild(renderer.domElement);
 
-            // Luci da studio tecnico
             scene.add(new THREE.AmbientLight(0xffffff, 0.55));
             const keyLight = new THREE.DirectionalLight(0xffffff, 0.85);
             keyLight.position.set(80, 140, 100);
@@ -2015,7 +1730,6 @@
             rimLight.position.set(-100, 60, -80);
             scene.add(rimLight);
 
-            // Griglia piatto di stampa
             const grid = new THREE.GridHelper(180, 18, 0x3b4250, 0x22262e);
             scene.add(grid);
 
@@ -2104,7 +1818,6 @@
             box.getSize(size);
             box.getCenter(center);
 
-            // Centra sul piatto di stampa (Y = 0 alla base)
             geometry.translate(-center.x, -box.min.y, -center.z);
 
             currentMesh = new THREE.Mesh(geometry, meshMaterial);
@@ -2144,7 +1857,6 @@
                 cameraRadius = Math.max(25, Math.min(700, cameraRadius * (1 + e.deltaY * 0.001)));
             }, { passive: false });
 
-            // Supporto touch (1 dito ruota, 2 dita pinch-to-zoom)
             domEl.addEventListener('touchstart', (e) => {
                 if (e.touches.length === 1) {
                     isDragging = true;
@@ -2180,7 +1892,6 @@
             });
         }
 
-        // Parser STL (Binario + ASCII) con calcolo volume esatto in cm³
         function parseSTLBuffer(buffer) {
             const view = new DataView(buffer);
             let isBinary = false;
@@ -2199,7 +1910,7 @@
                 positions = new Float32Array(triCount * 9);
                 let offset = 84;
                 for (let i = 0; i < triCount; i++) {
-                    offset += 12; // salta normale
+                    offset += 12;
                     const x1 = view.getFloat32(offset, true); offset += 4;
                     const y1 = view.getFloat32(offset, true); offset += 4;
                     const z1 = view.getFloat32(offset, true); offset += 4;
@@ -2209,7 +1920,7 @@
                     const x3 = view.getFloat32(offset, true); offset += 4;
                     const y3 = view.getFloat32(offset, true); offset += 4;
                     const z3 = view.getFloat32(offset, true); offset += 4;
-                    offset += 2; // attributi
+                    offset += 2;
 
                     const idx = i * 9;
                     positions[idx] = x1; positions[idx + 1] = z1; positions[idx + 2] = -y1;
@@ -2517,7 +2228,6 @@
         function startApp() {
             document.getElementById('year-now').textContent = new Date().getFullYear();
 
-            // Menu Mobile
             const menuBtn = document.getElementById('mobile-menu-btn');
             const mobileNav = document.getElementById('mobile-nav');
             const iconOpen = document.getElementById('menu-icon-open');
@@ -2537,21 +2247,16 @@
                 link.addEventListener('click', () => toggleMobileMenu(true));
             });
 
-            // Rendering iniziale
             renderMaterialButtons();
             renderColorSwatches();
             renderPortfolio('all');
             initThreeViewer();
             calculateQuote();
-
-            // Avvia sincronizzazione Firebase Cloud
             initCloudSync();
 
-            // Switch modalità preventivatore
             document.getElementById('tab-stl-btn').addEventListener('click', () => switchQuoteMode('stl'));
             document.getElementById('tab-manual-btn').addEventListener('click', () => switchQuoteMode('manual'));
 
-            // Upload STL (Click + Drag & Drop)
             const dropzone = document.getElementById('stl-dropzone');
             const fileInput = document.getElementById('stl-file-input');
             dropzone.addEventListener('click', () => fileInput.click());
@@ -2570,7 +2275,6 @@
                 }
             });
 
-            // Controlli Viewer 3D
             document.getElementById('toggle-wireframe-btn').addEventListener('click', (e) => {
                 state.wireframe = !state.wireframe;
                 if (meshMaterial) meshMaterial.wireframe = state.wireframe;
@@ -2583,7 +2287,6 @@
                 updateCameraOrbit();
             });
 
-            // Preset taglie manuali & CAD
             document.querySelectorAll('.size-preset-btn').forEach((btn) => {
                 btn.addEventListener('click', () => selectSizePreset(btn.dataset.preset));
             });
@@ -2592,7 +2295,6 @@
                 calculateQuote();
             });
 
-            // Parametri stampa
             document.getElementById('layer-select').addEventListener('change', (e) => {
                 state.layer = e.target.value;
                 calculateQuote();
@@ -2616,7 +2318,6 @@
             document.getElementById('qty-plus').addEventListener('click', () => setQty(state.qty + 1));
             qtyInput.addEventListener('input', (e) => setQty(parseInt(e.target.value, 10) || 1));
 
-            // Azioni invio preventivo
             document.getElementById('send-whatsapp-btn').addEventListener('click', () => {
                 const msg = encodeURIComponent(buildQuoteSummaryText());
                 const phone = (config.whatsapp || '393330000000').replace(/[^\d]/g, '');
@@ -2633,7 +2334,6 @@
                 copyTextSafe(buildQuoteSummaryText(), 'Riepilogo preventivo copiato!');
             });
 
-            // Filtri Vetrina
             document.querySelectorAll('.filter-btn').forEach((btn) => {
                 btn.addEventListener('click', () => {
                     document.querySelectorAll('.filter-btn').forEach((b) => {
@@ -2644,12 +2344,10 @@
                 });
             });
 
-            // Apertura Area Riservata
             document.getElementById('header-lock-btn').addEventListener('click', openAuthOrAdmin);
             document.getElementById('footer-lock-btn').addEventListener('click', openAuthOrAdmin);
             document.getElementById('close-auth-btn').addEventListener('click', closeAuthModal);
 
-            // Login Firebase Email + Password
             document.getElementById('auth-form').addEventListener('submit', async (e) => {
                 e.preventDefault();
                 const email = document.getElementById('auth-email-input').value.trim();
@@ -2695,7 +2393,6 @@
                 }
             });
 
-            // Controlli Console Admin
             document.getElementById('close-admin-btn').addEventListener('click', closeAdminModal);
             document.getElementById('lock-session-btn').addEventListener('click', async () => {
                 try {
@@ -2736,7 +2433,6 @@
                 copyTextSafe(JSON.stringify(portfolioItems, null, 2), 'JSON vetrina copiato negli appunti.');
             });
 
-            // Aggiunta Nuovo Pezzo in Vetrina (salvato subito sul cloud)
             document.getElementById('add-item-form').addEventListener('submit', async (e) => {
                 e.preventDefault();
                 const submitBtn = document.getElementById('add-item-submit-btn');
