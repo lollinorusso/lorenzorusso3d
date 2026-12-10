@@ -527,12 +527,38 @@
 
                             <div class="space-y-3">
                                 <div>
-                                    <label for="client-name" class="block font-mono text-[11px] uppercase text-studio-muted mb-1">Il tuo nome</label>
-                                    <input id="client-name" type="text" placeholder="Es. Marco" class="w-full px-3.5 py-2.5 rounded-lg bg-studio-bg border border-studio-line text-sm text-studio-ink placeholder-studio-muted/60 focus:border-studio-orange focus:outline-none">
+                                    <div class="flex items-center justify-between mb-1">
+                                        <label for="client-name" class="block font-mono text-[11px] uppercase text-studio-muted">
+                                            Nome e Cognome <span class="text-studio-orange">*</span>
+                                        </label>
+                                        <span class="font-mono text-[10px] uppercase text-studio-orange">Obbligatorio</span>
+                                    </div>
+                                    <input id="client-name" type="text" required autocomplete="name" placeholder="Es. Marco Rossi" class="w-full px-3.5 py-2.5 rounded-lg bg-studio-bg border border-studio-line text-sm text-studio-ink placeholder-studio-muted/60 focus:border-studio-orange focus:outline-none transition-colors">
+                                    <p id="client-name-error" class="hidden text-xs text-red-400 font-mono mt-1.5">
+                                        Inserisci sia il nome che il cognome per procedere.
+                                    </p>
                                 </div>
                                 <div>
                                     <label for="client-notes" class="block font-mono text-[11px] uppercase text-studio-muted mb-1">Note / Dettagli</label>
                                     <textarea id="client-notes" rows="2" placeholder="Es. Uso esterno, serve robusto, oppure allego foto su WhatsApp..." class="w-full px-3.5 py-2.5 rounded-lg bg-studio-bg border border-studio-line text-sm text-studio-ink placeholder-studio-muted/60 focus:border-studio-orange focus:outline-none resize-none"></textarea>
+                                </div>
+
+                                <!-- Box Allegato 3D visibile automaticamente quando viene caricato un file .STL -->
+                                <div id="quote-attachment-box" class="hidden p-3 rounded-lg bg-studio-bg border border-studio-orange/50 flex items-center justify-between gap-3">
+                                    <div class="flex items-center gap-2.5 min-w-0">
+                                        <div class="w-8 h-8 rounded-md bg-studio-orange/15 text-studio-orange flex items-center justify-center shrink-0">
+                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13"/></svg>
+                                        </div>
+                                        <div class="min-w-0">
+                                            <div id="quote-attachment-name" class="font-mono text-xs text-studio-ink truncate">file.stl</div>
+                                            <div class="font-mono text-[10px] text-studio-orange">
+                                                Allegato pronto • <span id="quote-attachment-size">0 KB</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <button id="quote-attachment-clear" type="button" title="Rimuovi allegato" aria-label="Rimuovi file allegato" class="w-7 h-7 rounded-md hover:bg-studio-panel text-studio-muted hover:text-red-400 flex items-center justify-center shrink-0 transition-colors">
+                                        ✕
+                                    </button>
                                 </div>
                             </div>
 
@@ -939,6 +965,59 @@
         </div>
     </div>
 
+    <!-- =========================================================
+         MODALE 3: INVIO PREVENTIVO CON FILE .STL ALLEGATO
+    ========================================================== -->
+    <div id="attachment-send-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+        <div class="w-full max-w-md rounded-lg bg-studio-paper border border-studio-line shadow-2xl overflow-hidden">
+            <div class="px-5 py-4 bg-[#171A20] border-b border-studio-line flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-studio-orange">
+                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13"/></svg>
+                    <span id="attach-modal-title">Invio con Allegato 3D</span>
+                </div>
+                <button id="close-attach-modal-btn" type="button" aria-label="Chiudi" class="w-8 h-8 rounded-md hover:bg-studio-panel text-studio-muted hover:text-studio-ink flex items-center justify-center">✕</button>
+            </div>
+
+            <div class="p-5 space-y-4">
+                <!-- Riepilogo file caricato -->
+                <div class="p-3.5 rounded-lg bg-studio-bg border border-studio-line flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-lg bg-studio-orange/15 border border-studio-orange/30 text-studio-orange flex items-center justify-center shrink-0">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                    </div>
+                    <div class="min-w-0">
+                        <div id="attach-modal-filename" class="font-mono text-xs sm:text-sm font-semibold text-studio-ink truncate">modello.stl</div>
+                        <div id="attach-modal-filesize" class="font-mono text-[11px] text-studio-muted mt-0.5">0 KB • File 3D pronto</div>
+                    </div>
+                </div>
+
+                <p id="attach-modal-desc" class="text-xs sm:text-sm text-studio-muted leading-relaxed">
+                    Per motivi di sicurezza del browser, WhatsApp ed Email non permettono l'inserimento silenzioso di allegati da link web. Scegli come inviare preventivo e file:
+                </p>
+
+                <div class="space-y-2.5">
+                    <!-- Pulsante Condivisione Nativa con file allegato reale (visibile su iPhone/Android/browser compatibili) -->
+                    <button id="attach-native-share-btn" type="button" class="hidden w-full py-3.5 px-4 rounded-lg bg-studio-orange hover:bg-[#ff8d29] text-black font-bold text-sm flex items-center justify-center gap-2 transition-colors">
+                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
+                        <span>Condividi con File .STL Allegato</span>
+                    </button>
+
+                    <!-- Pulsante Apertura Diretta WhatsApp / Email con testo precompilato -->
+                    <button id="attach-direct-open-btn" type="button" class="w-full py-3.5 px-4 rounded-lg bg-[#25D366] hover:bg-[#20BD5A] text-black font-bold text-sm flex items-center justify-center gap-2 transition-colors">
+                        <span>Apri WhatsApp con testo pronto</span>
+                    </button>
+
+                    <button id="attach-copy-text-btn" type="button" class="w-full py-2.5 px-4 rounded-lg bg-studio-bg hover:bg-studio-panel border border-studio-line text-studio-ink font-medium text-xs transition-colors">
+                        Copia testo preventivo negli appunti
+                    </button>
+                </div>
+
+                <p class="text-[11px] font-mono text-studio-muted bg-studio-bg/80 border border-studio-line rounded-md p-2.5 leading-relaxed">
+                    Suggerimento: aprendo la chat o l'email diretta, tocca la graffetta 📎 e seleziona <span id="attach-modal-hint-file" class="text-studio-orange">modello.stl</span>.
+                </p>
+            </div>
+        </div>
+    </div>
+
     <!-- TOAST NOTIFICA -->
     <div id="toast" class="fixed bottom-4 right-4 left-4 sm:left-auto z-50 translate-y-24 opacity-0 pointer-events-none transition-all duration-300 sm:max-w-sm rounded-lg bg-studio-panel border border-studio-orange px-4 py-3 shadow-2xl flex items-center gap-3">
         <span class="w-2 h-2 rounded-full bg-studio-orange shrink-0"></span>
@@ -1109,6 +1188,7 @@
         const state = {
             mode: 'stl',
             stlLoaded: false,
+            stlFile: null,
             stlFileName: 'Demo: Staffa Tecnica LR',
             stlVolumeCm3: 24.8,
             stlDimsText: '60 × 45 × 30 mm',
@@ -1124,6 +1204,7 @@
             activeFilter: 'all',
             isAdminUnlocked: false,
             pendingDeleteId: null,
+            pendingSendChannel: null,
             lastQuote: {
                 minPrice: 9.5,
                 maxPrice: 12.0,
@@ -1430,6 +1511,65 @@
             return h > 0 ? `${h}h ${m.toString().padStart(2, '0')}m` : `${m}m`;
         }
 
+        function formatFileSize(bytes) {
+            if (!Number.isFinite(bytes) || bytes <= 0) return '0 KB';
+            if (bytes < 1024 * 1024) {
+                return `${Math.max(1, Math.round(bytes / 1024))} KB`;
+            }
+            return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+        }
+
+        function updateAttachmentBadgeUI() {
+            const box = document.getElementById('quote-attachment-box');
+            const nameEl = document.getElementById('quote-attachment-name');
+            const sizeEl = document.getElementById('quote-attachment-size');
+            if (!box || !nameEl || !sizeEl) return;
+
+            if (state.mode === 'stl' && state.stlLoaded && state.stlFile) {
+                nameEl.textContent = state.stlFile.name;
+                sizeEl.textContent = formatFileSize(state.stlFile.size);
+                box.classList.remove('hidden');
+            } else {
+                box.classList.add('hidden');
+            }
+        }
+
+        function setClientNameError(hasError) {
+            const input = document.getElementById('client-name');
+            const errEl = document.getElementById('client-name-error');
+            if (!input || !errEl) return;
+
+            if (hasError) {
+                input.classList.remove('border-studio-line');
+                input.classList.add('border-red-500');
+                errEl.classList.remove('hidden');
+            } else {
+                input.classList.remove('border-red-500');
+                input.classList.add('border-studio-line');
+                errEl.classList.add('hidden');
+            }
+        }
+
+        function validateClientFullName() {
+            const input = document.getElementById('client-name');
+            const raw = (input?.value || '').trim();
+            const parts = raw.split(/\s+/).filter(Boolean);
+            const isValid = parts.length >= 2 && parts[0].length >= 2 && parts[1].length >= 2;
+
+            if (!isValid) {
+                setClientNameError(true);
+                if (input) {
+                    input.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    input.focus();
+                }
+                showToast('Inserisci Nome e Cognome prima di inviare.');
+                return false;
+            }
+
+            setClientNameError(false);
+            return true;
+        }
+
         /* ======================================================
            5. MOTORE DI CALCOLO PREVENTIVO
         ======================================================= */
@@ -1525,12 +1665,15 @@
             const mat = config.materials[state.material];
             const layerLabel = document.getElementById('layer-select').selectedOptions[0].text;
             const urgencyLabel = state.urgency === 'express' ? 'Express 24-48h' : 'Standard (3-5 gg)';
+            const hasAttachedFile = Boolean(state.mode === 'stl' && state.stlLoaded && state.stlFile);
 
             const lines = [
                 `Ciao Lorenzo! Ti scrivo dal sito LR 3D Lab per un preventivo:`,
-                name ? `• Nome: ${name}` : null,
+                name ? `• Nome e Cognome: ${name}` : null,
                 state.mode === 'stl'
-                    ? `• File 3D: ${state.stlLoaded ? state.stlFileName : 'Da allegare in chat'} (${state.stlDimsText}, ~${state.lastQuote.weightGrams}g)`
+                    ? (hasAttachedFile
+                        ? `• File 3D allegato: ${state.stlFileName} (${formatFileSize(state.stlFile.size)} • ${state.stlDimsText}, ~${state.lastQuote.weightGrams}g)`
+                        : `• File 3D: Da allegare in chat (${state.stlDimsText}, ~${state.lastQuote.weightGrams}g)`)
                     : `• Taglia stimata: ${SIZE_PRESETS[state.manualPreset].label}`,
                 state.mode === 'manual' && state.cadHours > 0
                     ? `• Modellazione CAD: Sì (~${state.cadHours}h)`
@@ -1539,7 +1682,8 @@
                 `• Parametri: ${layerLabel} | Infill ${state.infill}%`,
                 `• Quantità: ${state.qty} pz | Consegna: ${urgencyLabel}`,
                 `• Stima indicativa sito: ${formatEuro(state.lastQuote.minPrice)} – ${formatEuro(state.lastQuote.maxPrice)}`,
-                notes ? `• Note: ${notes}` : null
+                notes ? `• Note: ${notes}` : null,
+                hasAttachedFile ? `📎 Allego il file "${state.stlFileName}" a questa richiesta.` : null
             ].filter(Boolean);
 
             return lines.join('\n');
@@ -1797,10 +1941,12 @@
             });
             setViewerGeometry(geom);
             state.stlLoaded = false;
+            state.stlFile = null;
             state.stlFileName = 'Demo: Staffa Tecnica LR';
             state.stlVolumeCm3 = 24.8;
             state.stlDimsText = '60 × 45 × 30 mm';
             document.getElementById('viewer-filename').textContent = state.stlFileName;
+            updateAttachmentBadgeUI();
         }
 
         function setViewerGeometry(geometry) {
@@ -1984,14 +2130,14 @@
                     const parsed = parseSTLBuffer(ev.target.result);
                     setViewerGeometry(parsed.geometry);
                     state.stlLoaded = true;
+                    state.stlFile = file;
                     state.stlFileName = file.name;
                     state.stlVolumeCm3 = parsed.volumeCm3;
                     state.stlDimsText = parsed.dimsText;
                     document.getElementById('viewer-filename').textContent = file.name;
+                    updateAttachmentBadgeUI();
                     calculateQuote();
-                    showToast(`Analizzato "${file.name}" (${parsed.volumeCm3.toFixed(1)} cm³)`);
-                } catch (err) {
-                    console.error(err);
+                    showToast(`Analizzato "${file.name}" (${parsed.volumeCm3.toFixed(1)} cm³) — pronto da allegare!`);
                     showToast('Errore lettura file STL. Verifica che il file non sia danneggiato.');
                 }
             };
@@ -2019,6 +2165,7 @@
                 panelMan.classList.remove('hidden');
                 panelStl.classList.add('hidden');
             }
+            updateAttachmentBadgeUI();
             calculateQuote();
         }
 
@@ -2197,138 +2344,138 @@
                         const targetId = item.id;
                         const targetTitle = item.title;
                         confirmBtn.disabled = true;
-                        confirmBtn.textContent = '...';
+            const openDirectChannel = (channel) => {
+                const summary = buildQuoteSummaryText();
+                if (channel === 'whatsapp') {
+                    const msg = encodeURIComponent(summary);
+                    const phone = (config.whatsapp || '393330000000').replace(/[^\d]/g, '');
+                    window.open(`https://wa.me/${phone}?text=${msg}`, '_blank', 'noopener');
+                } else {
+                    const clientFullName = document.getElementById('client-name').value.trim();
+                    const subject = encodeURIComponent(`Richiesta Preventivo Stampa 3D — ${clientFullName}`);
+                    const body = encodeURIComponent(summary);
+                    window.location.href = `mailto:${config.email}?subject=${subject}&body=${body}`;
+                }
+            };
 
-                        try {
-                            if (db && currentUser) {
-                                await removeShowcaseItemFromCloud(targetId);
-                            }
-                            portfolioItems = portfolioItems.filter((p) => p.id !== targetId);
-                            state.pendingDeleteId = null;
-                            renderAdminShowcaseList();
-                            renderPortfolio(state.activeFilter);
-                            showToast(`Rimosso "${targetTitle}" dalla vetrina.`);
-                        } catch (err) {
-                            confirmBtn.disabled = false;
-                            confirmBtn.textContent = 'Conferma';
-                            showToast(err?.code === 'permission-denied'
-                                ? 'Permesso negato: pubblica le Regole di Sicurezza su Firestore.'
-                                : 'Errore durante la rimozione dal cloud.');
-                        }
+            const closeAttachmentModal = () => {
+                const modal = document.getElementById('attachment-send-modal');
+                if (!modal) return;
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                state.pendingSendChannel = null;
+            };
+
+            const openAttachmentModal = (channel) => {
+                state.pendingSendChannel = channel;
+                const modal = document.getElementById('attachment-send-modal');
+                const titleEl = document.getElementById('attach-modal-title');
+                const fileNameEl = document.getElementById('attach-modal-filename');
+                const fileSizeEl = document.getElementById('attach-modal-filesize');
+                const hintFileEl = document.getElementById('attach-modal-hint-file');
+                const nativeShareBtn = document.getElementById('attach-native-share-btn');
+                const directOpenBtn = document.getElementById('attach-direct-open-btn');
+
+                if (!modal || !state.stlFile) {
+                    openDirectChannel(channel);
+                    return;
+                }
+
+                titleEl.textContent = channel === 'whatsapp'
+                    ? 'WhatsApp + Allegato 3D'
+                    : 'Email + Allegato 3D';
+                fileNameEl.textContent = state.stlFile.name;
+                fileSizeEl.textContent = `${formatFileSize(state.stlFile.size)} • Pronto per l'invio`;
+                hintFileEl.textContent = state.stlFile.name;
+
+                let canShareFile = false;
+                try {
+                    canShareFile = Boolean(
+                        typeof navigator !== 'undefined' &&
+                        typeof navigator.share === 'function' &&
+                        typeof navigator.canShare === 'function' &&
+                        navigator.canShare({ files: [state.stlFile] })
+                    );
+                } catch (_) {
+                    canShareFile = false;
+                }
+
+                nativeShareBtn.classList.toggle('hidden', !canShareFile);
+
+                if (channel === 'whatsapp') {
+                    directOpenBtn.className = 'w-full py-3.5 px-4 rounded-lg bg-[#25D366] hover:bg-[#20BD5A] text-black font-bold text-sm flex items-center justify-center gap-2 transition-colors';
+                    directOpenBtn.textContent = 'Apri WhatsApp (testo pronto)';
+                } else {
+                    directOpenBtn.className = 'w-full py-3.5 px-4 rounded-lg bg-studio-ink hover:bg-white text-black font-bold text-sm flex items-center justify-center gap-2 transition-colors';
+                    directOpenBtn.textContent = 'Apri Email (testo pronto)';
+                }
+
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            };
+
+            const handleQuoteSend = (channel) => {
+                if (!validateClientFullName()) return;
+                if (state.mode === 'stl' && state.stlLoaded && state.stlFile) {
+                    openAttachmentModal(channel);
+                } else {
+                    openDirectChannel(channel);
+                }
+            };
+
+            document.getElementById('client-name').addEventListener('input', () => {
+                const raw = document.getElementById('client-name').value.trim();
+                const parts = raw.split(/\s+/).filter(Boolean);
+                if (parts.length >= 2 && parts[0].length >= 2 && parts[1].length >= 2) {
+                    setClientNameError(false);
+                }
+            });
+
+            document.getElementById('quote-attachment-clear').addEventListener('click', () => {
+                const fileInputEl = document.getElementById('stl-file-input');
+                if (fileInputEl) fileInputEl.value = '';
+                loadDemoMesh();
+                calculateQuote();
+                showToast('File .STL rimosso dal preventivo.');
+            });
+
+            document.getElementById('close-attach-modal-btn').addEventListener('click', closeAttachmentModal);
+            document.getElementById('attachment-send-modal').addEventListener('click', (e) => {
+                if (e.target.id === 'attachment-send-modal') closeAttachmentModal();
+            });
+
+            document.getElementById('attach-native-share-btn').addEventListener('click', async () => {
+                if (!state.stlFile) return;
+                const summary = buildQuoteSummaryText();
+                copyTextSafe(summary, 'Testo preventivo copiato: ora scegli WhatsApp o Mail!');
+                try {
+                    await navigator.share({
+                        title: 'Preventivo Stampa 3D — LR Lab',
+                        text: summary,
+                        files: [state.stlFile]
                     });
-                }
-
-                list.appendChild(row);
-            });
-        }
-
-        /* ======================================================
-           9. AVVIO APPLICAZIONE E COLLEGAMENTO EVENTI
-        ======================================================= */
-        function startApp() {
-            document.getElementById('year-now').textContent = new Date().getFullYear();
-
-            const menuBtn = document.getElementById('mobile-menu-btn');
-            const mobileNav = document.getElementById('mobile-nav');
-            const iconOpen = document.getElementById('menu-icon-open');
-            const iconClose = document.getElementById('menu-icon-close');
-
-            const toggleMobileMenu = (forceClose = false) => {
-                const isOpen = !mobileNav.classList.contains('hidden');
-                const shouldOpen = forceClose ? false : !isOpen;
-                mobileNav.classList.toggle('hidden', !shouldOpen);
-                iconOpen.classList.toggle('hidden', shouldOpen);
-                iconClose.classList.toggle('hidden', !shouldOpen);
-                menuBtn.setAttribute('aria-expanded', String(shouldOpen));
-            };
-
-            menuBtn.addEventListener('click', () => toggleMobileMenu());
-            document.querySelectorAll('.mobile-nav-link').forEach((link) => {
-                link.addEventListener('click', () => toggleMobileMenu(true));
-            });
-
-            renderMaterialButtons();
-            renderColorSwatches();
-            renderPortfolio('all');
-            initThreeViewer();
-            calculateQuote();
-            initCloudSync();
-
-            document.getElementById('tab-stl-btn').addEventListener('click', () => switchQuoteMode('stl'));
-            document.getElementById('tab-manual-btn').addEventListener('click', () => switchQuoteMode('manual'));
-
-            const dropzone = document.getElementById('stl-dropzone');
-            const fileInput = document.getElementById('stl-file-input');
-            dropzone.addEventListener('click', () => fileInput.click());
-            fileInput.addEventListener('change', (e) => handleSTLFile(e.target.files[0]));
-
-            dropzone.addEventListener('dragover', (e) => {
-                e.preventDefault();
-                dropzone.classList.add('bg-studio-panel');
-            });
-            dropzone.addEventListener('dragleave', () => dropzone.classList.remove('bg-studio-panel'));
-            dropzone.addEventListener('drop', (e) => {
-                e.preventDefault();
-                dropzone.classList.remove('bg-studio-panel');
-                if (e.dataTransfer.files && e.dataTransfer.files[0]) {
-                    handleSTLFile(e.dataTransfer.files[0]);
+                    closeAttachmentModal();
+                } catch (err) {
+                    if (err && err.name !== 'AbortError') {
+                        showToast('Condivisione diretta non supportata su questo browser: usa il pulsante qui sotto.');
+                    }
                 }
             });
 
-            document.getElementById('toggle-wireframe-btn').addEventListener('click', (e) => {
-                state.wireframe = !state.wireframe;
-                if (meshMaterial) meshMaterial.wireframe = state.wireframe;
-                e.currentTarget.classList.toggle('text-studio-orange', state.wireframe);
-                e.currentTarget.classList.toggle('border-studio-orange', state.wireframe);
-            });
-            document.getElementById('reset-demo-btn').addEventListener('click', () => {
-                rotX = 0.42;
-                rotY = 0.65;
-                updateCameraOrbit();
+            document.getElementById('attach-direct-open-btn').addEventListener('click', () => {
+                const channel = state.pendingSendChannel || 'whatsapp';
+                const fileName = state.stlFileName;
+                closeAttachmentModal();
+                openDirectChannel(channel);
+                showToast(`Aperto! Allega "${fileName}" con la graffetta 📎`);
             });
 
-            document.querySelectorAll('.size-preset-btn').forEach((btn) => {
-                btn.addEventListener('click', () => selectSizePreset(btn.dataset.preset));
-            });
-            document.getElementById('cad-complexity').addEventListener('change', (e) => {
-                state.cadHours = parseFloat(e.target.value) || 0;
-                calculateQuote();
+            document.getElementById('attach-copy-text-btn').addEventListener('click', () => {
+                copyTextSafe(buildQuoteSummaryText(), 'Testo preventivo copiato negli appunti!');
             });
 
-            document.getElementById('layer-select').addEventListener('change', (e) => {
-                state.layer = e.target.value;
-                calculateQuote();
-            });
-            document.getElementById('infill-select').addEventListener('change', (e) => {
-                state.infill = parseInt(e.target.value, 10) || 20;
-                calculateQuote();
-            });
-            document.getElementById('urgency-select').addEventListener('change', (e) => {
-                state.urgency = e.target.value;
-                calculateQuote();
-            });
-
-            const qtyInput = document.getElementById('qty-input');
-            const setQty = (val) => {
-                state.qty = Math.max(1, Math.min(500, val));
-                qtyInput.value = state.qty;
-                calculateQuote();
-            };
-            document.getElementById('qty-minus').addEventListener('click', () => setQty(state.qty - 1));
-            document.getElementById('qty-plus').addEventListener('click', () => setQty(state.qty + 1));
-            qtyInput.addEventListener('input', (e) => setQty(parseInt(e.target.value, 10) || 1));
-
-            document.getElementById('send-whatsapp-btn').addEventListener('click', () => {
-                const msg = encodeURIComponent(buildQuoteSummaryText());
-                const phone = (config.whatsapp || '393330000000').replace(/[^\d]/g, '');
-                window.open(`https://wa.me/${phone}?text=${msg}`, '_blank', 'noopener');
-            });
-
-            document.getElementById('send-email-btn').addEventListener('click', () => {
-                const subject = encodeURIComponent('Richiesta Preventivo Stampa 3D — LR Lab');
-                const body = encodeURIComponent(buildQuoteSummaryText());
-                window.location.href = `mailto:${config.email}?subject=${subject}&body=${body}`;
-            });
+            document.getElementById('send-whatsapp-btn').addEventListener('click', () => handleQuoteSend('whatsapp'));
+            document.getElementById('send-email-btn').addEventListener('click', () => handleQuoteSend('email'));
 
             document.getElementById('copy-quote-btn').addEventListener('click', () => {
                 copyTextSafe(buildQuoteSummaryText(), 'Riepilogo preventivo copiato!');
