@@ -1846,6 +1846,7 @@
         let prevPointer = { x: 0, y: 0 };
         let pinchStartDist = null;
         let cameraRadius = 115;
+        let defaultCameraRadius = 115;
         let rotX = 0.45;
         let rotY = 0.65;
 
@@ -1971,7 +1972,8 @@
             currentMesh.userData.centerY = size.y * 0.45;
             scene.add(currentMesh);
 
-            cameraRadius = maxDim * 2.15;
+            defaultCameraRadius = maxDim * 2.15;
+            cameraRadius = defaultCameraRadius;
             rotX = 0.42;
             rotY = 0.65;
             updateCameraOrbit();
@@ -2138,6 +2140,8 @@
                     updateAttachmentBadgeUI();
                     calculateQuote();
                     showToast(`Analizzato "${file.name}" (${parsed.volumeCm3.toFixed(1)} cm³) — pronto da allegare!`);
+                } catch (err) {
+                    console.error('Errore parsing STL:', err);
                     showToast('Errore lettura file STL. Verifica che il file non sia danneggiato.');
                 }
             };
@@ -2344,6 +2348,164 @@
                         const targetId = item.id;
                         const targetTitle = item.title;
                         confirmBtn.disabled = true;
+                        confirmBtn.textContent = '...';
+                        try {
+                            if (db && currentUser) {
+                                await removeShowcaseItemFromCloud(targetId);
+                            } else {
+                                portfolioItems = portfolioItems.filter((p) => p.id !== targetId);
+                                renderPortfolio(state.activeFilter);
+                            }
+                            state.pendingDeleteId = null;
+                            renderAdminShowcaseList();
+                            showToast(`"${targetTitle}" rimosso dalla vetrina.`);
+                        } catch (err) {
+                            showToast(err?.code === 'permission-denied'
+                                ? 'Permesso negato: verifica le Regole su Firestore.'
+                                : 'Errore rimozione pezzo. Riprova.');
+                            confirmBtn.disabled = false;
+                            confirmBtn.textContent = 'Conferma';
+                        }
+                    });
+                }
+
+                list.appendChild(row);
+            });
+        }
+
+        /* ======================================================
+           9. INIZIALIZZAZIONE GENERALE & EVENT LISTENERS
+        ======================================================= */
+        function startApp() {
+            const yearEl = document.getElementById('year-now');
+            if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+            renderMaterialButtons();
+            renderColorSwatches();
+            renderPortfolio('all');
+            calculateQuote();
+            updateAttachmentBadgeUI();
+            initThreeViewer();
+            initCloudSync();
+
+            // Menu Mobile
+            const mobileBtn = document.getElementById('mobile-menu-btn');
+            const mobileNav = document.getElementById('mobile-nav');
+            const iconOpen = document.getElementById('menu-icon-open');
+            const iconClose = document.getElementById('menu-icon-close');
+
+            const closeMobileNav = () => {
+                if (!mobileNav) return;
+                mobileNav.classList.add('hidden');
+                iconOpen?.classList.remove('hidden');
+                iconClose?.classList.add('hidden');
+                mobileBtn?.setAttribute('aria-expanded', 'false');
+            };
+
+            mobileBtn?.addEventListener('click', () => {
+                const isOpen = !mobileNav.classList.contains('hidden');
+                if (isOpen) {
+                    closeMobileNav();
+                } else {
+                    mobileNav.classList.remove('hidden');
+                    iconOpen?.classList.add('hidden');
+                    iconClose?.classList.remove('hidden');
+                    mobileBtn.setAttribute('aria-expanded', 'true');
+                }
+            });
+
+            document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+                link.addEventListener('click', closeMobileNav);
+            });
+
+            // Switch Modalità STL / Manuale
+            document.getElementById('tab-stl-btn').addEventListener('click', () => switchQuoteMode('stl'));
+            document.getElementById('tab-manual-btn').addEventListener('click', () => switchQuoteMode('manual'));
+
+            // Dropzone & Upload File STL
+            const dropzone = document.getElementById('stl-dropzone');
+            const fileInput = document.getElementById('stl-file-input');
+
+            dropzone.addEventListener('click', () => fileInput.click());
+            dropzone.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                dropzone.classList.add('bg-studio-orange/10');
+            });
+            dropzone.addEventListener('dragleave', () => {
+                dropzone.classList.remove('bg-studio-orange/10');
+            });
+            dropzone.addEventListener('drop', (e) => {
+                e.preventDefault();
+                dropzone.classList.remove('bg-studio-orange/10');
+                const file = e.dataTransfer?.files?.[0];
+                if (file) handleSTLFile(file);
+            });
+            fileInput.addEventListener('change', (e) => {
+                const file = e.target.files?.[0];
+                if (file) handleSTLFile(file);
+            });
+
+            // Controlli Viewer 3D
+            document.getElementById('toggle-wireframe-btn').addEventListener('click', (e) => {
+                state.wireframe = !state.wireframe;
+                if (meshMaterial) meshMaterial.wireframe = state.wireframe;
+                e.currentTarget.classList.toggle('border-studio-orange', state.wireframe);
+                e.currentTarget.classList.toggle('text-studio-orange', state.wireframe);
+            });
+
+            document.getElementById('reset-demo-btn').addEventListener('click', () => {
+                cameraRadius = defaultCameraRadius;
+                rotX = 0.42;
+                rotY = 0.65;
+                updateCameraOrbit();
+            });
+
+            // Taglie Manuali & CAD
+            document.querySelectorAll('.size-preset-btn').forEach((btn) => {
+                btn.addEventListener('click', () => selectSizePreset(btn.dataset.preset));
+            });
+
+            document.getElementById('cad-complexity').addEventListener('change', (e) => {
+                state.cadHours = parseFloat(e.target.value) || 0;
+                calculateQuote();
+            });
+
+            // Parametri Stampa
+            document.getElementById('layer-select').addEventListener('change', (e) => {
+                state.layer = e.target.value;
+                calculateQuote();
+            });
+
+            document.getElementById('infill-select').addEventListener('change', (e) => {
+                state.infill = parseInt(e.target.value, 10) || 20;
+                calculateQuote();
+            });
+
+            const qtyInput = document.getElementById('qty-input');
+            const setQty = (val) => {
+                const clamped = Math.max(1, Math.min(500, parseInt(val, 10) || 1));
+                state.qty = clamped;
+                qtyInput.value = String(clamped);
+                calculateQuote();
+            };
+
+            document.getElementById('qty-minus').addEventListener('click', () => setQty(state.qty - 1));
+            document.getElementById('qty-plus').addEventListener('click', () => setQty(state.qty + 1));
+            qtyInput.addEventListener('change', (e) => setQty(e.target.value));
+            qtyInput.addEventListener('input', (e) => {
+                const parsed = parseInt(e.target.value, 10);
+                if (Number.isFinite(parsed) && parsed >= 1 && parsed <= 500) {
+                    state.qty = parsed;
+                    calculateQuote();
+                }
+            });
+
+            document.getElementById('urgency-select').addEventListener('change', (e) => {
+                state.urgency = e.target.value;
+                calculateQuote();
+            });
+
+            // Invio Preventivo (WhatsApp / Email) + Nome Obbligatorio + Allegato STL
             const openDirectChannel = (channel) => {
                 const summary = buildQuoteSummaryText();
                 if (channel === 'whatsapp') {
@@ -2481,6 +2643,7 @@
                 copyTextSafe(buildQuoteSummaryText(), 'Riepilogo preventivo copiato!');
             });
 
+            // Filtri Vetrina
             document.querySelectorAll('.filter-btn').forEach((btn) => {
                 btn.addEventListener('click', () => {
                     document.querySelectorAll('.filter-btn').forEach((b) => {
@@ -2491,9 +2654,13 @@
                 });
             });
 
+            // Modale Login & Console Admin
             document.getElementById('header-lock-btn').addEventListener('click', openAuthOrAdmin);
             document.getElementById('footer-lock-btn').addEventListener('click', openAuthOrAdmin);
             document.getElementById('close-auth-btn').addEventListener('click', closeAuthModal);
+            document.getElementById('auth-modal').addEventListener('click', (e) => {
+                if (e.target.id === 'auth-modal') closeAuthModal();
+            });
 
             document.getElementById('auth-form').addEventListener('submit', async (e) => {
                 e.preventDefault();
@@ -2541,6 +2708,10 @@
             });
 
             document.getElementById('close-admin-btn').addEventListener('click', closeAdminModal);
+            document.getElementById('admin-modal').addEventListener('click', (e) => {
+                if (e.target.id === 'admin-modal') closeAdminModal();
+            });
+
             document.getElementById('lock-session-btn').addEventListener('click', async () => {
                 try {
                     if (auth) await signOut(auth);
@@ -2631,6 +2802,15 @@
                 } finally {
                     submitBtn.disabled = false;
                     submitBtn.textContent = origText;
+                }
+            });
+
+            // Chiusura rapida modali con tasto ESC
+            window.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    closeAuthModal();
+                    closeAdminModal();
+                    closeAttachmentModal();
                 }
             });
         }
