@@ -3,15 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Lorenzo Russo — Card Digitale NFC & Stampa 3D</title>
+    <title>Lorenzo Russo 3D Lab — Pass Personale, Stato Stampa & Porta un Amico</title>
 
     <!-- Meta Tag & Anteprima Social -->
-    <meta name="description" content="Biglietto da visita digitale di Lorenzo Russo — Laboratorio Stampa 3D FDM, CAD, prototipi e gadget NFC. Salva il contatto o calcola subito un preventivo.">
+    <meta name="description" content="Pass Personale LR 3D Lab: -5% fisso sempre, 1 stampa omaggio ogni 10 pagate (max 15€), stato della stampa 3D in tempo reale e programma Porta un Amico (-10%).">
     <meta name="robots" content="index, follow">
     <meta name="theme-color" content="#14161A">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="LR 3D Card">
+    <meta name="apple-mobile-web-app-title" content="LR 3D Pass">
     <link rel="canonical" href="https://lorenzorusso3d.it/card.html">
 
     <!-- Icone LR -->
@@ -19,22 +19,19 @@
     <link rel="apple-touch-icon" sizes="180x180" href="https://lorenzorusso3d.it/logo.jpg">
 
     <!-- Open Graph -->
-    <meta property="og:type" content="profile">
-    <meta property="og:title" content="Lorenzo Russo — Stampa 3D FDM & CAD">
-    <meta property="og:description" content="Salva il contatto in rubrica, scarica la tessera sconto o calcola subito un preventivo 3D.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Pass Personale LR 3D Lab — Stampa 3D su Misura">
+    <meta property="og:description" content="Sconto fisso -5%, 1 stampa gratis ogni 10, stato lavorazione live e invito amici -10%.">
     <meta property="og:url" content="https://lorenzorusso3d.it/card.html">
     <meta property="og:image" content="https://lorenzorusso3d.it/logo.jpg">
 
-    <!-- Fonts coerenti col sito principale -->
+    <!-- Fonts coerenti con lorenzorusso3d.it -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-
-    <!-- QRCode.js per generare il QR Code offline sul dispositivo -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
     <script>
         tailwind.config = {
@@ -63,7 +60,7 @@
     </script>
 
     <style>
-        /* Griglia tecnica CAD coerente con lorenzorusso3d.it */
+        /* Griglia tecnica CAD coerente con il sito principale */
         .drafting-bg {
             background-color: #14161A;
             background-image:
@@ -72,318 +69,417 @@
             background-size: 28px 28px;
         }
 
-        /* Effetto superficie anodizzata sulla card fisica */
-        .metal-card {
-            background: linear-gradient(145deg, #21252D 0%, #171A20 62%, #1D2027 100%);
-            box-shadow: 0 24px 50px -20px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+        /* Effetto scheda metallica anodizzata per il Pass Nominativo */
+        .vip-pass-card {
+            background: linear-gradient(145deg, #232730 0%, #171A20 58%, #1E2129 100%);
+            box-shadow: 0 24px 50px -22px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.07);
         }
 
-        /* Croci di registro angolari */
-        .reg-corner {
-            position: relative;
+        /* Effetto luce live per lo stato "In stampa" */
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(240, 127, 25, 0.45); }
+            50% { box-shadow: 0 0 0 8px rgba(240, 127, 25, 0); }
         }
-        .reg-corner::before,
-        .reg-corner::after {
-            content: '+';
-            position: absolute;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 11px;
-            line-height: 1;
-            color: rgba(240, 127, 25, 0.55);
-            pointer-events: none;
-            user-select: none;
+        .pulse-orange {
+            animation: pulseGlow 2s infinite;
         }
-        .reg-corner::before { top: 10px; left: 12px; }
-        .reg-corner::after { bottom: 10px; right: 12px; }
 
-        /* Contenitore QR ben centrato */
-        #wallet-qrcode-box img,
-        #wallet-qrcode-box canvas {
-            margin: 0 auto;
-            display: block;
-            border-radius: 4px;
+        /* Barra di stampa animata */
+        @keyframes printStripes {
+            0% { background-position: 0 0; }
+            100% { background-position: 36px 0; }
         }
+        .printing-bar {
+            background-image: linear-gradient(
+                45deg,
+                rgba(0, 0, 0, 0.22) 25%,
+                transparent 25%,
+                transparent 50%,
+                rgba(0, 0, 0, 0.22) 50%,
+                rgba(0, 0, 0, 0.22) 75%,
+                transparent 75%,
+                transparent
+            );
+            background-size: 18px 18px;
+            animation: printStripes 1.1s linear infinite;
+        }
+
+        /* Scrollbar discreta */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #14161A; }
+        ::-webkit-scrollbar-thumb { background: #2D323D; border-radius: 4px; }
     </style>
 </head>
 <body class="drafting-bg text-studio-ink font-sans antialiased min-h-screen flex flex-col justify-between selection:bg-studio-orange selection:text-black">
 
     <!-- =========================================================
-         CONTENITORE PRINCIPALE MOBILE-FIRST
+         TOPBAR MINIMA
     ========================================================== -->
-    <main class="w-full max-w-md mx-auto px-4 pt-5 pb-10 space-y-5">
-
-        <!-- Topbar minima tecnica -->
-        <div class="flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-widest text-studio-muted px-1">
-            <span class="flex items-center gap-2">
+    <header class="w-full max-w-md mx-auto px-4 pt-4">
+        <div class="flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-widest text-studio-muted">
+            <a href="https://lorenzorusso3d.it/" class="flex items-center gap-2 hover:text-studio-ink transition-colors">
                 <span class="w-2 h-2 rounded-full bg-studio-orange"></span>
-                <span>NFC PASS // LR-3D</span>
-            </span>
-            <a href="https://lorenzorusso3d.it/" class="hover:text-studio-orange transition-colors">
-                lorenzorusso3d.it ↗
+                <span>LR 3D LAB // PASS</span>
             </a>
+            <div class="flex items-center gap-3">
+                <a href="https://lorenzorusso3d.it/#preventivatore" class="hover:text-studio-orange transition-colors">
+                    Preventivatore ↗
+                </a>
+                <button id="top-lock-btn" type="button" title="Gestione Clienti (Lorenzo)" aria-label="Area Riservata Lorenzo" class="w-8 h-8 rounded-lg bg-studio-paper hover:bg-studio-panel border border-studio-line hover:border-studio-orange/70 text-studio-muted hover:text-studio-orange flex items-center justify-center transition-colors">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                </button>
+            </div>
         </div>
+    </header>
+
+    <!-- =========================================================
+         AREA CONTENUTO PRINCIPALE (CAMBIA TRA HOME PUBBLICA E PASS NOMINATIVO)
+    ========================================================== -->
+    <main class="w-full max-w-md mx-auto px-4 py-4 flex-1 space-y-4">
+
+        <!-- STATO DI CARICAMENTO PASS -->
+        <section id="view-loading" class="hidden py-16 text-center space-y-3">
+            <div class="w-10 h-10 mx-auto rounded-full border-2 border-studio-line border-t-studio-orange animate-spin"></div>
+            <p class="font-mono text-xs text-studio-muted">Caricamento del tuo Pass Personale LR...</p>
+        </section>
 
         <!-- =========================================================
-             1. BIGLIETTO DA VISITA FISICO-DIGITALE LR
+             VISTA A: HOME PUBBLICA / ATTIVAZIONE PASS / INVITO AMICO
+             (Mostrata quando qualcuno apre lorenzorusso3d.it/card.html o ?ref=...)
         ========================================================== -->
-        <section class="metal-card reg-corner rounded-2xl border border-studio-line overflow-hidden">
-            <!-- Barra superiore scheda -->
-            <div class="px-5 pt-5 pb-4 flex items-center justify-between gap-3 border-b border-studio-line/70">
-                <div class="flex items-center gap-3.5 min-w-0">
-                    <!-- Logo immagine reale con fallback vettoriale LR -->
+        <div id="view-public" class="space-y-4">
+
+            <!-- Banner Speciale "Invitato da un Amico" (visibile solo con ?ref=...) -->
+            <section id="referral-welcome-banner" class="hidden rounded-2xl bg-gradient-to-br from-emerald-500/20 via-studio-paper to-studio-orange/15 border border-emerald-400/50 p-4 space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                    <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-mono text-[10px] uppercase tracking-wider font-semibold">
+                        Invito Amico Attivo
+                    </span>
+                    <span class="font-mono text-xs font-bold text-emerald-300">-10% 1° ORDINE</span>
+                </div>
+                <p class="text-sm text-studio-ink leading-snug">
+                    Ti ha invitato <strong id="ref-inviter-name" class="text-studio-orange">un amico</strong>! Attiva il tuo Pass qui sotto per bloccare subito il <strong class="text-emerald-300">-10% sulla tua prima stampa 3D</strong> (e regalare 1 timbro al tuo amico).
+                </p>
+            </section>
+
+            <!-- Biglietto Principale Lorenzo Russo -->
+            <section class="vip-pass-card rounded-2xl border border-studio-line overflow-hidden">
+                <div class="p-5 flex items-center gap-3.5 border-b border-studio-line/70">
                     <div class="w-14 h-14 rounded-xl bg-[#272B33] border border-studio-line overflow-hidden flex items-center justify-center shrink-0">
-                        <img id="card-logo-img" src="https://lorenzorusso3d.it/logo.jpg" alt="Logo Lorenzo Russo 3D" class="w-full h-full object-cover" onerror="this.classList.add('hidden'); document.getElementById('card-logo-svg').classList.remove('hidden');">
-                        <svg id="card-logo-svg" viewBox="0 0 64 64" class="hidden w-10 h-10" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo LR">
+                        <img src="https://lorenzorusso3d.it/logo.jpg" alt="Logo Lorenzo Russo 3D" class="w-full h-full object-cover" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
+                        <svg viewBox="0 0 64 64" class="hidden w-10 h-10" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo LR">
                             <path d="M11 16H20V43H30V50H11V16Z" stroke="#F07F19" stroke-width="2"/>
-                            <path d="M11 16L20 43M20 16L11 43M20 43L30 50" stroke="#F07F19" stroke-width="0.9" stroke-opacity="0.7"/>
-                            <rect x="41" y="7" width="8" height="5" rx="1" fill="#C76108"/>
-                            <path d="M42 12L45 16L48 12H42Z" fill="#F07F19"/>
                             <path d="M34 17H47C52.5 17 56 20.5 56 26C56 30.2 53.5 33.4 49.8 34.6L56.5 50H48.5L42.8 36H41V50H34V17ZM41 23V30H46.2C48.3 30 49.5 28.6 49.5 26.5C49.5 24.4 48.3 23 46.2 23H41Z" fill="#F07F19"/>
                         </svg>
                     </div>
                     <div class="min-w-0">
-                        <h1 id="card-name" class="font-display text-xl sm:text-2xl font-bold text-studio-ink tracking-tight truncate">
-                            Lorenzo Russo
-                        </h1>
-                        <p id="card-role" class="font-mono text-[11px] uppercase tracking-wider text-studio-orange mt-0.5 truncate">
-                            Stampa 3D FDM • CAD & Prototipi
+                        <h1 class="font-display text-xl font-bold text-studio-ink tracking-tight truncate">Lorenzo Russo</h1>
+                        <p class="font-mono text-[11px] uppercase tracking-wider text-studio-orange mt-0.5 truncate">Stampa 3D FDM • CAD & Ricambi</p>
+                        <p class="text-xs text-studio-muted mt-1">Pass Clienti & Stato Stampe Live</p>
+                    </div>
+                </div>
+
+                <!-- 3 Vantaggi Chiari (perché scegliere LR) -->
+                <div class="p-4 grid grid-cols-3 gap-2 text-center border-b border-studio-line/70 bg-studio-bg/40">
+                    <div class="p-2.5 rounded-xl bg-studio-paper/80 border border-studio-line">
+                        <div class="font-display font-bold text-base text-studio-orange">-5%</div>
+                        <div class="text-[10px] text-studio-muted leading-tight mt-0.5">Fisso sempre col Pass</div>
+                    </div>
+                    <div class="p-2.5 rounded-xl bg-studio-paper/80 border border-studio-line">
+                        <div class="font-display font-bold text-base text-studio-ink">10 → 1</div>
+                        <div class="text-[10px] text-studio-muted leading-tight mt-0.5">Gratis (fino a 15 €)</div>
+                    </div>
+                    <div class="p-2.5 rounded-xl bg-studio-paper/80 border border-studio-line">
+                        <div class="font-display font-bold text-base text-emerald-400">LIVE</div>
+                        <div class="text-[10px] text-studio-muted leading-tight mt-0.5">Segui la tua stampa</div>
+                    </div>
+                </div>
+
+                <!-- Form Attivazione Rapida Pass Nominativo (0 sforzo per Lorenzo!) -->
+                <form id="self-activate-form" class="p-5 space-y-3">
+                    <div>
+                        <div class="flex items-center justify-between">
+                            <span class="font-display font-semibold text-sm text-studio-ink">Attiva il tuo Pass Nominativo Gratis</span>
+                            <span class="font-mono text-[10px] text-studio-orange uppercase">10 sec</span>
+                        </div>
+                        <p class="text-xs text-studio-muted mt-0.5">
+                            Ti permette di raccogliere i 10 timbri reali, seguire le stampe dal vivo, ristampare in 1 clic e invitare amici.
                         </p>
                     </div>
-                </div>
 
-                <!-- Icona Onde NFC -->
-                <div class="w-9 h-9 rounded-lg bg-studio-bg/80 border border-studio-line flex items-center justify-center text-studio-orange shrink-0" title="Tag NFC attivo">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8.5 16.5a5 5 0 010-9m3 12a9 9 0 010-15m3 12a5 5 0 000-9"/>
-                    </svg>
+                    <div>
+                        <label for="new-client-fullname" class="sr-only">Nome e Cognome</label>
+                        <input id="new-client-fullname" type="text" required autocomplete="name" placeholder="Il tuo Nome e Cognome (es. Marco Rossi)" class="w-full px-3.5 py-3 rounded-xl bg-studio-bg border border-studio-line text-sm text-studio-ink placeholder-studio-muted/60 focus:border-studio-orange focus:outline-none">
+                    </div>
+
+                    <button type="submit" id="self-activate-btn" class="w-full py-3.5 px-4 rounded-xl bg-studio-orange hover:bg-[#ff8d29] active:scale-[0.99] text-black font-bold text-sm flex items-center justify-center gap-2 transition-all">
+                        <span>Richiedi Pass su WhatsApp</span>
+                        <span aria-hidden="true">→</span>
+                    </button>
+
+                    <button id="open-demo-pass-btn" type="button" class="w-full py-2 text-center font-mono text-[11px] text-studio-muted hover:text-studio-orange transition-colors">
+                        Guarda un'anteprima demo del Pass →
+                    </button>
+                </form>
+            </section>
+
+            <!-- Hai già un Pass? Riaprilo inserendo il tuo nome -->
+            <section class="rounded-2xl bg-studio-paper border border-studio-line p-4 space-y-3">
+                <div class="flex items-center justify-between">
+                    <span class="font-display font-semibold text-sm text-studio-ink">Hai già un Pass LR?</span>
+                    <span class="font-mono text-[10px] text-studio-muted uppercase">Accesso rapido</span>
                 </div>
+                <form id="lookup-pass-form" class="flex gap-2">
+                    <input id="lookup-pass-input" type="text" required placeholder="Scrivi il tuo Nome e Cognome..." class="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl bg-studio-bg border border-studio-line text-sm text-studio-ink placeholder-studio-muted/60 focus:border-studio-orange focus:outline-none">
+                    <button id="lookup-pass-btn" type="submit" class="px-4 py-2.5 rounded-xl bg-studio-bg hover:bg-studio-panel border border-studio-orange/60 text-studio-orange font-mono text-xs font-semibold shrink-0 transition-colors">
+                        Apri
+                    </button>
+                </form>
+                <p id="lookup-pass-error" class="hidden text-xs text-red-400 font-mono">
+                    Pass non trovato. Controlla il nome o richiedilo qui sopra!
+                </p>
+            </section>
+
+            <!-- Azioni Rapide Lab -->
+            <section class="grid grid-cols-2 gap-2.5">
+                <button id="public-save-vcard-btn" type="button" class="py-3 px-3 rounded-xl bg-studio-paper hover:bg-studio-panel border border-studio-line text-xs font-semibold text-studio-ink flex items-center justify-center gap-2 transition-colors">
+                    <svg class="w-4 h-4 text-studio-orange shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"/></svg>
+                    <span>Salva Contatto</span>
+                </button>
+                <a href="https://lorenzorusso3d.it/#preventivatore" class="py-3 px-3 rounded-xl bg-studio-paper hover:bg-studio-panel border border-studio-line text-xs font-semibold text-studio-ink flex items-center justify-center gap-2 transition-colors">
+                    <svg class="w-4 h-4 text-studio-orange shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+                    <span>Preventivo STL</span>
+                </a>
+            </section>
+        </div>
+
+        <!-- =========================================================
+             VISTA B: PASS PERSONALE NOMINATIVO LIVE DEL CLIENTE
+             (Mostrata su lorenzorusso3d.it/card.html?c=nome-cognome o Demo)
+        ========================================================== -->
+        <div id="view-pass" class="hidden space-y-4">
+
+            <!-- Banner solo se è in Modalità Anteprima Demo -->
+            <div id="demo-mode-banner" class="hidden rounded-xl bg-studio-orange/15 border border-studio-orange/50 px-3.5 py-2.5 flex items-center justify-between gap-2 text-xs">
+                <span class="text-studio-ink"><strong class="text-studio-orange">Modalità Demo:</strong> esempio reale di Pass Cliente.</span>
+                <button id="exit-demo-btn" type="button" class="px-2.5 py-1 rounded-md bg-studio-orange text-black font-bold text-[11px] shrink-0">
+                    Esci
+                </button>
             </div>
 
-            <!-- Descrizione & Città -->
-            <div class="px-5 py-4 space-y-3">
-                <p id="card-bio" class="text-sm text-studio-muted leading-relaxed">
-                    Dal disegno CAD al pezzo reale, strato su strato. Stampo su misura ricambi tecnici, prototipi funzionali e gadget NFC personalizzati.
-                </p>
-
-                <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-studio-line/60 font-mono text-[11px] text-studio-muted">
-                    <span id="card-city" class="flex items-center gap-1.5">
-                        <svg class="w-3.5 h-3.5 text-studio-orange shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                        <span>Italia • Ritiro & Spedizione</span>
+            <!-- 1. INTESTAZIONE TESSERA NOMINATIVA VIP -->
+            <section class="vip-pass-card rounded-2xl border border-studio-orange/45 overflow-hidden">
+                <div class="px-5 py-3 bg-studio-orange/10 border-b border-studio-orange/25 flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                        <span class="font-mono text-[10px] uppercase tracking-widest text-studio-orange font-bold">Pass Personale Attivo</span>
+                    </div>
+                    <span id="pass-code-badge" class="font-mono text-[10px] text-studio-ink bg-studio-bg/80 border border-studio-line px-2 py-0.5 rounded">
+                        LR-MARCO
                     </span>
-                    <span id="card-domain-badge" class="text-studio-ink">PLA+ / PETG / TPU / ASA</span>
                 </div>
-            </div>
 
-            <!-- 2 AZIONI PRINCIPALI: SALVA RUBRICA + APPLE WALLET -->
-            <div class="p-4 pt-0 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                <button id="save-vcard-btn" type="button" class="w-full py-3.5 px-4 rounded-xl bg-studio-orange hover:bg-[#ff8d29] active:scale-[0.99] text-black font-bold text-sm flex items-center justify-center gap-2 transition-all">
-                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"/></svg>
-                    <span>Salva in Rubrica</span>
+                <div class="p-5 flex items-center justify-between gap-3">
+                    <div class="min-w-0">
+                        <div class="font-mono text-[10px] uppercase text-studio-muted">Titolare Pass</div>
+                        <h1 id="pass-client-name" class="font-display text-2xl font-bold text-studio-ink tracking-tight truncate mt-0.5">
+                            Marco Rossi
+                        </h1>
+                        <div class="flex flex-wrap items-center gap-1.5 mt-2">
+                            <span class="px-2 py-0.5 rounded bg-studio-orange/20 border border-studio-orange/40 font-mono text-[10px] font-semibold text-studio-orange">
+                                -5% FISSO SEMPRE
+                            </span>
+                            <span id="pass-first-order-badge" class="hidden px-2 py-0.5 rounded bg-emerald-500/20 border border-emerald-400/40 font-mono text-[10px] font-semibold text-emerald-300">
+                                -10% 1° ORDINE AMICO
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="w-12 h-12 rounded-xl bg-[#272B33] border border-studio-line overflow-hidden flex items-center justify-center shrink-0">
+                        <img src="https://lorenzorusso3d.it/logo.jpg" alt="Logo LR" class="w-full h-full object-cover" onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
+                        <svg viewBox="0 0 64 64" class="hidden w-9 h-9" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M11 16H20V43H30V50H11V16Z" stroke="#F07F19" stroke-width="2"/>
+                            <path d="M34 17H47C52.5 17 56 20.5 56 26C56 30.2 53.5 33.4 49.8 34.6L56.5 50H48.5L42.8 36H41V50H34V17ZM41 23V30H46.2C48.3 30 49.5 28.6 49.5 26.5C49.5 24.4 48.3 23 46.2 23H41Z" fill="#F07F19"/>
+                        </svg>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. STATO STAMPA IN TEMPO REALE -->
+            <section id="live-status-card" class="rounded-2xl bg-studio-paper border border-studio-line overflow-hidden">
+                <div class="px-4 py-3 bg-[#171A20] border-b border-studio-line flex items-center justify-between gap-2">
+                    <span class="font-mono text-[11px] uppercase tracking-wider text-studio-muted">Stato Stampa Live</span>
+                    <span id="status-pill" class="px-2.5 py-0.5 rounded-full font-mono text-[10px] font-bold uppercase bg-studio-bg border border-studio-line text-studio-muted">
+                        Nessuna in corso
+                    </span>
+                </div>
+
+                <div class="p-4 space-y-4">
+                    <!-- Titolo pezzo corrente + nota -->
+                    <div id="status-job-info" class="space-y-1">
+                        <div id="status-job-title" class="font-display font-semibold text-base text-studio-ink">
+                            Pronto per il tuo prossimo pezzo 3D
+                        </div>
+                        <p id="status-job-note" class="text-xs text-studio-muted leading-relaxed">
+                            Appena avvio una tua stampa, qui vedrai l'avanzamento in diretta dal laboratorio.
+                        </p>
+                    </div>
+
+                    <!-- Barra Step Visiva (nascosta solo se idle) -->
+                    <div id="status-progress-wrap" class="hidden space-y-2.5">
+                        <div class="h-2.5 w-full rounded-full bg-studio-bg border border-studio-line overflow-hidden">
+                            <div id="status-progress-bar" class="h-full rounded-full bg-studio-orange transition-all duration-500" style="width: 33%"></div>
+                        </div>
+                        <div class="grid grid-cols-3 font-mono text-[10px] uppercase">
+                            <span id="step-lbl-cad" class="text-left text-studio-muted">1. CAD / Prep</span>
+                            <span id="step-lbl-printing" class="text-center text-studio-muted">2. In Stampa</span>
+                            <span id="step-lbl-ready" class="text-right text-studio-muted">3. Pronto</span>
+                        </div>
+                    </div>
+
+                    <!-- Pulsante contestuale (es. Ritiro se Pronto) -->
+                    <a id="status-action-btn" href="#" target="_blank" rel="noopener" class="hidden w-full py-3 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-colors">
+                        <span>Organizza Ritiro / Spedizione su WhatsApp →</span>
+                    </a>
+                </div>
+            </section>
+
+            <!-- 3. TESSERA 10 TIMBRI VERI COL LOGO LR -->
+            <section class="rounded-2xl bg-studio-paper border border-studio-line overflow-hidden">
+                <div class="px-4 py-3 bg-[#171A20] border-b border-studio-line flex items-center justify-between gap-2">
+                    <span class="font-mono text-[11px] uppercase tracking-wider text-studio-orange font-semibold">I Tuoi 10 Timbri LR</span>
+                    <span id="stamps-counter-badge" class="font-mono text-xs font-bold text-studio-ink">0 / 10</span>
+                </div>
+
+                <div class="p-4 space-y-4">
+                    <!-- Banner Sblocco Premio 10/10 -->
+                    <div id="reward-unlocked-banner" class="hidden p-3.5 rounded-xl bg-gradient-to-r from-studio-orange/25 to-amber-500/15 border border-studio-orange space-y-2.5">
+                        <div class="flex items-center gap-2">
+                            <span class="text-lg" aria-hidden="true">🎁</span>
+                            <div>
+                                <div class="font-display font-bold text-sm text-studio-ink">Oggetto Omaggio Sbloccato!</div>
+                                <div class="text-xs text-studio-muted">Hai raggiunto 10 timbri: scegli 1 stampa gratis fino a 15 €.</div>
+                            </div>
+                        </div>
+                        <a id="claim-reward-wa-btn" href="#" target="_blank" rel="noopener" class="w-full py-2.5 px-3 rounded-lg bg-studio-orange hover:bg-[#ff8d29] text-black font-bold text-xs flex items-center justify-center gap-1.5 transition-colors">
+                            <span>Riscatta il tuo Omaggio su WhatsApp →</span>
+                        </a>
+                    </div>
+
+                    <!-- Griglia 10 Caselle Timbro (2 righe da 5) -->
+                    <div id="stamps-grid" class="grid grid-cols-5 gap-2.5"></div>
+
+                    <div class="flex items-center justify-between gap-2 pt-1 text-xs text-studio-muted">
+                        <span id="stamps-remaining-text">Ti mancano 10 stampe per 1 omaggio (max 15 €)</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. PORTA UN AMICO AUTOMATICO (IDEA 2 INTEGRATA) -->
+            <section class="rounded-2xl bg-gradient-to-br from-studio-paper via-studio-paper to-studio-orange/10 border border-studio-orange/45 overflow-hidden">
+                <div class="px-4 py-3 bg-studio-orange/10 border-b border-studio-orange/25 flex items-center justify-between gap-2">
+                    <span class="font-mono text-[11px] uppercase tracking-wider text-studio-orange font-bold">Porta un Amico</span>
+                    <span id="referrals-count-pill" class="font-mono text-[10px] text-studio-ink bg-studio-bg/80 border border-studio-line px-2 py-0.5 rounded">
+                        0 amici invitati
+                    </span>
+                </div>
+
+                <div class="p-4 space-y-3.5">
+                    <div class="grid grid-cols-2 gap-2.5 text-center">
+                        <div class="p-2.5 rounded-xl bg-studio-bg/80 border border-studio-line">
+                            <div class="font-mono text-[10px] uppercase text-studio-muted">Al tuo amico</div>
+                            <div class="font-display font-bold text-sm text-emerald-400 mt-0.5">-10% 1° Ordine</div>
+                        </div>
+                        <div class="p-2.5 rounded-xl bg-studio-bg/80 border border-studio-line">
+                            <div class="font-mono text-[10px] uppercase text-studio-muted">A te in automatico</div>
+                            <div class="font-display font-bold text-sm text-studio-orange mt-0.5">+1 Timbro Gratis</div>
+                        </div>
+                    </div>
+
+                    <p class="text-xs text-studio-muted leading-relaxed">
+                        Condividi il tuo invito su WhatsApp: appena il tuo amico fa la sua prima stampa, <strong class="text-studio-ink">ti si accende 1 timbro gratis</strong> direttamente sul tuo Pass!
+                    </p>
+
+                    <div class="flex gap-2">
+                        <button id="invite-friend-wa-btn" type="button" class="flex-1 py-3 px-4 rounded-xl bg-[#25D366] hover:bg-[#20BD5A] text-black font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-colors">
+                            <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.391c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.812 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.188.109-1.922-.125-.453-.141-1.031-.344-1.766-.656-3.109-1.344-5.141-4.5-5.297-4.703-.156-.203-1.266-1.688-1.266-3.219 0-1.531.797-2.281 1.078-2.594.281-.312.625-.391.828-.391.203 0 .422.016.609.016.188 0 .453-.078.703.531.266.625.891 2.188.969 2.344.078.156.125.344.031.547-.094.203-.141.328-.297.516-.156.188-.328.406-.469.547-.156.156-.312.328-.141.641.188.312.812 1.344 1.75 2.172 1.203 1.078 2.219 1.406 2.531 1.562.312.156.5.125.688-.078.188-.203.797-.922 1.016-1.25.219-.312.422-.266.719-.156.297.109 1.875.891 2.203 1.047.328.156.547.234.625.375.078.141.078.812-.172 1.516z"/></svg>
+                            <span>Invita su WhatsApp</span>
+                        </button>
+                        <button id="copy-invite-link-btn" type="button" title="Copia link invito" class="px-3.5 py-3 rounded-xl bg-studio-bg hover:bg-studio-panel border border-studio-line font-mono text-xs text-studio-ink shrink-0 transition-colors">
+                            Copia
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5. ARCHIVIO "RISTAMPA IN 1 CLIC" -->
+            <section class="rounded-2xl bg-studio-paper border border-studio-line overflow-hidden">
+                <div class="px-4 py-3 bg-[#171A20] border-b border-studio-line flex items-center justify-between gap-2">
+                    <span class="font-mono text-[11px] uppercase tracking-wider text-studio-muted">I Tuoi Pezzi Salvati</span>
+                    <span class="font-mono text-[10px] text-studio-orange">RISTAMPA 1-CLIC</span>
+                </div>
+                <div id="reprint-history-list" class="divide-y divide-studio-line"></div>
+            </section>
+
+            <!-- 6. AZIONI RAPIDE DEL CLIENTE -->
+            <section class="grid grid-cols-2 gap-2.5">
+                <a id="pass-wa-direct-btn" href="#" target="_blank" rel="noopener" class="py-3 px-3 rounded-xl bg-studio-paper hover:bg-studio-panel border border-studio-line text-xs font-semibold text-studio-ink flex items-center justify-center gap-2 transition-colors">
+                    <span class="text-[#25D366]">●</span>
+                    <span>Scrivi a Lorenzo</span>
+                </a>
+                <button id="pass-save-vcard-btn" type="button" class="py-3 px-3 rounded-xl bg-studio-paper hover:bg-studio-panel border border-studio-line text-xs font-semibold text-studio-ink flex items-center justify-center gap-2 transition-colors">
+                    <svg class="w-4 h-4 text-studio-orange shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"/></svg>
+                    <span>Salva Rubrica</span>
                 </button>
+            </section>
 
-                <button id="wallet-btn" type="button" class="w-full py-3.5 px-4 rounded-xl bg-black hover:bg-[#111318] active:scale-[0.99] border border-white/20 text-white font-semibold text-sm flex items-center justify-center gap-2 transition-all">
-                    <!-- Icona Wallet stile iOS -->
-                    <svg class="w-4 h-4 shrink-0 text-studio-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg>
-                    <span class="truncate">Apple Wallet / Pass</span>
+            <!-- Suggerimento salva su Home -->
+            <div class="p-3 rounded-xl bg-studio-paper/60 border border-studio-line text-[11px] text-studio-muted text-center leading-relaxed">
+                💡 <strong class="text-studio-ink">Tieni il Pass sempre a portata:</strong> tocca <span class="font-mono text-studio-ink">Condividi → Aggiungi a Home</span> per trasformarlo in un'icona sul telefono.
+            </div>
+
+            <div class="text-center">
+                <button id="switch-to-public-btn" type="button" class="font-mono text-[11px] text-studio-muted hover:text-studio-orange transition-colors">
+                    ← Cambia Pass / Torna alla Home
                 </button>
             </div>
-        </section>
-
-        <!-- =========================================================
-             2. COUPON / TESSERA FEDELTA' NFC
-        ========================================================== -->
-        <section id="promo-section" class="rounded-2xl bg-studio-paper border border-studio-orange/45 overflow-hidden">
-            <div class="px-4 py-2.5 bg-studio-orange/10 border-b border-studio-orange/25 flex items-center justify-between gap-2">
-                <span id="promo-title" class="font-mono text-[11px] uppercase tracking-wider text-studio-orange font-semibold">
-                    Carta Fedeltà LR
-                </span>
-                <span class="font-mono text-[10px] text-studio-muted">VANTAGGI ATTIVI</span>
-            </div>
-            <div class="p-4 space-y-3">
-                <p id="promo-offer" class="text-sm text-studio-ink font-medium leading-snug">
-                    -5% fisso sempre presentando la carta • 1 oggetto omaggio ogni 10 pagati (valore max 15 €).
-                </p>
-                <div class="flex items-center gap-2">
-                    <button id="copy-promo-btn" type="button" class="flex-1 px-3 py-2.5 rounded-lg bg-studio-bg hover:bg-studio-panel border border-dashed border-studio-orange/60 flex items-center justify-between gap-2 transition-colors">
-                        <span class="font-mono text-xs text-studio-muted">CODICE:</span>
-                        <span id="promo-code-text" class="font-mono text-sm font-bold text-studio-orange tracking-wider">LR-CARD5</span>
-                        <span class="font-mono text-[10px] text-studio-muted">COPIA</span>
-                    </button>
-                    <button id="redeem-promo-btn" type="button" class="px-3.5 py-2.5 rounded-lg bg-[#25D366] hover:bg-[#20BD5A] text-black font-bold text-xs shrink-0 transition-colors">
-                        Usa ora
-                    </button>
-                </div>
-            </div>
-        </section>
-
-        <!-- =========================================================
-             3. AZIONI RAPIDE E COLLEGAMENTI AL LABORATORIO
-        ========================================================== -->
-        <section class="space-y-2.5">
-            <!-- Preventivatore 3D -->
-            <a id="link-quote" href="https://lorenzorusso3d.it/#preventivatore" class="group flex items-center justify-between gap-3 p-4 rounded-xl bg-studio-paper hover:bg-studio-panel border border-studio-orange/50 hover:border-studio-orange transition-colors">
-                <div class="flex items-center gap-3.5 min-w-0">
-                    <div class="w-10 h-10 rounded-lg bg-studio-orange/15 text-studio-orange flex items-center justify-center shrink-0">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
-                    </div>
-                    <div class="min-w-0">
-                        <div class="font-display font-semibold text-sm sm:text-base text-studio-ink">Calcola Preventivo 3D</div>
-                        <div class="text-xs text-studio-muted truncate">Carica un file .STL o descrivi la tua idea</div>
-                    </div>
-                </div>
-                <span class="font-mono text-studio-orange text-sm group-hover:translate-x-0.5 transition-transform shrink-0">→</span>
-            </a>
-
-            <!-- WhatsApp diretto -->
-            <a id="link-whatsapp" href="#" target="_blank" rel="noopener" class="group flex items-center justify-between gap-3 p-4 rounded-xl bg-studio-paper hover:bg-studio-panel border border-studio-line hover:border-[#25D366]/60 transition-colors">
-                <div class="flex items-center gap-3.5 min-w-0">
-                    <div class="w-10 h-10 rounded-lg bg-[#25D366]/15 text-[#25D366] flex items-center justify-center shrink-0">
-                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.391c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.812 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.188.109-1.922-.125-.453-.141-1.031-.344-1.766-.656-3.109-1.344-5.141-4.5-5.297-4.703-.156-.203-1.266-1.688-1.266-3.219 0-1.531.797-2.281 1.078-2.594.281-.312.625-.391.828-.391.203 0 .422.016.609.016.188 0 .453-.078.703.531.266.625.891 2.188.969 2.344.078.156.125.344.031.547-.094.203-.141.328-.297.516-.156.188-.328.406-.469.547-.156.156-.312.328-.141.641.188.312.812 1.344 1.75 2.172 1.203 1.078 2.219 1.406 2.531 1.562.312.156.5.125.688-.078.188-.203.797-.922 1.016-1.25.219-.312.422-.266.719-.156.297.109 1.875.891 2.203 1.047.328.156.547.234.625.375.078.141.078.812-.172 1.516z"/></svg>
-                    </div>
-                    <div class="min-w-0">
-                        <div class="font-display font-semibold text-sm sm:text-base text-studio-ink">Scrivimi su WhatsApp</div>
-                        <div class="text-xs text-studio-muted truncate">Mandami una foto del pezzo o chiedi info</div>
-                    </div>
-                </div>
-                <span class="font-mono text-studio-muted group-hover:text-[#25D366] text-sm shrink-0">→</span>
-            </a>
-
-            <!-- Vetrina Lavori -->
-            <a id="link-vetrina" href="https://lorenzorusso3d.it/#vetrina" class="group flex items-center justify-between gap-3 p-4 rounded-xl bg-studio-paper hover:bg-studio-panel border border-studio-line hover:border-studio-orange/50 transition-colors">
-                <div class="flex items-center gap-3.5 min-w-0">
-                    <div class="w-10 h-10 rounded-lg bg-studio-bg border border-studio-line text-studio-ink flex items-center justify-center shrink-0">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
-                    </div>
-                    <div class="min-w-0">
-                        <div class="font-display font-semibold text-sm sm:text-base text-studio-ink">Sfoglia la Vetrina Lavori</div>
-                        <div class="text-xs text-studio-muted truncate">Ricambi, prototipi, tag NFC e design 3D</div>
-                    </div>
-                </div>
-                <span class="font-mono text-studio-muted group-hover:text-studio-orange text-sm shrink-0">→</span>
-            </a>
-
-            <!-- Chiama & Email affiancati -->
-            <div class="grid grid-cols-2 gap-2.5">
-                <a id="link-call" href="#" class="flex items-center justify-center gap-2 py-3.5 px-3 rounded-xl bg-studio-paper hover:bg-studio-panel border border-studio-line text-sm font-medium text-studio-ink transition-colors">
-                    <svg class="w-4 h-4 text-studio-orange shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
-                    <span>Chiama</span>
-                </a>
-                <a id="link-email" href="#" class="flex items-center justify-center gap-2 py-3.5 px-3 rounded-xl bg-studio-paper hover:bg-studio-panel border border-studio-line text-sm font-medium text-studio-ink transition-colors">
-                    <svg class="w-4 h-4 text-studio-orange shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-                    <span>Email</span>
-                </a>
-            </div>
-
-            <!-- Social & Recensioni (mostrati solo se compilati in Area Riservata) -->
-            <div id="social-row" class="hidden grid grid-cols-3 gap-2.5 pt-1">
-                <a id="link-instagram" href="#" target="_blank" rel="noopener" class="hidden flex items-center justify-center gap-1.5 py-3 px-2.5 rounded-xl bg-studio-paper hover:bg-studio-panel border border-studio-line font-mono text-xs text-studio-ink transition-colors">
-                    <span>Instagram</span>
-                </a>
-                <a id="link-tiktok" href="#" target="_blank" rel="noopener" class="hidden flex items-center justify-center gap-1.5 py-3 px-2.5 rounded-xl bg-studio-paper hover:bg-studio-panel border border-studio-line font-mono text-xs text-studio-ink transition-colors">
-                    <span>TikTok</span>
-                </a>
-                <a id="link-maps" href="#" target="_blank" rel="noopener" class="hidden flex items-center justify-center gap-1.5 py-3 px-2.5 rounded-xl bg-studio-paper hover:bg-studio-panel border border-studio-line font-mono text-xs text-studio-ink transition-colors">
-                    <span>Google ★</span>
-                </a>
-            </div>
-        </section>
-
-        <!-- =========================================================
-             4. BARRA QR CODE & CONDIVISIONE RAPIDA
-        ========================================================== -->
-        <section class="grid grid-cols-2 gap-2.5 pt-1">
-            <button id="open-qr-btn" type="button" class="py-3 px-3 rounded-xl bg-studio-bg hover:bg-studio-panel border border-studio-line font-mono text-xs text-studio-muted hover:text-studio-ink flex items-center justify-center gap-2 transition-colors">
-                <svg class="w-4 h-4 text-studio-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"/></svg>
-                <span>Mostra QR</span>
-            </button>
-            <button id="share-card-btn" type="button" class="py-3 px-3 rounded-xl bg-studio-bg hover:bg-studio-panel border border-studio-line font-mono text-xs text-studio-muted hover:text-studio-ink flex items-center justify-center gap-2 transition-colors">
-                <svg class="w-4 h-4 text-studio-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
-                <span>Condividi Card</span>
-            </button>
-        </section>
+        </div>
 
     </main>
 
-    <!-- Footer discreto con Lucchetto Admin -->
-    <footer class="w-full max-w-md mx-auto px-5 pb-6 flex items-center justify-between text-[11px] font-mono text-studio-muted">
-        <span>LR 3D LAB • TAG NFC</span>
-        <button id="card-lock-btn" type="button" class="hover:text-studio-orange flex items-center gap-1.5 transition-colors">
+    <!-- Footer discreto -->
+    <footer class="w-full max-w-md mx-auto px-4 pb-6 pt-2 flex items-center justify-between text-[11px] font-mono text-studio-muted">
+        <span>LORENZO RUSSO 3D LAB</span>
+        <button id="footer-lock-btn" type="button" class="hover:text-studio-orange flex items-center gap-1.5 transition-colors">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
-            <span>Gestisci Card</span>
+            <span>Pannello Lorenzo</span>
         </button>
     </footer>
 
     <!-- =========================================================
-         MODALE 1: PASS DIGITALE / APPLE WALLET / QR CODE
-    ========================================================== -->
-    <div id="wallet-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4">
-        <div class="w-full max-w-sm rounded-2xl bg-studio-paper border border-studio-line shadow-2xl overflow-hidden">
-            <div class="px-5 py-4 bg-[#171A20] border-b border-studio-line flex items-center justify-between">
-                <span id="wallet-modal-title" class="font-mono text-xs uppercase tracking-wider text-studio-orange">Pass Digitale & QR</span>
-                <button id="close-wallet-modal-btn" type="button" aria-label="Chiudi" class="w-8 h-8 rounded-lg hover:bg-studio-panel text-studio-muted hover:text-studio-ink flex items-center justify-center">✕</button>
-            </div>
-
-            <div class="p-5 space-y-4">
-                <!-- Anteprima stile tessera Apple Wallet -->
-                <div class="rounded-xl bg-[#14161A] border border-studio-orange/45 overflow-hidden">
-                    <div class="px-4 py-3 bg-studio-orange text-black flex items-center justify-between">
-                        <span class="font-display font-bold text-sm tracking-tight">LORENZO RUSSO 3D</span>
-                        <span class="font-mono text-[10px] font-semibold uppercase">PASS NFC</span>
-                    </div>
-                    <div class="p-4 text-center space-y-3">
-                        <div id="wallet-pass-card-offer" class="text-xs text-studio-ink font-medium">
-                            -5% fisso presentando la carta • 1 omaggio ogni 10 pagati (max 15 €)
-                        </div>
-                        <div class="inline-block p-3 rounded-xl bg-white">
-                            <div id="wallet-qrcode-box" class="w-[156px] h-[156px] flex items-center justify-center"></div>
-                        </div>
-                        <div class="font-mono text-xs text-studio-orange font-bold tracking-widest">
-                            CODICE: <span id="wallet-pass-card-code">LR-CARD5</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Pulsante diretto al file .pkpass / Pass2U se configurato da Admin -->
-                <a id="wallet-external-cta" href="#" target="_blank" rel="noopener" class="hidden w-full py-3.5 px-4 rounded-xl bg-black hover:bg-[#0d0f12] border border-white/25 text-white font-semibold text-sm flex items-center justify-center gap-2 transition-colors">
-                    <svg class="w-4 h-4 text-studio-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg>
-                    <span>Aggiungi ad Apple Wallet</span>
-                </a>
-
-                <div id="wallet-ios-tip" class="p-3 rounded-xl bg-studio-bg border border-studio-line text-[11px] text-studio-muted leading-relaxed">
-                    <strong class="text-studio-ink">Salvala sul telefono:</strong> fai uno screenshot di questa tessera oppure su iPhone tocca <span class="text-studio-ink font-mono">Condividi → Aggiungi a schermata Home</span> per averla sempre a portata di mano.
-                </div>
-
-                <button id="wallet-copy-link-btn" type="button" class="w-full py-2.5 px-4 rounded-xl bg-studio-bg hover:bg-studio-panel border border-studio-line font-mono text-xs text-studio-ink transition-colors">
-                    Copia Link Card (lorenzorusso3d.it/card.html)
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- =========================================================
-         MODALE 2: LOGIN ADMIN (STESSO ACCOUNT FIREBASE DEL SITO)
+         MODALE 1: LOGIN LORENZO (STESSO ACCOUNT DEL SITO)
     ========================================================== -->
     <div id="auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
-        <div class="w-full max-w-sm rounded-xl bg-studio-paper border border-studio-line shadow-2xl overflow-hidden">
-            <div class="px-5 py-4 border-b border-studio-line flex items-center justify-between">
-                <span class="font-mono text-xs uppercase tracking-wider text-studio-orange">Accesso Gestione Card</span>
-                <button id="close-auth-btn" type="button" aria-label="Chiudi" class="w-8 h-8 rounded-md hover:bg-studio-panel text-studio-muted hover:text-studio-ink flex items-center justify-center">✕</button>
+        <div class="w-full max-w-sm rounded-2xl bg-studio-paper border border-studio-line shadow-2xl overflow-hidden">
+            <div class="px-5 py-4 bg-[#171A20] border-b border-studio-line flex items-center justify-between">
+                <span class="font-mono text-xs uppercase tracking-wider text-studio-orange">Accesso Gestione Pass</span>
+                <button id="close-auth-btn" type="button" aria-label="Chiudi" class="w-8 h-8 rounded-lg hover:bg-studio-panel text-studio-muted hover:text-studio-ink flex items-center justify-center">✕</button>
             </div>
 
             <form id="auth-form" class="p-5 space-y-4">
-                <p class="text-xs sm:text-sm text-studio-muted leading-relaxed">
-                    Accedi con la stessa Email e Password del sito principale per personalizzare link social, tessera Apple Wallet e promo NFC.
+                <p id="auth-helper-text" class="text-xs sm:text-sm text-studio-muted leading-relaxed">
+                    Accedi una volta dal telefono con Email e Password del sito: resterai connesso per timbrare e aggiornare le stampe in 1 tocco.
                 </p>
                 <div>
                     <label for="auth-email-input" class="block font-mono text-[11px] uppercase text-studio-muted mb-1">Email Admin</label>
-                    <input id="auth-email-input" type="email" required autocomplete="email" class="w-full px-3.5 py-2.5 rounded-lg bg-studio-bg border border-studio-line font-mono text-sm text-studio-ink focus:border-studio-orange focus:outline-none">
+                    <input id="auth-email-input" type="email" required autocomplete="email" class="w-full px-3.5 py-2.5 rounded-xl bg-studio-bg border border-studio-line font-mono text-sm text-studio-ink focus:border-studio-orange focus:outline-none">
                 </div>
                 <div>
                     <label for="auth-password-input" class="block font-mono text-[11px] uppercase text-studio-muted mb-1">Password</label>
-                    <input id="auth-password-input" type="password" required autocomplete="current-password" class="w-full px-3.5 py-2.5 rounded-lg bg-studio-bg border border-studio-line font-mono text-sm text-studio-ink focus:border-studio-orange focus:outline-none">
+                    <input id="auth-password-input" type="password" required autocomplete="current-password" class="w-full px-3.5 py-2.5 rounded-xl bg-studio-bg border border-studio-line font-mono text-sm text-studio-ink focus:border-studio-orange focus:outline-none">
                     <p id="auth-error-msg" class="hidden text-xs text-red-400 font-mono mt-1.5">Credenziali non valide.</p>
                 </div>
-                <button id="auth-submit-btn" type="submit" class="w-full py-3 rounded-lg bg-studio-orange hover:bg-[#ff8d29] text-black font-semibold text-sm transition-colors">
+                <button id="auth-submit-btn" type="submit" class="w-full py-3 rounded-xl bg-studio-orange hover:bg-[#ff8d29] text-black font-bold text-sm transition-colors">
                     Accedi
                 </button>
             </form>
@@ -391,126 +487,105 @@
     </div>
 
     <!-- =========================================================
-         MODALE 3: CONSOLE MODIFICA CARD NFC & WALLET (CLOUD)
+         MODALE 2: PANNELLO LAMPO LORENZO (1-TAP ZERO SFORZO)
     ========================================================== -->
-    <div id="admin-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-3 sm:p-5">
-        <div class="w-full max-w-lg max-h-[90vh] flex flex-col rounded-xl bg-studio-paper border border-studio-line shadow-2xl overflow-hidden">
-            <div class="px-5 py-4 bg-[#171A20] border-b border-studio-line flex items-center justify-between gap-2 shrink-0">
-                <div>
+    <div id="admin-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-2.5 sm:p-4">
+        <div class="w-full max-w-2xl max-h-[92vh] flex flex-col rounded-2xl bg-studio-paper border border-studio-line shadow-2xl overflow-hidden">
+
+            <!-- Header Pannello Lampo -->
+            <div class="px-4 sm:px-5 py-3.5 bg-[#171A20] border-b border-studio-line flex items-center justify-between gap-2 shrink-0">
+                <div class="min-w-0">
                     <div class="flex items-center gap-2">
-                        <span class="font-display font-bold text-base text-studio-ink">Modifica Card NFC</span>
-                        <span id="card-cloud-badge" class="px-2 py-0.5 rounded bg-sky-500/15 text-sky-300 font-mono text-[10px] uppercase">Cloud attivo</span>
+                        <span class="font-display font-bold text-base sm:text-lg text-studio-ink truncate">Pannello Pass Clienti</span>
+                        <span id="admin-client-count" class="px-2 py-0.5 rounded bg-studio-orange/15 text-studio-orange font-mono text-[10px] font-bold">0</span>
                     </div>
-                    <p class="text-[11px] text-studio-muted mt-0.5">Aggiorna i dati senza dover riprogrammare i chip NFC!</p>
+                    <p class="text-[11px] text-studio-muted truncate">1 tocco per stato stampa, timbri e bonus amici automatici.</p>
                 </div>
-                <div class="flex items-center gap-2">
-                    <button id="lock-session-btn" type="button" class="px-2.5 py-1.5 rounded-md bg-studio-paper border border-studio-line font-mono text-[11px] text-studio-muted hover:text-studio-orange">Esci</button>
-                    <button id="close-admin-btn" type="button" aria-label="Chiudi" class="w-8 h-8 rounded-md bg-studio-paper border border-studio-line text-studio-muted hover:text-studio-ink flex items-center justify-center">✕</button>
+                <div class="flex items-center gap-2 shrink-0">
+                    <button id="admin-logout-btn" type="button" class="px-2.5 py-1.5 rounded-lg bg-studio-paper border border-studio-line font-mono text-[11px] text-studio-muted hover:text-studio-orange">
+                        Esci
+                    </button>
+                    <button id="close-admin-btn" type="button" aria-label="Chiudi" class="w-8 h-8 rounded-lg bg-studio-paper border border-studio-line text-studio-muted hover:text-studio-ink flex items-center justify-center">✕</button>
                 </div>
             </div>
 
-            <form id="card-admin-form" class="p-5 overflow-y-auto flex-1 space-y-4 text-sm">
-                <div class="grid sm:grid-cols-2 gap-3">
-                    <div>
-                        <label for="adm-fullname" class="block text-xs text-studio-muted mb-1">Nome visualizzato</label>
-                        <input id="adm-fullname" type="text" required class="w-full px-3 py-2 rounded-lg bg-studio-bg border border-studio-line text-studio-ink focus:border-studio-orange focus:outline-none">
-                    </div>
-                    <div>
-                        <label for="adm-role" class="block text-xs text-studio-muted mb-1">Titolo / Qualifica</label>
-                        <input id="adm-role" type="text" required class="w-full px-3 py-2 rounded-lg bg-studio-bg border border-studio-line text-studio-ink focus:border-studio-orange focus:outline-none">
-                    </div>
+            <!-- Corpo Scorrevole -->
+            <div class="p-4 sm:p-5 overflow-y-auto flex-1 space-y-4">
+
+                <!-- Banner Richiesta Arrivata via Link Magico (?new=...) -->
+                <div id="magic-create-banner" class="hidden p-3.5 rounded-xl bg-emerald-500/15 border border-emerald-400/50 space-y-1">
+                    <div class="font-mono text-[11px] uppercase text-emerald-300 font-bold">⚡ Richiesta pronta in 1 clic</div>
+                    <p id="magic-create-text" class="text-xs text-studio-ink">Ho già compilato i dati del cliente dal link WhatsApp: premi "Crea Pass"!</p>
                 </div>
 
-                <div>
-                    <label for="adm-city" class="block text-xs text-studio-muted mb-1">Zona / Consegna</label>
-                    <input id="adm-city" type="text" placeholder="Es. Asti & Spedizione in tutta Italia" class="w-full px-3 py-2 rounded-lg bg-studio-bg border border-studio-line text-studio-ink focus:border-studio-orange focus:outline-none">
-                </div>
-
-                <div>
-                    <label for="adm-bio" class="block text-xs text-studio-muted mb-1">Descrizione breve</label>
-                    <textarea id="adm-bio" rows="2" class="w-full px-3 py-2 rounded-lg bg-studio-bg border border-studio-line text-studio-ink focus:border-studio-orange focus:outline-none resize-none"></textarea>
-                </div>
-
-                <div class="grid sm:grid-cols-2 gap-3 pt-2 border-t border-studio-line">
-                    <div>
-                        <label for="adm-whatsapp" class="block text-xs text-studio-muted mb-1">Telefono / WhatsApp (con 39)</label>
-                        <input id="adm-whatsapp" type="text" class="w-full px-3 py-2 rounded-lg bg-studio-bg border border-studio-line font-mono text-studio-ink focus:border-studio-orange focus:outline-none">
-                    </div>
-                    <div>
-                        <label for="adm-email" class="block text-xs text-studio-muted mb-1">Email</label>
-                        <input id="adm-email" type="email" class="w-full px-3 py-2 rounded-lg bg-studio-bg border border-studio-line font-mono text-studio-ink focus:border-studio-orange focus:outline-none">
-                    </div>
-                </div>
-
-                <div class="space-y-3 pt-2 border-t border-studio-line">
-                    <h4 class="font-mono text-xs uppercase tracking-wider text-studio-orange">Apple Wallet & Link Social (opzionali)</h4>
-                    <div>
-                        <label for="adm-wallet-url" class="block text-xs text-studio-muted mb-1">Link Tessera Apple Wallet (Pass2U / Blinq / .pkpass)</label>
-                        <input id="adm-wallet-url" type="url" placeholder="https://... (lascia vuoto per usare il Pass QR integrato)" class="w-full px-3 py-2 rounded-lg bg-studio-bg border border-studio-line font-mono text-xs text-studio-ink focus:border-studio-orange focus:outline-none">
-                    </div>
-                    <div class="grid sm:grid-cols-3 gap-2.5">
+                <!-- Banner "Pass Appena Creato — Invia su WhatsApp in 1 tap" -->
+                <div id="just-created-banner" class="hidden p-4 rounded-xl bg-studio-orange/15 border border-studio-orange space-y-3">
+                    <div class="flex items-center justify-between gap-2">
                         <div>
-                            <label for="adm-instagram" class="block text-xs text-studio-muted mb-1">Instagram URL</label>
-                            <input id="adm-instagram" type="url" placeholder="https://instagram.com/..." class="w-full px-3 py-2 rounded-lg bg-studio-bg border border-studio-line font-mono text-xs text-studio-ink focus:border-studio-orange focus:outline-none">
+                            <div class="font-mono text-[10px] uppercase text-studio-orange font-bold">Pass pronto!</div>
+                            <div id="just-created-name" class="font-display font-bold text-base text-studio-ink">Marco Rossi</div>
                         </div>
-                        <div>
-                            <label for="adm-tiktok" class="block text-xs text-studio-muted mb-1">TikTok URL</label>
-                            <input id="adm-tiktok" type="url" placeholder="https://tiktok.com/@..." class="w-full px-3 py-2 rounded-lg bg-studio-bg border border-studio-line font-mono text-xs text-studio-ink focus:border-studio-orange focus:outline-none">
+                        <button id="dismiss-just-created-btn" type="button" class="text-xs text-studio-muted hover:text-studio-ink px-2 py-1">✕</button>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <a id="just-created-wa-btn" href="#" target="_blank" rel="noopener" class="flex-1 py-2.5 px-3 rounded-lg bg-[#25D366] hover:bg-[#20BD5A] text-black font-bold text-xs flex items-center justify-center gap-1.5 transition-colors">
+                            <span>Invia Link Pass su WhatsApp →</span>
+                        </a>
+                        <button id="just-created-copy-btn" type="button" class="px-3 py-2.5 rounded-lg bg-studio-bg border border-studio-line font-mono text-xs text-studio-ink">
+                            Copia Link
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Box Creazione Rapida Cliente -->
+                <form id="quick-add-client-form" class="p-4 rounded-xl bg-studio-bg border border-studio-line space-y-3">
+                    <div class="font-mono text-[11px] uppercase tracking-wider text-studio-orange font-semibold">+ Nuovo Pass Cliente</div>
+                    <div class="grid sm:grid-cols-12 gap-2.5">
+                        <div class="sm:col-span-6">
+                            <input id="adm-new-name" type="text" required placeholder="Nome e Cognome (es. Luca Bianchi)" class="w-full px-3 py-2.5 rounded-lg bg-studio-paper border border-studio-line text-sm text-studio-ink focus:border-studio-orange focus:outline-none">
                         </div>
-                        <div>
-                            <label for="adm-maps" class="block text-xs text-studio-muted mb-1">Google Maps / Recensioni</label>
-                            <input id="adm-maps" type="url" placeholder="https://g.page/..." class="w-full px-3 py-2 rounded-lg bg-studio-bg border border-studio-line font-mono text-xs text-studio-ink focus:border-studio-orange focus:outline-none">
+                        <div class="sm:col-span-4">
+                            <select id="adm-new-referrer" class="w-full px-3 py-2.5 rounded-lg bg-studio-paper border border-studio-line text-xs text-studio-ink focus:border-studio-orange focus:outline-none">
+                                <option value="">Nessun invito amico</option>
+                            </select>
+                        </div>
+                        <div class="sm:col-span-2">
+                            <button id="adm-create-btn" type="submit" class="w-full h-full py-2.5 px-3 rounded-lg bg-studio-orange hover:bg-[#ff8d29] text-black font-bold text-xs transition-colors">
+                                Crea Pass
+                            </button>
                         </div>
                     </div>
+                </form>
+
+                <!-- Ricerca Rapida Clienti -->
+                <div class="relative">
+                    <input id="admin-search-input" type="search" placeholder="Cerca cliente per nome o stato..." class="w-full pl-9 pr-3.5 py-2.5 rounded-xl bg-studio-bg border border-studio-line text-sm text-studio-ink placeholder-studio-muted/60 focus:border-studio-orange focus:outline-none">
+                    <svg class="w-4 h-4 text-studio-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
                 </div>
 
-                <div class="space-y-3 pt-2 border-t border-studio-line">
-                    <div class="flex items-center justify-between">
-                        <h4 class="font-mono text-xs uppercase tracking-wider text-studio-orange">Riquadro Promo / Fedeltà</h4>
-                        <label class="inline-flex items-center gap-2 text-xs text-studio-ink cursor-pointer">
-                            <input id="adm-promo-active" type="checkbox" class="accent-studio-orange w-4 h-4">
-                            <span>Mostra promo</span>
-                        </label>
-                    </div>
-                    <div class="grid sm:grid-cols-2 gap-3">
-                        <div>
-                            <label for="adm-promo-title" class="block text-xs text-studio-muted mb-1">Titolo box promo</label>
-                            <input id="adm-promo-title" type="text" class="w-full px-3 py-2 rounded-lg bg-studio-bg border border-studio-line text-studio-ink focus:border-studio-orange focus:outline-none">
-                        </div>
-                        <div>
-                            <label for="adm-promo-code" class="block text-xs text-studio-muted mb-1">Codice sconto</label>
-                            <input id="adm-promo-code" type="text" class="w-full px-3 py-2 rounded-lg bg-studio-bg border border-studio-line font-mono text-studio-ink focus:border-studio-orange focus:outline-none">
-                        </div>
-                    </div>
-                    <div>
-                        <label for="adm-promo-offer" class="block text-xs text-studio-muted mb-1">Testo offerta</label>
-                        <input id="adm-promo-offer" type="text" class="w-full px-3 py-2 rounded-lg bg-studio-bg border border-studio-line text-studio-ink focus:border-studio-orange focus:outline-none">
-                    </div>
-                </div>
-
-                <div class="pt-3 border-t border-studio-line flex justify-end">
-                    <button id="save-card-admin-btn" type="submit" class="w-full sm:w-auto px-5 py-2.5 rounded-lg bg-studio-orange hover:bg-[#ff8d29] text-black font-semibold text-sm transition-colors">
-                        Salva Card nel Cloud
-                    </button>
-                </div>
-            </form>
+                <!-- Lista Clienti con Controlli 1-Tap -->
+                <div id="admin-clients-list" class="space-y-3"></div>
+            </div>
         </div>
     </div>
 
-    <!-- TOAST -->
+    <!-- TOAST NOTIFICA -->
     <div id="toast" class="fixed bottom-4 right-4 left-4 sm:left-auto z-50 translate-y-24 opacity-0 pointer-events-none transition-all duration-300 sm:max-w-sm rounded-xl bg-studio-panel border border-studio-orange px-4 py-3 shadow-2xl flex items-center gap-3">
         <span class="w-2 h-2 rounded-full bg-studio-orange shrink-0"></span>
         <span id="toast-message" class="text-sm text-studio-ink font-medium"></span>
     </div>
 
     <!-- =========================================================
-         LOGICA CARD DIGITALE + VCARD + QR + FIREBASE CLOUD
+         LOGICA PASS NOMINATIVO + PORTA UN AMICO + FIREBASE CLOUD
     ========================================================== -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import { getFirestore, doc, getDoc, setDoc, deleteDoc, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
+        /* ------------------------------------------------------
+           1. CONFIGURAZIONE FIREBASE CONDIVISA COL SITO
+        ------------------------------------------------------- */
         const FIREBASE_CONFIG = {
             apiKey: "AIzaSyCp-2X3mNWtN6FHsGhtbY1xpBOFA_gtwQQ",
             authDomain: "lorenzorusso3d.firebaseapp.com",
@@ -520,35 +595,61 @@
             appId: "1:1053430943063:web:9649089e025b8a984a0212"
         };
         const appId = 'lorenzorusso3d';
-        const CARD_PUBLIC_URL = 'https://lorenzorusso3d.it/card.html';
+        const BASE_CARD_URL = 'https://lorenzorusso3d.it/card.html';
 
-        const DEFAULT_CARD_DATA = {
-            fullName: 'Lorenzo Russo',
-            role: 'Stampa 3D FDM • CAD & Prototipi',
-            city: 'Italia • Ritiro & Spedizione',
-            bio: 'Dal disegno CAD al pezzo reale, strato su strato. Stampo su misura ricambi tecnici, prototipi funzionali e gadget NFC personalizzati.',
-            whatsapp: '393330000000',
-            email: 'info@lorenzorusso3d.it',
-            website: 'https://lorenzorusso3d.it',
-            instagram: '',
-            tiktok: '',
-            mapsUrl: '',
-            walletPassUrl: '',
-            promoActive: true,
-            promoTitle: 'Carta Fedeltà LR',
-            promoOffer: '-5% fisso sempre presentando la carta • 1 oggetto omaggio ogni 10 pagati (valore max 15 €).',
-            promoCode: 'LR-CARD5'
+        const DEMO_CLIENT = {
+            id: 'marco-rossi',
+            name: 'Marco Rossi',
+            stamps: 6,
+            totalPaid: 6,
+            freeRewardsRedeemed: 0,
+            status: 'printing',
+            currentJob: 'Staffa GoPro Rinforzata — PETG Nero',
+            currentNote: 'Layer 0.20mm • 50% infill • Pronta entro domani pomeriggio.',
+            history: [
+                { id: 'h1', title: 'Supporto Cuffie da Scrivania', material: 'PLA+ Nero Opaco', date: '18 Nov' },
+                { id: 'h2', title: 'Clip Specchietto Moto (coppia)', material: 'ASA Resistente UV', date: '02 Dic' }
+            ],
+            referredBy: '',
+            referredByName: '',
+            referralRewarded: false,
+            referralsCount: 2,
+            firstOrderDiscountAvailable: false
         };
 
-        let labFallback = { whatsapp: DEFAULT_CARD_DATA.whatsapp, email: DEFAULT_CARD_DATA.email };
-        let cardData = { ...DEFAULT_CARD_DATA };
-        let hasCustomCardWhatsapp = false;
-        let hasCustomCardEmail = false;
-
+        /* ------------------------------------------------------
+           2. STATO APPLICATIVO
+        ------------------------------------------------------- */
         let db = null;
         let auth = null;
         let currentUser = null;
+        let unsubscribeActivePass = null;
+        let unsubscribeAdminClients = null;
 
+        const labInfo = {
+            whatsapp: '393330000000',
+            email: 'info@lorenzorusso3d.it',
+            ownerName: 'Lorenzo Russo'
+        };
+
+        const appState = {
+            activeClientId: null,
+            activeClient: null,
+            isDemoMode: false,
+            refInviterId: '',
+            refInviterName: '',
+            pendingMagicNewName: '',
+            pendingMagicRefId: '',
+            adminClients: [],
+            expandedAdminClientId: null,
+            pendingDeleteClientId: null,
+            readyNotifyClientId: null,
+            justCreatedLink: ''
+        };
+
+        /* ------------------------------------------------------
+           3. UTILITY GENERICHE & SICUREZZA
+        ------------------------------------------------------- */
         let toastTimer = null;
         function showToast(msg) {
             const toast = document.getElementById('toast');
@@ -559,7 +660,7 @@
             clearTimeout(toastTimer);
             toastTimer = setTimeout(() => {
                 toast.classList.add('translate-y-24', 'opacity-0', 'pointer-events-none');
-            }, 3200);
+            }, 3400);
         }
 
         function copyTextSafe(text, successMsg) {
@@ -579,120 +680,77 @@
             }
         }
 
-        function getActivePhoneDigits() {
-            const raw = (hasCustomCardWhatsapp && cardData.whatsapp) ? cardData.whatsapp : (labFallback.whatsapp || cardData.whatsapp);
-            return String(raw || '393330000000').replace(/[^\d]/g, '');
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
         }
 
-        function getActiveEmail() {
-            return (hasCustomCardEmail && cardData.email) ? cardData.email : (labFallback.email || cardData.email);
+        function slugifyName(name) {
+            return String(name || '')
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .toLowerCase()
+                .replace(/[^a-z0-9]+/g, '-')
+                .replace(/^-+|-+$/g, '')
+                .slice(0, 48);
         }
 
-        function renderCardUI() {
-            const phoneDigits = getActivePhoneDigits();
-            const email = getActiveEmail();
-
-            document.getElementById('card-name').textContent = cardData.fullName || DEFAULT_CARD_DATA.fullName;
-            document.getElementById('card-role').textContent = cardData.role || DEFAULT_CARD_DATA.role;
-            document.getElementById('card-bio').textContent = cardData.bio || DEFAULT_CARD_DATA.bio;
-            document.getElementById('card-city').querySelector('span').textContent = cardData.city || DEFAULT_CARD_DATA.city;
-
-            // Link WhatsApp, Chiama, Email
-            const waText = encodeURIComponent(`Ciao ${cardData.fullName.split(' ')[0] || 'Lorenzo'}! Ho appena aperto la tua Card NFC LR 3D Lab.`);
-            document.getElementById('link-whatsapp').href = `https://wa.me/${phoneDigits}?text=${waText}`;
-            document.getElementById('link-call').href = `tel:+${phoneDigits}`;
-            document.getElementById('link-email').href = `mailto:${email}?subject=${encodeURIComponent('Contatto da Card NFC — LR 3D Lab')}`;
-
-            // Promo box
-            const promoSec = document.getElementById('promo-section');
-            if (cardData.promoActive) {
-                promoSec.classList.remove('hidden');
-                document.getElementById('promo-title').textContent = cardData.promoTitle || DEFAULT_CARD_DATA.promoTitle;
-                document.getElementById('promo-offer').textContent = cardData.promoOffer || DEFAULT_CARD_DATA.promoOffer;
-                document.getElementById('promo-code-text').textContent = cardData.promoCode || DEFAULT_CARD_DATA.promoCode;
-            } else {
-                promoSec.classList.add('hidden');
-            }
-
-            // Social condizionali
-            const socialRow = document.getElementById('social-row');
-            const ig = document.getElementById('link-instagram');
-            const tt = document.getElementById('link-tiktok');
-            const mp = document.getElementById('link-maps');
-
-            let visibleSocials = 0;
-            if (cardData.instagram && cardData.instagram.trim()) {
-                ig.href = cardData.instagram.trim();
-                ig.classList.remove('hidden');
-                visibleSocials++;
-            } else {
-                ig.classList.add('hidden');
-            }
-
-            if (cardData.tiktok && cardData.tiktok.trim()) {
-                tt.href = cardData.tiktok.trim();
-                tt.classList.remove('hidden');
-                visibleSocials++;
-            } else {
-                tt.classList.add('hidden');
-            }
-
-            if (cardData.mapsUrl && cardData.mapsUrl.trim()) {
-                mp.href = cardData.mapsUrl.trim();
-                mp.classList.remove('hidden');
-                visibleSocials++;
-            } else {
-                mp.classList.add('hidden');
-            }
-
-            if (visibleSocials > 0) {
-                socialRow.classList.remove('hidden');
-                socialRow.className = `grid gap-2.5 pt-1 ${visibleSocials === 1 ? 'grid-cols-1' : (visibleSocials === 2 ? 'grid-cols-2' : 'grid-cols-3')}`;
-            } else {
-                socialRow.classList.add('hidden');
-            }
-
-            // Aggiorna testo tessera nel modale Wallet/QR
-            document.getElementById('wallet-pass-card-offer').textContent = cardData.promoOffer || DEFAULT_CARD_DATA.promoOffer;
-            document.getElementById('wallet-pass-card-code').textContent = cardData.promoCode || DEFAULT_CARD_DATA.promoCode;
-
-            const extWalletBtn = document.getElementById('wallet-external-cta');
-            if (cardData.walletPassUrl && cardData.walletPassUrl.trim()) {
-                extWalletBtn.href = cardData.walletPassUrl.trim();
-                extWalletBtn.classList.remove('hidden');
-            } else {
-                extWalletBtn.classList.add('hidden');
-            }
+        function makeShortCode(name) {
+            const first = String(name || 'LR')
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .trim()
+                .split(/\s+/)[0]
+                .replace(/[^a-zA-Z0-9]/g, '')
+                .toUpperCase()
+                .slice(0, 8);
+            return `LR-${first || 'PASS'}`;
         }
 
-        /* Generazione & download nativo file vCard (.vcf) per iPhone e Android */
+        function getPhoneDigits() {
+            return String(labInfo.whatsapp || '393330000000').replace(/[^\d]/g, '');
+        }
+
+        function getClientPassUrl(clientId) {
+            return `${BASE_CARD_URL}?c=${encodeURIComponent(clientId)}`;
+        }
+
+        function getClientReferralUrl(clientId) {
+            return `${BASE_CARD_URL}?ref=${encodeURIComponent(clientId)}`;
+        }
+
+        function getClientsColRef() {
+            return collection(db, 'artifacts', appId, 'public', 'data', 'pass_clients');
+        }
+
+        function getClientDocRef(clientId) {
+            return doc(db, 'artifacts', appId, 'public', 'data', 'pass_clients', clientId);
+        }
+
         function downloadVCard() {
-            const fullName = (cardData.fullName || 'Lorenzo Russo').trim();
-            const parts = fullName.split(/\s+/);
-            const firstName = parts[0] || 'Lorenzo';
-            const lastName = parts.slice(1).join(' ') || 'Russo';
-            const phoneDigits = getActivePhoneDigits();
-            const email = getActiveEmail();
-
+            const phone = getPhoneDigits();
             const lines = [
                 'BEGIN:VCARD',
                 'VERSION:3.0',
-                `N:${lastName};${firstName};;;`,
-                `FN:${fullName} — 3D Lab`,
+                'N:Russo;Lorenzo;;;',
+                'FN:Lorenzo Russo — 3D Lab',
                 'ORG:Lorenzo Russo 3D Lab',
-                `TITLE:${cardData.role || 'Stampa 3D FDM & CAD'}`,
-                `TEL;TYPE=CELL,VOICE:+${phoneDigits}`,
-                `EMAIL;TYPE=WORK,INTERNET:${email}`,
-                `URL:${cardData.website || 'https://lorenzorusso3d.it'}`,
-                `NOTE:Stampa 3D su misura, ricambi tecnici, prototipi CAD e gadget NFC. Carta Fedeltà (-5% fisso + 1 omaggio ogni 10 pagati, max 15€) — Codice: ${cardData.promoCode || 'LR-CARD5'}`,
+                'TITLE:Stampa 3D FDM & CAD',
+                `TEL;TYPE=CELL,VOICE:+${phone}`,
+                `EMAIL;TYPE=WORK,INTERNET:${labInfo.email}`,
+                'URL:https://lorenzorusso3d.it',
+                'NOTE:Stampa 3D su misura, ricambi tecnici, prototipi CAD. Pass Personale LR (-5% fisso + 1 stampa gratis ogni 10 pagate max 15€).',
                 'END:VCARD'
             ];
-
             const blob = new Blob([lines.join('\r\n')], { type: 'text/vcard;charset=utf-8' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = `${firstName}_${lastName}_3D_Lab.vcf`;
+            a.download = 'Lorenzo_Russo_3D_Lab.vcf';
             document.body.appendChild(a);
             a.click();
             document.body.removeChild(a);
@@ -700,184 +758,871 @@
             showToast('Contatto pronto: conferma per salvare in Rubrica!');
         }
 
-        function renderQrCodeInModal() {
-            const box = document.getElementById('wallet-qrcode-box');
-            if (!box) return;
-            box.innerHTML = '';
-            const targetUrl = (window.location.protocol === 'http:' || window.location.protocol === 'https:')
-                ? (window.location.hostname.includes('lorenzorusso3d.it') ? CARD_PUBLIC_URL : window.location.href)
-                : CARD_PUBLIC_URL;
-
-            try {
-                if (typeof QRCode !== 'undefined') {
-                    new QRCode(box, {
-                        text: targetUrl,
-                        width: 150,
-                        height: 150,
-                        colorDark: '#14161A',
-                        colorLight: '#FFFFFF',
-                        correctLevel: QRCode.CorrectLevel.M
-                    });
-                } else {
-                    box.innerHTML = `<span class="font-mono text-[10px] text-black px-2">${CARD_PUBLIC_URL}</span>`;
-                }
-            } catch (_) {
-                box.innerHTML = `<span class="font-mono text-[10px] text-black px-2">${CARD_PUBLIC_URL}</span>`;
-            }
+        /* ------------------------------------------------------
+           4. GESTIONE VISTE (PUBBLICA vs PASS NOMINATIVO)
+        ------------------------------------------------------- */
+        function showView(viewName) {
+            document.getElementById('view-loading').classList.toggle('hidden', viewName !== 'loading');
+            document.getElementById('view-public').classList.toggle('hidden', viewName !== 'public');
+            document.getElementById('view-pass').classList.toggle('hidden', viewName !== 'pass');
         }
 
-        function openWalletModal(titleText) {
-            document.getElementById('wallet-modal-title').textContent = titleText || 'Pass Digitale & QR';
-            renderQrCodeInModal();
-            const modal = document.getElementById('wallet-modal');
+        function renderClientPass(client, isDemo = false) {
+            appState.activeClient = client;
+            appState.isDemoMode = isDemo;
+            showView('pass');
+
+            document.getElementById('demo-mode-banner').classList.toggle('hidden', !isDemo);
+            document.getElementById('pass-client-name').textContent = client.name || 'Cliente LR';
+            document.getElementById('pass-code-badge').textContent = makeShortCode(client.name);
+
+            const hasFirstOrderBonus = Boolean(client.firstOrderDiscountAvailable && (client.totalPaid || 0) === 0);
+            document.getElementById('pass-first-order-badge').classList.toggle('hidden', !hasFirstOrderBonus);
+
+            // --- STATO STAMPA LIVE ---
+            const status = client.status || 'idle';
+            const pill = document.getElementById('status-pill');
+            const jobTitle = document.getElementById('status-job-title');
+            const jobNote = document.getElementById('status-job-note');
+            const progWrap = document.getElementById('status-progress-wrap');
+            const progBar = document.getElementById('status-progress-bar');
+            const actionBtn = document.getElementById('status-action-btn');
+
+            const lblCad = document.getElementById('step-lbl-cad');
+            const lblPrint = document.getElementById('step-lbl-printing');
+            const lblReady = document.getElementById('step-lbl-ready');
+            [lblCad, lblPrint, lblReady].forEach((el) => {
+                el.className = el.id === 'step-lbl-cad'
+                    ? 'text-left text-studio-muted'
+                    : (el.id === 'step-lbl-printing' ? 'text-center text-studio-muted' : 'text-right text-studio-muted');
+            });
+
+            if (status === 'cad') {
+                pill.textContent = '1. In preparazione CAD';
+                pill.className = 'px-2.5 py-0.5 rounded-full font-mono text-[10px] font-bold uppercase bg-sky-500/20 border border-sky-400/50 text-sky-300';
+                jobTitle.textContent = client.currentJob || 'Preparazione file & parametri di stampa';
+                jobNote.textContent = client.currentNote || 'Sto preparando il disegno/slicer per garantire massima precisione.';
+                progWrap.classList.remove('hidden');
+                progBar.style.width = '34%';
+                progBar.className = 'h-full rounded-full bg-sky-400 transition-all duration-500';
+                lblCad.classList.add('text-sky-300', 'font-bold');
+                actionBtn.classList.add('hidden');
+            } else if (status === 'printing') {
+                pill.textContent = '2. In Stampa 3D Ora 🔥';
+                pill.className = 'px-2.5 py-0.5 rounded-full font-mono text-[10px] font-bold uppercase bg-studio-orange/25 border border-studio-orange text-studio-orange pulse-orange';
+                jobTitle.textContent = client.currentJob || 'Il tuo pezzo è attualmente sul piatto di stampa';
+                jobNote.textContent = client.currentNote || 'Stampa FDM in corso in laboratorio: ti avviso appena è pronto!';
+                progWrap.classList.remove('hidden');
+                progBar.style.width = '70%';
+                progBar.className = 'h-full rounded-full bg-studio-orange printing-bar transition-all duration-500';
+                lblCad.classList.add('text-studio-ink');
+                lblPrint.classList.add('text-studio-orange', 'font-bold');
+                actionBtn.classList.add('hidden');
+            } else if (status === 'ready') {
+                pill.textContent = '3. Pronto per il ritiro ✅';
+                pill.className = 'px-2.5 py-0.5 rounded-full font-mono text-[10px] font-bold uppercase bg-emerald-500/25 border border-emerald-400 text-emerald-300';
+                jobTitle.textContent = client.currentJob || 'Il tuo pezzo 3D è finito e controllato!';
+                jobNote.textContent = client.currentNote || 'Controllo qualità completato: scrivimi pure per ritiro o spedizione.';
+                progWrap.classList.remove('hidden');
+                progBar.style.width = '100%';
+                progBar.className = 'h-full rounded-full bg-emerald-400 transition-all duration-500';
+                lblCad.classList.add('text-studio-ink');
+                lblPrint.classList.add('text-studio-ink');
+                lblReady.classList.add('text-emerald-300', 'font-bold');
+                const readyMsg = encodeURIComponent(`Ciao Lorenzo! Sono ${client.name}, ho visto dal mio Pass che la stampa${client.currentJob ? ` (${client.currentJob})` : ''} è pronta! Quando posso passare / organizzare?`);
+                actionBtn.href = `https://wa.me/${getPhoneDigits()}?text=${readyMsg}`;
+                actionBtn.classList.remove('hidden');
+            } else {
+                pill.textContent = 'Nessuna in corso';
+                pill.className = 'px-2.5 py-0.5 rounded-full font-mono text-[10px] font-bold uppercase bg-studio-bg border border-studio-line text-studio-muted';
+                jobTitle.textContent = 'Pronto per il tuo prossimo progetto 3D';
+                jobNote.textContent = 'Quando avvio una tua stampa, qui vedrai lo stato aggiornarsi in diretta dal laboratorio.';
+                progWrap.classList.add('hidden');
+                actionBtn.classList.add('hidden');
+            }
+
+            // --- GRIGLIA 10 TIMBRI REALI ---
+            const stamps = Math.max(0, Math.min(10, Number(client.stamps || 0)));
+            document.getElementById('stamps-counter-badge').textContent = `${stamps} / 10`;
+
+            const stampsGrid = document.getElementById('stamps-grid');
+            stampsGrid.innerHTML = '';
+            for (let i = 1; i <= 10; i++) {
+                const filled = i <= stamps;
+                const isGoal = i === 10;
+                const slot = document.createElement('div');
+                if (filled) {
+                    slot.className = 'aspect-square rounded-xl bg-studio-orange text-black flex flex-col items-center justify-center shadow-lg shadow-studio-orange/20 border border-studio-orange';
+                    slot.innerHTML = isGoal
+                        ? `<span class="text-lg leading-none">🎁</span><span class="font-mono text-[9px] font-bold mt-0.5">15€</span>`
+                        : `<span class="font-display font-bold text-sm leading-none tracking-tight">LR</span><span class="font-mono text-[8px] font-bold mt-0.5 opacity-80">✓</span>`;
+                } else {
+                    slot.className = isGoal
+                        ? 'aspect-square rounded-xl bg-studio-bg border border-dashed border-studio-orange/70 text-studio-orange flex flex-col items-center justify-center'
+                        : 'aspect-square rounded-xl bg-studio-bg border border-dashed border-studio-line text-studio-muted flex items-center justify-center font-mono text-xs';
+                    slot.innerHTML = isGoal
+                        ? `<span class="text-base leading-none opacity-90">🎁</span><span class="font-mono text-[8px] mt-0.5">MAX 15€</span>`
+                        : `<span>${i}</span>`;
+                }
+                stampsGrid.appendChild(slot);
+            }
+
+            const rewardBanner = document.getElementById('reward-unlocked-banner');
+            const remainingText = document.getElementById('stamps-remaining-text');
+            if (stamps >= 10) {
+                rewardBanner.classList.remove('hidden');
+                const claimMsg = encodeURIComponent(`Ciao Lorenzo! Sono ${client.name} — ho raggiunto 10/10 timbri sul mio Pass LR e vorrei riscattare il mio oggetto omaggio (valore max 15 €)!`);
+                document.getElementById('claim-reward-wa-btn').href = `https://wa.me/${getPhoneDigits()}?text=${claimMsg}`;
+                remainingText.textContent = 'Complimenti! Hai 1 oggetto omaggio fino a 15 € pronto da usare.';
+            } else {
+                rewardBanner.classList.add('hidden');
+                const rem = 10 - stamps;
+                remainingText.textContent = rem === 1
+                    ? 'Ancora 1 sola stampa (o 1 amico invitato!) per 1 oggetto GRATIS fino a 15 €!'
+                    : `Ti mancano ${rem} timbri per 1 oggetto GRATIS (max 15 €) • -5% sempre attivo.`;
+            }
+
+            // --- PORTA UN AMICO ---
+            const refCount = Number(client.referralsCount || 0);
+            document.getElementById('referrals-count-pill').textContent = refCount === 1
+                ? '1 amico invitato'
+                : `${refCount} amici invitati`;
+
+            // --- ARCHIVIO RISTAMPA IN 1 CLIC ---
+            const historyList = document.getElementById('reprint-history-list');
+            const history = Array.isArray(client.history) ? client.history : [];
+            historyList.innerHTML = '';
+
+            if (history.length === 0) {
+                historyList.innerHTML = `
+                    <div class="p-4 text-xs text-studio-muted leading-relaxed">
+                        I pezzi che stampi con me verranno salvati qui: se un giorno ti serve una copia identica, potrai riordinarla con 1 solo tocco senza rimandare misure o file.
+                    </div>
+                `;
+            } else {
+                history.forEach((h) => {
+                    const row = document.createElement('div');
+                    row.className = 'p-3.5 flex items-center justify-between gap-3';
+                    const reprintMsg = encodeURIComponent(
+                        `Ciao Lorenzo! Sono ${client.name} (Pass ${makeShortCode(client.name)} -5%). Vorrei ristampare identico questo pezzo dal mio archivio:\n• ${h.title}${h.material ? ` (${h.material})` : ''}`
+                    );
+                    row.innerHTML = `
+                        <div class="min-w-0">
+                            <div class="text-sm font-medium text-studio-ink truncate">${escapeHtml(h.title)}</div>
+                            <div class="font-mono text-[10px] text-studio-muted mt-0.5 truncate">
+                                ${escapeHtml(h.material || 'FDM')}${h.date ? ` • ${escapeHtml(h.date)}` : ''}
+                            </div>
+                        </div>
+                        <a href="https://wa.me/${getPhoneDigits()}?text=${reprintMsg}" target="_blank" rel="noopener" class="px-3 py-2 rounded-lg bg-studio-bg hover:bg-studio-panel border border-studio-orange/50 text-studio-orange font-mono text-[11px] font-semibold shrink-0 transition-colors">
+                            Ristampa ↻
+                        </a>
+                    `;
+                    historyList.appendChild(row);
+                });
+            }
+
+            // --- LINK WHATSAPP DIRETTO PERSONALIZZATO ---
+            const directMsg = encodeURIComponent(`Ciao Lorenzo! Ti scrivo dal mio Pass Personale LR (${client.name} • -5% attivo):`);
+            document.getElementById('pass-wa-direct-btn').href = `https://wa.me/${getPhoneDigits()}?text=${directMsg}`;
+        }
+
+        function subscribeToClientPass(clientId) {
+            if (unsubscribeActivePass) {
+                unsubscribeActivePass();
+                unsubscribeActivePass = null;
+            }
+            if (!db || !clientId) {
+                showView('public');
+                return;
+            }
+            appState.activeClientId = clientId;
+            showView('loading');
+
+            unsubscribeActivePass = onSnapshot(
+                getClientDocRef(clientId),
+                (snap) => {
+                    if (!snap.exists()) {
+                        showView('public');
+                        showToast('Pass non trovato: verifica il link o attivane uno nuovo!');
+                        return;
+                    }
+                    renderClientPass({ id: snap.id, ...snap.data() }, false);
+                },
+                (err) => {
+                    console.error('Errore lettura Pass:', err);
+                    showView('public');
+                    showToast('Errore caricamento Pass. Riprova tra poco.');
+                }
+            );
+        }
+
+        /* ------------------------------------------------------
+           5. PANNELLO LAMPO LORENZO (ZERO SFORZO)
+        ------------------------------------------------------- */
+        function openAuthModal(helperMsg) {
+            const modal = document.getElementById('auth-modal');
+            const helper = document.getElementById('auth-helper-text');
+            if (helperMsg && helper) helper.textContent = helperMsg;
+            document.getElementById('auth-error-msg').classList.add('hidden');
+            document.getElementById('auth-password-input').value = '';
             modal.classList.remove('hidden');
             modal.classList.add('flex');
+            setTimeout(() => document.getElementById('auth-email-input').focus(), 50);
         }
 
-        function closeWalletModal() {
-            const modal = document.getElementById('wallet-modal');
+        function closeAuthModal() {
+            const modal = document.getElementById('auth-modal');
             modal.classList.add('hidden');
             modal.classList.remove('flex');
         }
 
-        /* Connessione Firebase condivisa con il sito principale */
-        function initFirebase() {
+        function openAdminModal() {
+            const modal = document.getElementById('admin-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+
+            // Se siamo arrivati dal link magico (?new=...), precompila subito il form!
+            if (appState.pendingMagicNewName) {
+                document.getElementById('adm-new-name').value = appState.pendingMagicNewName;
+                const banner = document.getElementById('magic-create-banner');
+                const txt = document.getElementById('magic-create-text');
+                txt.textContent = appState.pendingMagicRefId
+                    ? `Pronto per creare il Pass di "${appState.pendingMagicNewName}" (invitato da ${appState.pendingMagicRefId}): tocca "Crea Pass"!`
+                    : `Pronto per creare il Pass di "${appState.pendingMagicNewName}": tocca "Crea Pass"!`;
+                banner.classList.remove('hidden');
+            } else {
+                document.getElementById('magic-create-banner').classList.add('hidden');
+            }
+
+            startAdminClientsListener();
+        }
+
+        function closeAdminModal() {
+            const modal = document.getElementById('admin-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            appState.pendingDeleteClientId = null;
+        }
+
+        function openAdminOrAuth(customMsg) {
+            if (currentUser) {
+                openAdminModal();
+            } else {
+                openAuthModal(customMsg);
+            }
+        }
+
+        function startAdminClientsListener() {
+            if (!db || !currentUser || unsubscribeAdminClients) return;
+            unsubscribeAdminClients = onSnapshot(
+                getClientsColRef(),
+                (snapshot) => {
+                    const list = [];
+                    snapshot.forEach((docSnap) => {
+                        const d = docSnap.data();
+                        if (d && d.name) {
+                            list.push({ id: docSnap.id, ...d });
+                        }
+                    });
+                    list.sort((a, b) => (b.updatedAt || b.createdAt || 0) - (a.updatedAt || a.createdAt || 0));
+                    appState.adminClients = list;
+                    populateReferrerDropdown();
+                    renderAdminClientsList();
+                },
+                (err) => {
+                    console.error('Errore caricamento clienti:', err);
+                    showToast('Errore sincronizzazione lista clienti.');
+                }
+            );
+        }
+
+        function populateReferrerDropdown() {
+            const sel = document.getElementById('adm-new-referrer');
+            if (!sel) return;
+            const prevVal = appState.pendingMagicRefId || sel.value;
+            sel.innerHTML = `<option value="">Nessun invito amico</option>`;
+            appState.adminClients.forEach((c) => {
+                const opt = document.createElement('option');
+                opt.value = c.id;
+                opt.textContent = `Invitato da: ${c.name}`;
+                sel.appendChild(opt);
+            });
+            if (prevVal && appState.adminClients.some((c) => c.id === prevVal)) {
+                sel.value = prevVal;
+            }
+        }
+
+        async function updateClientFields(clientId, patch) {
+            if (!db || !currentUser) return;
+            await setDoc(getClientDocRef(clientId), {
+                ...patch,
+                updatedAt: Date.now()
+            }, { merge: true });
+        }
+
+        /* AUTOMAZIONE CHIAVE: +1 Timbro con accredito BONUS automatico all'amico che ha invitato! */
+        async function addStampToClient(client) {
+            const currentStamps = Math.max(0, Math.min(10, Number(client.stamps || 0)));
+            const nextStamps = Math.min(10, currentStamps + 1);
+            const nextTotalPaid = Number(client.totalPaid || 0) + 1;
+
+            const patch = {
+                stamps: nextStamps,
+                totalPaid: nextTotalPaid,
+                firstOrderDiscountAvailable: false
+            };
+
+            let autoAwardedReferrerName = '';
+
+            // Se questo cliente era stato invitato e non abbiamo ancora premiato l'amico -> PREMIO AUTOMATICO!
+            if (client.referredBy && !client.referralRewarded) {
+                try {
+                    const refDoc = await getDoc(getClientDocRef(client.referredBy));
+                    if (refDoc.exists()) {
+                        const refData = refDoc.data();
+                        const refNewStamps = Math.min(10, Number(refData.stamps || 0) + 1);
+                        const refNewCount = Number(refData.referralsCount || 0) + 1;
+                        await setDoc(getClientDocRef(client.referredBy), {
+                            stamps: refNewStamps,
+                            referralsCount: refNewCount,
+                            updatedAt: Date.now()
+                        }, { merge: true });
+                        autoAwardedReferrerName = refData.name || client.referredByName || 'l\'amico';
+                    }
+                    patch.referralRewarded = true;
+                } catch (err) {
+                    console.error('Errore accredito bonus amico:', err);
+                }
+            }
+
+            await updateClientFields(client.id, patch);
+
+            if (autoAwardedReferrerName) {
+                showToast(`+1 Timbro a ${client.name} + 1 Timbro BONUS automatico a ${autoAwardedReferrerName} 🎉`);
+            } else if (nextStamps === 10) {
+                showToast(`${client.name} ha raggiunto 10/10! Omaggio fino a 15 € sbloccato 🎁`);
+            } else {
+                showToast(`+1 Timbro aggiunto a ${client.name} (${nextStamps}/10)`);
+            }
+        }
+
+        function renderAdminClientsList() {
+            const container = document.getElementById('admin-clients-list');
+            const countEl = document.getElementById('admin-client-count');
+            const query = (document.getElementById('admin-search-input')?.value || '').trim().toLowerCase();
+            if (!container) return;
+
+            if (countEl) countEl.textContent = String(appState.adminClients.length);
+
+            const filtered = query
+                ? appState.adminClients.filter((c) => {
+                    const hay = `${c.name} ${c.currentJob || ''} ${c.status || ''}`.toLowerCase();
+                    return hay.includes(query);
+                })
+                : appState.adminClients;
+
+            container.innerHTML = '';
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="p-6 text-center rounded-xl border border-dashed border-studio-line font-mono text-xs text-studio-muted">
+                        ${appState.adminClients.length === 0
+                            ? 'Nessun cliente ancora. Crea il primo Pass qui sopra in 3 secondi!'
+                            : 'Nessun cliente trovato con questa ricerca.'}
+                    </div>
+                `;
+                return;
+            }
+
+            filtered.forEach((client) => {
+                const stamps = Math.max(0, Math.min(10, Number(client.stamps || 0)));
+                const status = client.status || 'idle';
+                const isExpanded = appState.expandedAdminClientId === client.id;
+                const isConfirmDel = appState.pendingDeleteClientId === client.id;
+                const showReadyNotify = appState.readyNotifyClientId === client.id && status === 'ready';
+                const passUrl = getClientPassUrl(client.id);
+
+                const card = document.createElement('div');
+                card.className = 'rounded-xl bg-studio-bg border border-studio-line p-3.5 sm:p-4 space-y-3';
+
+                const statusPillBtn = (key, label, activeClasses) => {
+                    const active = status === key;
+                    return `<button type="button" data-status="${key}" class="adm-status-btn py-2 px-2 rounded-lg font-mono text-[10px] font-semibold transition-colors ${active ? activeClasses : 'bg-studio-paper border border-studio-line text-studio-muted hover:text-studio-ink'}">${label}</button>`;
+                };
+
+                const waPassMsg = encodeURIComponent(
+                    `Ciao ${client.name.split(' ')[0]}! Ecco il tuo Pass Personale LR 3D Lab 🔥\n\nCon questo link puoi:\n• Usare sempre il -5% fisso\n• Vedere i tuoi 10 timbri (1 stampa omaggio fino a 15€)\n• Seguire le tue stampe 3D in diretta\n• Invitare amici (-10% a loro, +1 timbro gratis a te)\n\n👉 ${passUrl}`
+                );
+
+                const waReadyMsg = encodeURIComponent(
+                    `Ciao ${client.name.split(' ')[0]}! La tua stampa 3D${client.currentJob ? ` (${client.currentJob})` : ''} è PRONTA ✅\nGuarda il tuo Pass aggiornato: ${passUrl}`
+                );
+
+                const historyItems = Array.isArray(client.history) ? client.history : [];
+
+                card.innerHTML = `
+                    <!-- Riga 1: Nome + Timbri + Invia Pass -->
+                    <div class="flex items-start justify-between gap-2">
+                        <div class="min-w-0">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="font-display font-bold text-base text-studio-ink truncate">${escapeHtml(client.name)}</span>
+                                <span class="px-2 py-0.5 rounded font-mono text-[10px] font-bold ${stamps >= 10 ? 'bg-studio-orange text-black' : 'bg-studio-paper border border-studio-line text-studio-orange'}">
+                                    ${stamps >= 10 ? '🎁 10/10 OMAGGIO' : `${stamps}/10 timbri`}
+                                </span>
+                            </div>
+                            <div class="font-mono text-[10px] text-studio-muted mt-0.5 flex flex-wrap gap-x-2 gap-y-0.5">
+                                ${client.currentJob ? `<span class="text-studio-ink">${escapeHtml(client.currentJob)}</span>` : '<span>Nessun lavoro scritto</span>'}
+                                ${client.referredByName && !client.referralRewarded ? `<span class="text-emerald-400">• Invitato da ${escapeHtml(client.referredByName)} (bonus al 1° timbro)</span>` : ''}
+                                ${Number(client.referralsCount || 0) > 0 ? `<span class="text-studio-orange">• ${client.referralsCount} amici portati</span>` : ''}
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <a href="https://wa.me/?text=${waPassMsg}" target="_blank" rel="noopener" title="Manda link Pass su WhatsApp" class="px-2.5 py-1.5 rounded-lg bg-[#25D366]/15 hover:bg-[#25D366]/25 border border-[#25D366]/40 text-[#25D366] font-mono text-[10px] font-bold transition-colors">
+                                WA Pass
+                            </a>
+                            <button type="button" class="adm-open-pass-btn px-2 py-1.5 rounded-lg bg-studio-paper hover:bg-studio-panel border border-studio-line font-mono text-[10px] text-studio-muted hover:text-studio-ink" title="Apri Pass cliente">
+                                ↗
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Riga 2: Stato Stampa 1-Tap -->
+                    <div class="grid grid-cols-4 gap-1.5">
+                        ${statusPillBtn('idle', 'Riposo', 'bg-studio-panel border border-studio-ink/40 text-studio-ink')}
+                        ${statusPillBtn('cad', 'CAD', 'bg-sky-500/20 border border-sky-400 text-sky-300')}
+                        ${statusPillBtn('printing', 'Stampa 🔥', 'bg-studio-orange/25 border border-studio-orange text-studio-orange')}
+                        ${statusPillBtn('ready', 'Pronto ✅', 'bg-emerald-500/25 border border-emerald-400 text-emerald-300')}
+                    </div>
+
+                    <!-- Suggerimento rapido avviso WhatsApp quando clicchi Pronto -->
+                    ${showReadyNotify ? `
+                        <a href="https://wa.me/?text=${waReadyMsg}" target="_blank" rel="noopener" class="w-full py-2 px-3 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-black font-bold text-xs flex items-center justify-center gap-1.5 transition-colors">
+                            <span>Avvisa ${escapeHtml(client.name.split(' ')[0])} su WhatsApp che è pronto →</span>
+                        </a>
+                    ` : ''}
+
+                    <!-- Riga 3: Timbri 1-Tap + Dettagli -->
+                    <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                        <div class="flex items-center gap-1.5">
+                            <button type="button" class="adm-minus-stamp-btn w-9 h-9 rounded-lg bg-studio-paper hover:bg-studio-panel border border-studio-line font-mono text-sm text-studio-muted hover:text-studio-ink transition-colors" title="Togli 1 timbro">−</button>
+                            ${stamps >= 10
+                                ? `<button type="button" class="adm-redeem-btn px-3.5 h-9 rounded-lg bg-studio-orange hover:bg-[#ff8d29] text-black font-bold text-xs transition-colors">🎁 Riscatta Omaggio (→ 0)</button>`
+                                : `<button type="button" class="adm-plus-stamp-btn px-3.5 h-9 rounded-lg bg-studio-orange hover:bg-[#ff8d29] text-black font-bold text-xs transition-colors">+1 Timbro</button>`
+                            }
+                        </div>
+
+                        <div class="flex items-center gap-1.5">
+                            <button type="button" class="adm-copy-link-btn px-2.5 h-9 rounded-lg bg-studio-paper hover:bg-studio-panel border border-studio-line font-mono text-[10px] text-studio-muted hover:text-studio-ink transition-colors">
+                                Copia Link
+                            </button>
+                            <button type="button" class="adm-toggle-details-btn px-2.5 h-9 rounded-lg bg-studio-paper hover:bg-studio-panel border border-studio-line font-mono text-[10px] ${isExpanded ? 'border-studio-orange text-studio-orange' : 'text-studio-muted hover:text-studio-ink'} transition-colors">
+                                ${isExpanded ? 'Chiudi ▲' : 'Dettagli ▾'}
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Sezione Espandibile (Nome stampa + Storico Ristampa 1-Clic + Elimina) -->
+                    ${isExpanded ? `
+                        <div class="pt-3 mt-1 border-t border-studio-line space-y-4">
+                            <!-- Modifica lavoro in corso -->
+                            <div class="space-y-2">
+                                <div class="font-mono text-[10px] uppercase text-studio-orange">Dettaglio Stampa Attuale (opzionale)</div>
+                                <div class="grid sm:grid-cols-2 gap-2">
+                                    <input type="text" class="adm-job-input px-3 py-2 rounded-lg bg-studio-paper border border-studio-line text-xs text-studio-ink focus:border-studio-orange focus:outline-none" placeholder="Es. Staffa GoPro PETG Nero" value="${escapeHtml(client.currentJob || '')}">
+                                    <input type="text" class="adm-note-input px-3 py-2 rounded-lg bg-studio-paper border border-studio-line text-xs text-studio-ink focus:border-studio-orange focus:outline-none" placeholder="Nota breve (es. Pronta domani)" value="${escapeHtml(client.currentNote || '')}">
+                                </div>
+                                <button type="button" class="adm-save-job-btn px-3.5 py-2 rounded-lg bg-studio-paper hover:bg-studio-panel border border-studio-orange/60 text-studio-orange font-mono text-[11px] font-semibold">
+                                    Salva Dettaglio Stampa
+                                </button>
+                            </div>
+
+                            <!-- Archivio Ristampa 1-Clic -->
+                            <div class="space-y-2 pt-3 border-t border-studio-line/70">
+                                <div class="font-mono text-[10px] uppercase text-studio-orange">Salva Pezzo in "Ristampa 1-Clic"</div>
+                                <div class="flex flex-col sm:flex-row gap-2">
+                                    <input type="text" class="adm-hist-title flex-1 px-3 py-2 rounded-lg bg-studio-paper border border-studio-line text-xs text-studio-ink focus:border-studio-orange focus:outline-none" placeholder="Nome pezzo (es. Portachiavi Bar)">
+                                    <input type="text" class="adm-hist-mat sm:w-36 px-3 py-2 rounded-lg bg-studio-paper border border-studio-line text-xs text-studio-ink focus:border-studio-orange focus:outline-none" placeholder="Materiale (PETG)">
+                                    <button type="button" class="adm-add-hist-btn px-3 py-2 rounded-lg bg-studio-orange text-black font-bold text-xs shrink-0">+ Salva</button>
+                                </div>
+                                ${historyItems.length > 0 ? `
+                                    <div class="space-y-1.5 pt-1">
+                                        ${historyItems.map((h) => `
+                                            <div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-studio-paper border border-studio-line text-xs">
+                                                <span class="truncate text-studio-ink">${escapeHtml(h.title)} <span class="text-studio-muted font-mono text-[10px]">${escapeHtml(h.material || '')}</span></span>
+                                                <button type="button" data-hid="${escapeHtml(h.id)}" class="adm-del-hist-btn text-studio-muted hover:text-red-400 font-mono px-1">×</button>
+                                            </div>
+                                        `).join('')}
+                                    </div>
+                                ` : ''}
+                            </div>
+
+                            <!-- Rimozione Cliente -->
+                            <div class="pt-3 border-t border-studio-line/70 flex items-center justify-between gap-2">
+                                <span class="font-mono text-[10px] text-studio-muted">ID: ${escapeHtml(client.id)}</span>
+                                ${isConfirmDel ? `
+                                    <div class="flex items-center gap-2">
+                                        <button type="button" class="adm-cancel-del-btn px-2.5 py-1.5 rounded-lg bg-studio-paper border border-studio-line text-xs text-studio-muted">Annulla</button>
+                                        <button type="button" class="adm-confirm-del-btn px-3 py-1.5 rounded-lg bg-red-600 text-white font-bold text-xs">Elimina definitivamente</button>
+                                    </div>
+                                ` : `
+                                    <button type="button" class="adm-ask-del-btn text-xs text-red-400/80 hover:text-red-400 font-mono">Elimina Pass</button>
+                                `}
+                            </div>
+                        </div>
+                    ` : ''}
+                `;
+
+                // Eventi Stato Stampa 1-Tap
+                card.querySelectorAll('.adm-status-btn').forEach((btn) => {
+                    btn.addEventListener('click', async () => {
+                        const nextStatus = btn.dataset.status;
+                        appState.readyNotifyClientId = nextStatus === 'ready' ? client.id : null;
+                        try {
+                            await updateClientFields(client.id, { status: nextStatus });
+                            showToast(`Stato di ${client.name} aggiornato!`);
+                        } catch (_) {
+                            showToast('Errore aggiornamento stato.');
+                        }
+                    });
+                });
+
+                // +1 Timbro (con bonus amico automatico!)
+                const plusBtn = card.querySelector('.adm-plus-stamp-btn');
+                if (plusBtn) {
+                    plusBtn.addEventListener('click', async () => {
+                        plusBtn.disabled = true;
+                        try {
+                            await addStampToClient(client);
+                        } catch (_) {
+                            showToast('Errore aggiunta timbro.');
+                        } finally {
+                            plusBtn.disabled = false;
+                        }
+                    });
+                }
+
+                // -1 Timbro
+                card.querySelector('.adm-minus-stamp-btn').addEventListener('click', async () => {
+                    const nextStamps = Math.max(0, stamps - 1);
+                    try {
+                        await updateClientFields(client.id, { stamps: nextStamps });
+                        showToast(`Timbri di ${client.name}: ${nextStamps}/10`);
+                    } catch (_) {
+                        showToast('Errore modifica timbri.');
+                    }
+                });
+
+                // Riscatta Omaggio (10 -> 0)
+                const redeemBtn = card.querySelector('.adm-redeem-btn');
+                if (redeemBtn) {
+                    redeemBtn.addEventListener('click', async () => {
+                        try {
+                            await updateClientFields(client.id, {
+                                stamps: 0,
+                                freeRewardsRedeemed: Number(client.freeRewardsRedeemed || 0) + 1
+                            });
+                            showToast(`Omaggio riscattato per ${client.name}! Tessera pronta per il nuovo giro.`);
+                        } catch (_) {
+                            showToast('Errore riscatto omaggio.');
+                        }
+                    });
+                }
+
+                // Copia Link & Apri Pass
+                card.querySelector('.adm-copy-link-btn').addEventListener('click', () => {
+                    copyTextSafe(passUrl, `Link Pass di ${client.name} copiato!`);
+                });
+                card.querySelector('.adm-open-pass-btn').addEventListener('click', () => {
+                    closeAdminModal();
+                    subscribeToClientPass(client.id);
+                    try {
+                        window.history.replaceState({}, '', `?c=${encodeURIComponent(client.id)}`);
+                    } catch (_) {}
+                });
+
+                // Espandi / Chiudi dettagli
+                card.querySelector('.adm-toggle-details-btn').addEventListener('click', () => {
+                    appState.expandedAdminClientId = isExpanded ? null : client.id;
+                    appState.pendingDeleteClientId = null;
+                    renderAdminClientsList();
+                });
+
+                // Eventi sezione espansa
+                if (isExpanded) {
+                    card.querySelector('.adm-save-job-btn').addEventListener('click', async () => {
+                        const jobVal = card.querySelector('.adm-job-input').value.trim();
+                        const noteVal = card.querySelector('.adm-note-input').value.trim();
+                        try {
+                            await updateClientFields(client.id, { currentJob: jobVal, currentNote: noteVal });
+                            showToast('Dettagli stampa salvati!');
+                        } catch (_) {
+                            showToast('Errore salvataggio dettagli.');
+                        }
+                    });
+
+                    card.querySelector('.adm-add-hist-btn').addEventListener('click', async () => {
+                        const titleEl = card.querySelector('.adm-hist-title');
+                        const matEl = card.querySelector('.adm-hist-mat');
+                        const title = titleEl.value.trim();
+                        if (!title) {
+                            showToast('Scrivi il nome del pezzo da salvare.');
+                            return;
+                        }
+                        const now = new Date();
+                        const dateStr = now.toLocaleDateString('it-IT', { day: '2-digit', month: 'short' });
+                        const updatedHistory = [
+                            { id: 'h-' + Date.now(), title, material: matEl.value.trim() || 'FDM', date: dateStr },
+                            ...historyItems
+                        ].slice(0, 20);
+                        try {
+                            await updateClientFields(client.id, { history: updatedHistory });
+                            titleEl.value = '';
+                            matEl.value = '';
+                            showToast(`"${title}" aggiunto all'archivio Ristampa 1-Clic!`);
+                        } catch (_) {
+                            showToast('Errore salvataggio pezzo.');
+                        }
+                    });
+
+                    card.querySelectorAll('.adm-del-hist-btn').forEach((delBtn) => {
+                        delBtn.addEventListener('click', async () => {
+                            const hid = delBtn.dataset.hid;
+                            const nextHist = historyItems.filter((h) => h.id !== hid);
+                            try {
+                                await updateClientFields(client.id, { history: nextHist });
+                                showToast('Pezzo rimosso dall\'archivio.');
+                            } catch (_) {
+                                showToast('Errore rimozione.');
+                            }
+                        });
+                    });
+
+                    const askDel = card.querySelector('.adm-ask-del-btn');
+                    const cancelDel = card.querySelector('.adm-cancel-del-btn');
+                    const confirmDel = card.querySelector('.adm-confirm-del-btn');
+
+                    if (askDel) {
+                        askDel.addEventListener('click', () => {
+                            appState.pendingDeleteClientId = client.id;
+                            renderAdminClientsList();
+                        });
+                    }
+                    if (cancelDel) {
+                        cancelDel.addEventListener('click', () => {
+                            appState.pendingDeleteClientId = null;
+                            renderAdminClientsList();
+                        });
+                    }
+                    if (confirmDel) {
+                        confirmDel.addEventListener('click', async () => {
+                            try {
+                                await deleteDoc(getClientDocRef(client.id));
+                                appState.pendingDeleteClientId = null;
+                                appState.expandedAdminClientId = null;
+                                showToast(`Pass di ${client.name} eliminato.`);
+                            } catch (_) {
+                                showToast('Errore eliminazione Pass.');
+                            }
+                        });
+                    }
+                }
+
+                container.appendChild(card);
+            });
+        }
+
+        /* ------------------------------------------------------
+           6. INIZIALIZZAZIONE FIREBASE & ROUTING URL
+        ------------------------------------------------------- */
+        async function loadReferralInviterBanner(refId) {
+            appState.refInviterId = refId;
+            const banner = document.getElementById('referral-welcome-banner');
+            const nameEl = document.getElementById('ref-inviter-name');
+            banner.classList.remove('hidden');
+
+            if (!db) return;
+            try {
+                const snap = await getDoc(getClientDocRef(refId));
+                if (snap.exists() && snap.data().name) {
+                    appState.refInviterName = snap.data().name;
+                    nameEl.textContent = appState.refInviterName;
+                }
+            } catch (_) {}
+        }
+
+        function initFirebaseAndRoute() {
             try {
                 const app = initializeApp(FIREBASE_CONFIG);
                 auth = getAuth(app);
                 db = getFirestore(app);
 
-                onAuthStateChanged(auth, (user) => {
-                    currentUser = user;
-                });
-
-                // Legge WhatsApp ed Email dal sito principale come fallback automatico
+                // Legge WhatsApp ed Email live dal sito principale
                 const labRef = doc(db, 'artifacts', appId, 'public', 'data', 'lab_settings', 'main');
                 onSnapshot(labRef, (snap) => {
                     if (!snap.exists()) return;
                     const data = snap.data();
-                    if (data.whatsapp) labFallback.whatsapp = data.whatsapp;
-                    if (data.email) labFallback.email = data.email;
-                    renderCardUI();
+                    if (data.whatsapp) labInfo.whatsapp = data.whatsapp;
+                    if (data.email) labInfo.email = data.email;
+                    if (appState.activeClient) {
+                        renderClientPass(appState.activeClient, appState.isDemoMode);
+                    }
                 }, () => {});
 
-                // Legge impostazioni specifiche della Card NFC
-                const cardRef = doc(db, 'artifacts', appId, 'public', 'data', 'card_settings', 'main');
-                onSnapshot(cardRef, (snap) => {
-                    if (!snap.exists()) return;
-                    const data = snap.data();
-                    hasCustomCardWhatsapp = Boolean(data.whatsapp);
-                    hasCustomCardEmail = Boolean(data.email);
-                    cardData = { ...DEFAULT_CARD_DATA, ...data };
-                    renderCardUI();
-                }, () => {});
-            } catch (err) {
-                console.error('Firebase Card init:', err);
-            }
-        }
+                // Legge parametri URL (?c=... oppure ?ref=... oppure ?new=...)
+                const params = new URLSearchParams(window.location.search);
+                const clientParam = (params.get('c') || '').trim();
+                const refParam = (params.get('ref') || '').trim();
+                const magicNewParam = (params.get('new') || '').trim();
 
-        function populateAdminForm() {
-            document.getElementById('adm-fullname').value = cardData.fullName || '';
-            document.getElementById('adm-role').value = cardData.role || '';
-            document.getElementById('adm-city').value = cardData.city || '';
-            document.getElementById('adm-bio').value = cardData.bio || '';
-            document.getElementById('adm-whatsapp').value = getActivePhoneDigits();
-            document.getElementById('adm-email').value = getActiveEmail();
-            document.getElementById('adm-instagram').value = cardData.instagram || '';
-            document.getElementById('adm-tiktok').value = cardData.tiktok || '';
-            document.getElementById('adm-maps').value = cardData.mapsUrl || '';
-            document.getElementById('adm-wallet-url').value = cardData.walletPassUrl || '';
-            document.getElementById('adm-promo-active').checked = cardData.promoActive !== false;
-            document.getElementById('adm-promo-title').value = cardData.promoTitle || '';
-            document.getElementById('adm-promo-offer').value = cardData.promoOffer || '';
-            document.getElementById('adm-promo-code').value = cardData.promoCode || '';
-        }
-
-        function openAdminOrAuth() {
-            if (currentUser) {
-                populateAdminForm();
-                const m = document.getElementById('admin-modal');
-                m.classList.remove('hidden');
-                m.classList.add('flex');
-            } else {
-                document.getElementById('auth-error-msg').classList.add('hidden');
-                document.getElementById('auth-password-input').value = '';
-                const m = document.getElementById('auth-modal');
-                m.classList.remove('hidden');
-                m.classList.add('flex');
-                setTimeout(() => document.getElementById('auth-email-input').focus(), 50);
-            }
-        }
-
-        function closeAuthModal() {
-            const m = document.getElementById('auth-modal');
-            m.classList.add('hidden');
-            m.classList.remove('flex');
-        }
-
-        function closeAdminModal() {
-            const m = document.getElementById('admin-modal');
-            m.classList.add('hidden');
-            m.classList.remove('flex');
-        }
-
-        function startCardApp() {
-            renderCardUI();
-            initFirebase();
-
-            // Azioni principali
-            document.getElementById('save-vcard-btn').addEventListener('click', downloadVCard);
-
-            document.getElementById('wallet-btn').addEventListener('click', () => {
-                if (cardData.walletPassUrl && cardData.walletPassUrl.trim()) {
-                    window.open(cardData.walletPassUrl.trim(), '_blank', 'noopener');
-                } else {
-                    openWalletModal('Apple Wallet & Tessera Pass');
+                if (magicNewParam) {
+                    appState.pendingMagicNewName = magicNewParam;
+                    appState.pendingMagicRefId = refParam;
                 }
-            });
 
-            document.getElementById('open-qr-btn').addEventListener('click', () => {
-                openWalletModal('Scansiona QR Code');
-            });
-
-            document.getElementById('close-wallet-modal-btn').addEventListener('click', closeWalletModal);
-            document.getElementById('wallet-modal').addEventListener('click', (e) => {
-                if (e.target.id === 'wallet-modal') closeWalletModal();
-            });
-            document.getElementById('wallet-copy-link-btn').addEventListener('click', () => {
-                copyTextSafe(CARD_PUBLIC_URL, 'Link della Card copiato negli appunti!');
-            });
-
-            // Promo coupon
-            document.getElementById('copy-promo-btn').addEventListener('click', () => {
-                copyTextSafe(cardData.promoCode || 'LR-CARD5', `Codice "${cardData.promoCode || 'LR-CARD5'}" copiato!`);
-            });
-            document.getElementById('redeem-promo-btn').addEventListener('click', () => {
-                const phone = getActivePhoneDigits();
-                const code = cardData.promoCode || 'LR-CARD5';
-                const txt = encodeURIComponent(`Ciao Lorenzo! Ti presento la tua Carta Fedeltà (${code}) per usufruire dello sconto fisso -5% e accumulare punti sulla mia prossima stampa 3D.`);
-                window.open(`https://wa.me/${phone}?text=${txt}`, '_blank', 'noopener');
-            });
-
-            // Condividi Card
-            document.getElementById('share-card-btn').addEventListener('click', async () => {
-                if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
-                    try {
-                        await navigator.share({
-                            title: `${cardData.fullName} — Stampa 3D`,
-                            text: 'Ecco il biglietto da visita digitale e il preventivatore stampa 3D di Lorenzo Russo:',
-                            url: CARD_PUBLIC_URL
-                        });
-                        return;
-                    } catch (err) {
-                        if (err && err.name === 'AbortError') return;
+                if (clientParam) {
+                    subscribeToClientPass(slugifyName(clientParam));
+                } else {
+                    showView('public');
+                    if (refParam && !magicNewParam) {
+                        loadReferralInviterBanner(slugifyName(refParam));
                     }
                 }
-                copyTextSafe(CARD_PUBLIC_URL, 'Link Card copiato: ora puoi incollarlo ovunque!');
+
+                onAuthStateChanged(auth, (user) => {
+                    currentUser = user;
+                    const topLock = document.getElementById('top-lock-btn');
+                    if (topLock) {
+                        topLock.classList.toggle('border-studio-orange', Boolean(user));
+                        topLock.classList.toggle('text-studio-orange', Boolean(user));
+                    }
+
+                    // Se Lorenzo ha aperto un link magico da WhatsApp (?new=...), apri subito la creazione 1-tap!
+                    if (appState.pendingMagicNewName) {
+                        if (user) {
+                            openAdminModal();
+                        } else {
+                            openAuthModal(`Accedi per attivare in 1 tocco il Pass di "${appState.pendingMagicNewName}".`);
+                        }
+                    }
+                });
+            } catch (err) {
+                console.error('Errore init Firebase:', err);
+                showView('public');
+            }
+        }
+
+        /* ------------------------------------------------------
+           7. EVENT LISTENERS
+        ------------------------------------------------------- */
+        function startApp() {
+            initFirebaseAndRoute();
+
+            // Richiesta Self-Service Pass Cliente -> Invia Link Magico 1-Tap a Lorenzo su WhatsApp!
+            document.getElementById('self-activate-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const fullName = document.getElementById('new-client-fullname').value.trim();
+                const parts = fullName.split(/\s+/).filter(Boolean);
+                if (parts.length < 2) {
+                    showToast('Inserisci sia Nome che Cognome!');
+                    document.getElementById('new-client-fullname').focus();
+                    return;
+                }
+
+                const magicUrl = appState.refInviterId
+                    ? `${BASE_CARD_URL}?new=${encodeURIComponent(fullName)}&ref=${encodeURIComponent(appState.refInviterId)}`
+                    : `${BASE_CARD_URL}?new=${encodeURIComponent(fullName)}`;
+
+                const lines = [
+                    `Ciao Lorenzo! Vorrei attivare il mio Pass Personale LR 3D Lab (-5% fisso + 10 timbri).`,
+                    `• Nome e Cognome: ${fullName}`,
+                    appState.refInviterId
+                        ? `• Invitato da: ${appState.refInviterName || appState.refInviterId} (-10% sul mio 1° ordine!)`
+                        : null,
+                    ``,
+                    `⚡ Link attivazione 1-clic per Lorenzo:`,
+                    magicUrl
+                ].filter((l) => l !== null).join('\n');
+
+                window.open(`https://wa.me/${getPhoneDigits()}?text=${encodeURIComponent(lines)}`, '_blank', 'noopener');
+                showToast('Richiesta pronta su WhatsApp! Appena la invii, attivo il tuo Pass.');
             });
 
-            // Login & Admin Card
-            document.getElementById('card-lock-btn').addEventListener('click', openAdminOrAuth);
+            // Ricerca Pass già esistente dal nome
+            document.getElementById('lookup-pass-form').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const input = document.getElementById('lookup-pass-input').value.trim();
+                const errEl = document.getElementById('lookup-pass-error');
+                const btn = document.getElementById('lookup-pass-btn');
+                errEl.classList.add('hidden');
+
+                const slug = slugifyName(input);
+                if (!slug || !db) return;
+
+                btn.disabled = true;
+                btn.textContent = '...';
+                try {
+                    const snap = await getDoc(getClientDocRef(slug));
+                    if (snap.exists()) {
+                        subscribeToClientPass(slug);
+                        try {
+                            window.history.replaceState({}, '', `?c=${encodeURIComponent(slug)}`);
+                        } catch (_) {}
+                    } else {
+                        errEl.classList.remove('hidden');
+                    }
+                } catch (_) {
+                    errEl.classList.remove('hidden');
+                } finally {
+                    btn.disabled = false;
+                    btn.textContent = 'Apri';
+                }
+            });
+
+            // Anteprima Demo Pass
+            document.getElementById('open-demo-pass-btn').addEventListener('click', () => {
+                renderClientPass(DEMO_CLIENT, true);
+            });
+            document.getElementById('exit-demo-btn').addEventListener('click', () => {
+                appState.isDemoMode = false;
+                appState.activeClient = null;
+                showView('public');
+            });
+            document.getElementById('switch-to-public-btn').addEventListener('click', () => {
+                if (unsubscribeActivePass) {
+                    unsubscribeActivePass();
+                    unsubscribeActivePass = null;
+                }
+                appState.isDemoMode = false;
+                appState.activeClient = null;
+                appState.activeClientId = null;
+                showView('public');
+                try {
+                    window.history.replaceState({}, '', window.location.pathname);
+                } catch (_) {}
+            });
+
+            // Porta un Amico (WhatsApp + Copia Link)
+            document.getElementById('invite-friend-wa-btn').addEventListener('click', () => {
+                const client = appState.activeClient;
+                if (!client) return;
+                const refUrl = getClientReferralUrl(client.id);
+                const msg = `Ehi! Se ti serve stampare qualcosa in 3D (ricambi, pezzi su misura, gadget) ti lascio il mio invito per Lorenzo Russo 3D Lab:\n\n🎁 Hai il -10% sul tuo primo ordine + Pass sconto -5% fisso!\n👉 ${refUrl}`;
+                window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+            });
+            document.getElementById('copy-invite-link-btn').addEventListener('click', () => {
+                const client = appState.activeClient;
+                if (!client) return;
+                copyTextSafe(getClientReferralUrl(client.id), 'Link invito -10% copiato! Giralo ai tuoi amici.');
+            });
+
+            // Salva Contatto vCard
+            document.getElementById('public-save-vcard-btn').addEventListener('click', downloadVCard);
+            document.getElementById('pass-save-vcard-btn').addEventListener('click', downloadVCard);
+
+            // Accesso Pannello Lorenzo
+            document.getElementById('top-lock-btn').addEventListener('click', () => openAdminOrAuth());
+            document.getElementById('footer-lock-btn').addEventListener('click', () => openAdminOrAuth());
             document.getElementById('close-auth-btn').addEventListener('click', closeAuthModal);
             document.getElementById('auth-modal').addEventListener('click', (e) => {
                 if (e.target.id === 'auth-modal') closeAuthModal();
@@ -887,6 +1632,7 @@
                 if (e.target.id === 'admin-modal') closeAdminModal();
             });
 
+            // Login Firebase
             document.getElementById('auth-form').addEventListener('submit', async (e) => {
                 e.preventDefault();
                 const email = document.getElementById('auth-email-input').value.trim();
@@ -901,10 +1647,7 @@
                     const cred = await signInWithEmailAndPassword(auth, email, pass);
                     currentUser = cred.user;
                     closeAuthModal();
-                    populateAdminForm();
-                    const m = document.getElementById('admin-modal');
-                    m.classList.remove('hidden');
-                    m.classList.add('flex');
+                    openAdminModal();
                     showToast('Accesso effettuato!');
                 } catch (_) {
                     errEl.classList.remove('hidden');
@@ -914,58 +1657,115 @@
                 }
             });
 
-            document.getElementById('lock-session-btn').addEventListener('click', async () => {
+            // Logout
+            document.getElementById('admin-logout-btn').addEventListener('click', async () => {
+                if (unsubscribeAdminClients) {
+                    unsubscribeAdminClients();
+                    unsubscribeAdminClients = null;
+                }
                 try { if (auth) await signOut(auth); } catch (_) {}
                 currentUser = null;
                 closeAdminModal();
                 showToast('Disconnesso.');
             });
 
-            document.getElementById('card-admin-form').addEventListener('submit', async (e) => {
+            // Creazione Nuovo Pass Cliente (Admin 1-Tap)
+            document.getElementById('quick-add-client-form').addEventListener('submit', async (e) => {
                 e.preventDefault();
-                const saveBtn = document.getElementById('save-card-admin-btn');
-                const updated = {
-                    fullName: document.getElementById('adm-fullname').value.trim() || DEFAULT_CARD_DATA.fullName,
-                    role: document.getElementById('adm-role').value.trim() || DEFAULT_CARD_DATA.role,
-                    city: document.getElementById('adm-city').value.trim() || DEFAULT_CARD_DATA.city,
-                    bio: document.getElementById('adm-bio').value.trim() || DEFAULT_CARD_DATA.bio,
-                    whatsapp: document.getElementById('adm-whatsapp').value.replace(/[^\d]/g, ''),
-                    email: document.getElementById('adm-email').value.trim(),
-                    website: 'https://lorenzorusso3d.it',
-                    instagram: document.getElementById('adm-instagram').value.trim(),
-                    tiktok: document.getElementById('adm-tiktok').value.trim(),
-                    mapsUrl: document.getElementById('adm-maps').value.trim(),
-                    walletPassUrl: document.getElementById('adm-wallet-url').value.trim(),
-                    promoActive: document.getElementById('adm-promo-active').checked,
-                    promoTitle: document.getElementById('adm-promo-title').value.trim() || DEFAULT_CARD_DATA.promoTitle,
-                    promoOffer: document.getElementById('adm-promo-offer').value.trim() || DEFAULT_CARD_DATA.promoOffer,
-                    promoCode: document.getElementById('adm-promo-code').value.trim() || DEFAULT_CARD_DATA.promoCode,
-                    updatedAt: Date.now()
-                };
+                const nameInput = document.getElementById('adm-new-name');
+                const refSelect = document.getElementById('adm-new-referrer');
+                const btn = document.getElementById('adm-create-btn');
 
-                saveBtn.disabled = true;
-                saveBtn.textContent = 'Salvataggio...';
+                const fullName = nameInput.value.trim();
+                const slug = slugifyName(fullName);
+                if (!fullName || !slug) {
+                    showToast('Inserisci un nome valido.');
+                    return;
+                }
+
+                const refId = refSelect.value || '';
+                const refObj = appState.adminClients.find((c) => c.id === refId);
+
+                btn.disabled = true;
+                btn.textContent = '...';
                 try {
-                    const cardRef = doc(db, 'artifacts', appId, 'public', 'data', 'card_settings', 'main');
-                    await setDoc(cardRef, updated, { merge: true });
-                    hasCustomCardWhatsapp = Boolean(updated.whatsapp);
-                    hasCustomCardEmail = Boolean(updated.email);
-                    cardData = { ...DEFAULT_CARD_DATA, ...updated };
-                    renderCardUI();
-                    closeAdminModal();
-                    showToast('Card NFC salvata nel cloud e aggiornata subito!');
+                    const existing = await getDoc(getClientDocRef(slug));
+                    if (existing.exists()) {
+                        showToast(`Esiste già un Pass per "${fullName}"! Lo trovi nella lista sotto.`);
+                        document.getElementById('admin-search-input').value = fullName;
+                        renderAdminClientsList();
+                        return;
+                    }
+
+                    const newClient = {
+                        name: fullName,
+                        stamps: 0,
+                        totalPaid: 0,
+                        freeRewardsRedeemed: 0,
+                        status: 'idle',
+                        currentJob: '',
+                        currentNote: '',
+                        history: [],
+                        referredBy: refId,
+                        referredByName: refObj ? refObj.name : '',
+                        referralRewarded: false,
+                        referralsCount: 0,
+                        firstOrderDiscountAvailable: Boolean(refId),
+                        createdAt: Date.now(),
+                        updatedAt: Date.now()
+                    };
+
+                    await setDoc(getClientDocRef(slug), newClient);
+
+                    // Pulisci form e mostra subito il tasto WhatsApp 1-tap per mandare il link al cliente!
+                    nameInput.value = '';
+                    refSelect.value = '';
+                    appState.pendingMagicNewName = '';
+                    appState.pendingMagicRefId = '';
+                    document.getElementById('magic-create-banner').classList.add('hidden');
+
+                    const passUrl = getClientPassUrl(slug);
+                    appState.justCreatedLink = passUrl;
+                    document.getElementById('just-created-name').textContent = fullName;
+                    const msg = encodeURIComponent(
+                        `Ciao ${fullName.split(' ')[0]}! Ho appena attivato il tuo Pass Personale LR 3D Lab 🔥\n\n` +
+                        (refId ? `🎁 Sconto -10% sul 1° ordine (invito amico) già attivo!\n` : '') +
+                        `• Sconto -5% fisso su ogni stampa\n• 1 stampa omaggio ogni 10 pagate (max 15€)\n• Stato delle tue stampe in diretta\n\nApri qui il tuo Pass:\n${passUrl}`
+                    );
+                    document.getElementById('just-created-wa-btn').href = `https://wa.me/?text=${msg}`;
+                    document.getElementById('just-created-banner').classList.remove('hidden');
+
+                    try {
+                        if (window.location.search.includes('new=')) {
+                            window.history.replaceState({}, '', window.location.pathname);
+                        }
+                    } catch (_) {}
+
+                    showToast(`Pass creato per ${fullName}! Ora mandaglielo in 1 tocco.`);
                 } catch (err) {
-                    console.error('Errore salvataggio card:', err);
-                    showToast('Errore salvataggio cloud. Verifica login o connessione.');
+                    console.error('Errore creazione Pass:', err);
+                    showToast('Errore creazione Pass. Verifica connessione.');
                 } finally {
-                    saveBtn.disabled = false;
-                    saveBtn.textContent = 'Salva Card nel Cloud';
+                    btn.disabled = false;
+                    btn.textContent = 'Crea Pass';
                 }
             });
 
+            document.getElementById('dismiss-just-created-btn').addEventListener('click', () => {
+                document.getElementById('just-created-banner').classList.add('hidden');
+            });
+            document.getElementById('just-created-copy-btn').addEventListener('click', () => {
+                if (appState.justCreatedLink) {
+                    copyTextSafe(appState.justCreatedLink, 'Link Pass copiato!');
+                }
+            });
+
+            // Ricerca live nella lista clienti
+            document.getElementById('admin-search-input').addEventListener('input', renderAdminClientsList);
+
+            // ESC chiude modali
             window.addEventListener('keydown', (e) => {
                 if (e.key === 'Escape') {
-                    closeWalletModal();
                     closeAuthModal();
                     closeAdminModal();
                 }
@@ -973,9 +1773,9 @@
         }
 
         if (document.readyState === 'complete') {
-            startCardApp();
+            startApp();
         } else {
-            window.addEventListener('load', startCardApp);
+            window.addEventListener('load', startApp);
         }
     </script>
 </body>
