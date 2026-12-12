@@ -1195,69 +1195,109 @@
                 state.selectedVariantIdx = packKey === 'keychains_50' ? 1 : 0;
                 renderProductSelection();
             }
-            document.getElementById('configuratore-b2b')?.scrollIntoView({ behavior: 'smooth' });
+            const target = document.getElementById('configuratore-b2b');
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
         }
 
-        function buildWhatsAppB2BMessage(orderCode) {
+        function setFormError(hasError, customMsg = '') {
+            const errEl = document.getElementById('b2b-form-error');
+            const ids = ['b2b-company', 'b2b-contact', 'b2b-phone', 'b2b-email'];
+            if (errEl) {
+                if (customMsg) errEl.textContent = customMsg;
+                errEl.classList.toggle('hidden', !hasError);
+            }
+            ids.forEach((id) => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                if (!hasError) {
+                    el.classList.remove('border-red-500');
+                    el.classList.add('border-studio-line');
+                }
+            });
+        }
+
+        function buildWhatsAppB2BMessage(orderCode = '') {
             const { prod, variant, isRecurring, shipCost, totalPrice } = getCurrentSelection();
-            const company = document.getElementById('b2b-company').value.trim();
-            const contact = document.getElementById('b2b-contact').value.trim();
-            const colors = document.getElementById('b2b-colors-input').value.trim();
-            const nfcGoal = document.getElementById('b2b-nfc-goal').value;
-            const notes = document.getElementById('b2b-notes').value.trim();
-            const shipLabel = isRecurring
-                ? 'Piano mensile'
+            const company = (document.getElementById('b2b-company')?.value || '').trim();
+            const contact = (document.getElementById('b2b-contact')?.value || '').trim();
+            const colors = (document.getElementById('b2b-colors-input')?.value || '').trim();
+            const nfcGoal = (document.getElementById('b2b-nfc-goal')?.value || '').trim();
+            const notes = (document.getElementById('b2b-notes')?.value || '').trim();
+            const shipText = isRecurring
+                ? 'Inclusa nel piano'
                 : (state.shipping === 'courier'
-                    ? (shipCost > 0 ? 'Spedizione tracciata 24/48h (+€ 7,00)' : 'Spedizione tracciata 24/48h (Gratis)')
+                    ? (shipCost > 0 ? `Spedizione 24/48h (${formatEuro(shipCost)})` : 'Spedizione 24/48h Gratis')
                     : 'Ritiro / Consegna in zona (Gratis)');
 
             return [
-                `Ciao Lorenzo! Ti scrivo dalla sezione Aziende (B2B) di lorenzorusso3d.it:`,
-                orderCode ? `• Codice pratica: #${orderCode}` : null,
-                company ? `• Attività: ${company}` : null,
+                'Ciao Lorenzo! Ti scrivo dalla pagina Aziende B2B (lorenzorusso3d.it/aziende):',
+                orderCode ? `• Codice Pratica: #${orderCode}` : null,
+                company ? `• Attività / Azienda: ${company}` : null,
                 contact ? `• Referente: ${contact}` : null,
-                `• Soluzione: ${prod.title} — ${variant.label}`,
-                `• Consegna: ${shipLabel}`,
-                `• Totale preventivo: ${isRecurring ? `${formatEuro(totalPrice)}/mese` : formatEuro(totalPrice)}`,
-                state.verifiedPreview ? `• Anteprima 3D Verificata: SÌ (gratuita prima della stampa)` : null,
+                `• Soluzione: ${prod.title}`,
+                `• Variante: ${variant.label}`,
                 colors ? `• Colori brand: ${colors}` : null,
-                prod.showNfc ? `• Funzione NFC/QR: ${nfcGoal}` : null,
+                prod.showNfc && nfcGoal ? `• Scopo Chip NFC / QR: ${nfcGoal}` : null,
+                `• Consegna: ${shipText}`,
+                `• Anteprima 3D Verificata: ${state.verifiedPreview ? 'SÌ (gratuita prima della stampa)' : 'No'}`,
+                `• Totale stimato: ${isRecurring ? `${formatEuro(totalPrice)}/mese` : formatEuro(totalPrice)}`,
                 notes ? `• Note: ${notes}` : null
             ].filter(Boolean).join('\n');
         }
 
-        function setFormError(visible, msg) {
-            const errEl = document.getElementById('b2b-form-error');
-            if (!errEl) return;
-            if (msg) errEl.textContent = msg;
-            errEl.classList.toggle('hidden', !visible);
-        }
-
         async function submitB2BRequest(e) {
             e.preventDefault();
-            const company = document.getElementById('b2b-company').value.trim();
-            const contact = document.getElementById('b2b-contact').value.trim();
-            const phone = document.getElementById('b2b-phone').value.trim();
-            const email = document.getElementById('b2b-email').value.trim();
-            const colors = document.getElementById('b2b-colors-input').value.trim() || 'Colori brand da definire';
-            const nfcGoal = document.getElementById('b2b-nfc-goal').value;
-            const notes = document.getElementById('b2b-notes').value.trim();
 
+            const companyEl = document.getElementById('b2b-company');
+            const contactEl = document.getElementById('b2b-contact');
+            const phoneEl = document.getElementById('b2b-phone');
+            const emailEl = document.getElementById('b2b-email');
+
+            const company = (companyEl?.value || '').trim();
+            const contact = (contactEl?.value || '').trim();
+            const phone = (phoneEl?.value || '').trim();
+            const email = (emailEl?.value || '').trim();
+            const colors = (document.getElementById('b2b-colors-input')?.value || '').trim();
+            const nfcGoal = (document.getElementById('b2b-nfc-goal')?.value || '').trim();
+            const notes = (document.getElementById('b2b-notes')?.value || '').trim();
+
+            const companyOk = company.length >= 2;
+            const contactOk = contact.length >= 2;
             const phoneOk = phone.replace(/[^\d]/g, '').length >= 8;
             const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 
-            if (!company || contact.length < 3 || !phoneOk || !emailOk) {
+            const fieldChecks = [
+                { el: companyEl, ok: companyOk },
+                { el: contactEl, ok: contactOk },
+                { el: phoneEl, ok: phoneOk },
+                { el: emailEl, ok: emailOk }
+            ];
+
+            let firstInvalid = null;
+            fieldChecks.forEach(({ el, ok }) => {
+                if (!el) return;
+                el.classList.toggle('border-red-500', !ok);
+                el.classList.toggle('border-studio-line', ok);
+                if (!ok && !firstInvalid) firstInvalid = el;
+            });
+
+            if (firstInvalid) {
                 setFormError(true, 'Compila Attività, Nome, numero WhatsApp/Tel e una Email valida.');
-                showToast('Controlla i campi obbligatori del preventivo.');
+                firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                firstInvalid.focus();
+                showToast('Completa i campi obbligatori prima di inviare.');
                 return;
             }
+
             setFormError(false);
 
-            const btn = document.getElementById('b2b-submit-btn');
-            const label = document.getElementById('b2b-submit-label');
-            const origText = label.textContent;
-            btn.disabled = true;
-            label.textContent = 'Invio preventivo B2B...';
+            const submitBtn = document.getElementById('b2b-submit-btn');
+            const submitLabel = document.getElementById('b2b-submit-label');
+            const origLabel = submitLabel ? submitLabel.textContent : 'Invia Preventivo B2B al Laboratorio →';
+            if (submitBtn) submitBtn.disabled = true;
+            if (submitLabel) submitLabel.textContent = 'Invio preventivo al laboratorio...';
 
             try {
                 const { prod, variant, isRecurring, shipCost, totalPrice } = getCurrentSelection();
@@ -1265,17 +1305,21 @@
                 const rnd = Math.floor(1000 + Math.random() * 9000);
                 const orderCode = `B2B-${String(now.getFullYear()).slice(-2)}${String(now.getMonth() + 1).padStart(2, '0')}-${rnd}`;
                 const orderId = `ord-b2b-${Date.now()}-${rnd}`;
-                const estMatCost = Number((((variant.grams || 0) / 1000) * 24 + (prod.showNfc ? variant.qty * 0.30 : 0)).toFixed(2));
-                const shipNote = isRecurring
-                    ? 'Piano Partner mensile'
-                    : (state.shipping === 'courier' ? `Spedizione 24/48h (${shipCost > 0 ? '+7€' : 'Gratis'})` : 'Ritiro/Consegna zona');
 
-                const fullNotes = [
-                    `[B2B — ${company}] ${prod.title}: ${variant.label}`,
-                    `Consegna: ${shipNote}`,
-                    state.verifiedPreview ? 'Anteprima 3D Verificata richiesta' : null,
-                    prod.showNfc ? `Scopo NFC/QR: ${nfcGoal}` : null,
-                    notes ? `Note cliente: ${notes}` : null
+                const nfcChipCost = prod.showNfc ? (variant.qty * 0.30) : 0;
+                const estMatCost = Number((((variant.grams || 0) / 1000) * 24 + nfcChipCost).toFixed(2));
+                const shipLabel = isRecurring
+                    ? 'Inclusa nel piano'
+                    : (state.shipping === 'courier' ? (shipCost > 0 ? 'Spedizione +7 €' : 'Spedizione Gratis') : 'Ritiro / Zona Gratis');
+
+                const combinedNotes = [
+                    `[B2B] ${prod.title} — ${variant.label}`,
+                    `Azienda: ${company}`,
+                    colors ? `Colori: ${colors}` : null,
+                    prod.showNfc && nfcGoal ? `NFC/QR: ${nfcGoal}` : null,
+                    `Consegna: ${shipLabel}`,
+                    `Anteprima 3D Verificata: ${state.verifiedPreview ? 'SÌ' : 'No'}`,
+                    notes ? `Note: ${notes}` : null
                 ].filter(Boolean).join(' | ');
 
                 if (db) {
@@ -1283,20 +1327,20 @@
                         orderCode,
                         createdAt: Date.now(),
                         updatedAt: Date.now(),
-                        source: 'b2b',
+                        source: 'aziende',
                         status: 'new',
                         clientName: `${contact} (${company})`,
                         clientPhone: phone,
                         clientEmail: email,
-                        clientNotes: fullNotes,
+                        clientNotes: combinedNotes,
                         mode: 'b2b',
                         sizePreset: variant.label,
                         materialKey: 'pla',
                         materialName: prod.material,
-                        colorName: colors,
+                        colorName: colors || 'Colori brand da definire',
                         colorHex: '#F07F19',
                         isCustomColor: false,
-                        layer: 'B2B Quality',
+                        layer: 'B2B Pack',
                         infill: 25,
                         qty: variant.qty || 1,
                         urgency: 'standard',
@@ -1313,53 +1357,62 @@
                     });
                 }
 
-                // Notifica Email automatica via FormSubmit
+                // Notifica Email automatica via FormSubmit (in background)
                 try {
-                    fetch(`https://formsubmit.co/ajax/${encodeURIComponent(labContacts.email)}`, {
+                    const labMail = (labContacts.email || 'm.lorenzorusso@gmail.com').trim();
+                    fetch(`https://formsubmit.co/ajax/${encodeURIComponent(labMail)}`, {
                         method: 'POST',
-                        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Accept': 'application/json'
+                        },
                         body: JSON.stringify({
-                            _subject: `Nuovo Preventivo B2B #${orderCode} — ${company}`,
+                            _subject: `Nuova Richiesta B2B #${orderCode} — ${company}`,
                             _replyto: email,
                             _template: 'table',
                             _captcha: 'false',
-                            _autoresponse: `Ciao ${contact}! Grazie per aver contattato Lorenzo Russo 3D Lab per ${company}. Abbiamo ricevuto il tuo preventivo #${orderCode} (${prod.title} — ${variant.label}, totale ${formatEuro(totalPrice)}). Ti contatteremo a breve per preparare gratuitamente l'Anteprima 3D Verificata col tuo logo!`,
-                            Codice: orderCode,
-                            Attivita: company,
+                            _autoresponse: `Ciao ${contact}! Grazie per aver contattato Lorenzo Russo 3D Lab per ${company}. Abbiamo ricevuto la tua richiesta #${orderCode} (${prod.title} — ${variant.label}, totale stimato ${formatEuro(totalPrice)}). Ti risponderemo entro poche ore con l'Anteprima 3D Verificata gratuita!`,
+                            Codice_Pratica: orderCode,
+                            Azienda: company,
                             Referente: contact,
-                            WhatsApp: phone,
+                            WhatsApp_Tel: phone,
                             Email: email,
-                            Pacchetto: `${prod.title} — ${variant.label}`,
-                            Consegna: shipNote,
-                            Totale_Preventivo: isRecurring ? `${formatEuro(totalPrice)}/mese` : formatEuro(totalPrice),
-                            Anteprima_3D_Verificata: state.verifiedPreview ? 'SÌ (inclusa)' : 'No',
-                            Colori_Brand: colors,
-                            Scopo_NFC: prod.showNfc ? nfcGoal : '—',
+                            Soluzione: `${prod.title} — ${variant.label}`,
+                            Colori_Brand: colors || 'Da definire',
+                            NFC_QR: prod.showNfc ? (nfcGoal || 'Da definire') : '—',
+                            Consegna: shipLabel,
+                            Anteprima_3D_Verificata: state.verifiedPreview ? 'SÌ (gratuita)' : 'No',
+                            Totale_Stimato: isRecurring ? `${formatEuro(totalPrice)}/mese` : formatEuro(totalPrice),
                             Note: notes || '—',
                             Apri_Gestionale: 'https://lorenzorusso3d.it/gestionale.html'
                         })
                     }).catch(() => {});
                 } catch (_) {}
 
+                // Mostra modale di conferma B2B
                 document.getElementById('b2b-success-code').textContent = `#${orderCode}`;
                 document.getElementById('b2b-success-pack').textContent = `${prod.title} • ${isRecurring ? `${formatEuro(totalPrice)}/mese` : formatEuro(totalPrice)}`;
                 document.getElementById('b2b-success-name').textContent = contact;
                 document.getElementById('b2b-success-company').textContent = company;
 
                 const waDigits = String(labContacts.whatsapp || '393393734653').replace(/[^\d]/g, '');
-                const waText = encodeURIComponent(buildWhatsAppB2BMessage(orderCode) + '\n\nTi allego qui il logo della nostra attività per l\'Anteprima 3D Verificata!');
-                document.getElementById('b2b-success-wa-btn').href = `https://wa.me/${waDigits}?text=${waText}`;
+                const waConfirm = encodeURIComponent(
+                    buildWhatsAppB2BMessage(orderCode) + '\n\nTi invio qui il nostro logo per l\'Anteprima 3D Verificata!'
+                );
+                document.getElementById('b2b-success-wa-btn').href = `https://wa.me/${waDigits}?text=${waConfirm}`;
 
                 const modal = document.getElementById('b2b-success-modal');
                 modal.classList.remove('hidden');
                 modal.classList.add('flex');
-                showToast(`Preventivo #${orderCode} inviato al laboratorio!`);
+                showToast(`Preventivo B2B #${orderCode} inviato al laboratorio!`);
             } catch (err) {
                 console.error('Errore invio richiesta B2B:', err);
-                showToast('Errore invio cloud: puoi inviare subito su WhatsApp qui sotto.');
+                showToast(err?.code === 'permission-denied'
+                    ? 'Permessi Firestore non aggiornati: invia pure su WhatsApp qui sotto!'
+                    : 'Errore invio al cloud: usa il pulsante Invia WhatsApp qui sotto.');
             } finally {
-                btn.disabled = false;
-                label.textContent = origText;
+                if (submitBtn) submitBtn.disabled = false;
+                if (submitLabel) submitLabel.textContent = origLabel;
             }
         }
 
@@ -1419,21 +1472,30 @@
 
             // Bottoni scelta pacchetto dalle card & piano partner
             document.querySelectorAll('.select-pack-btn').forEach((btn) => {
-                btn.addEventListener('click', () => selectPackAndScroll(btn.dataset.selectPack));
+                btn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const packKey = btn.dataset.selectPack;
+                    selectPackAndScroll(packKey);
+                });
             });
 
             // Tab settori
             document.querySelectorAll('.sector-tab-btn').forEach((btn) => {
-                btn.addEventListener('click', () => renderSector(btn.dataset.sector));
+                btn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    renderSector(btn.dataset.sector);
+                });
             });
-            document.getElementById('sec-cta-btn').addEventListener('click', () => {
+            document.getElementById('sec-cta-btn')?.addEventListener('click', (e) => {
+                e.preventDefault();
                 const sec = SECTOR_CONTENT[state.activeSector];
                 if (sec) selectPackAndScroll(sec.packKey);
             });
 
             // Griglia prodotti configuratore
             document.querySelectorAll('.b2b-prod-btn').forEach((btn) => {
-                btn.addEventListener('click', () => {
+                btn.addEventListener('click', (e) => {
+                    e.preventDefault();
                     state.selectedProd = btn.dataset.prod;
                     state.selectedVariantIdx = state.selectedProd === 'keychains_50' ? 1 : 0;
                     renderProductSelection();
