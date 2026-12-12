@@ -230,6 +230,7 @@
                 <nav class="hidden md:flex items-center gap-8 text-sm text-studio-muted">
                     <a href="#preventivatore" class="hover:text-studio-ink transition-colors">Preventivo</a>
                     <a href="#vetrina" class="hover:text-studio-ink transition-colors">Vetrina Lavori</a>
+                    <a href="https://lorenzorusso3d.it/aziende" class="hover:text-studio-ink transition-colors">Aziende B2B</a>
                     <a href="#pass-clienti" class="hover:text-studio-orange transition-colors font-medium text-studio-orange/90">Pass -5%</a>
                     <a href="#metodo" class="hover:text-studio-ink transition-colors">Metodo</a>
                     <a href="#faq" class="hover:text-studio-ink transition-colors">Domande</a>
@@ -261,6 +262,7 @@
             <div class="px-4 py-4 space-y-1">
                 <a href="#preventivatore" class="mobile-nav-link block px-3 py-3 rounded-lg text-sm font-medium text-studio-ink hover:bg-studio-panel">Preventivatore 3D</a>
                 <a href="#vetrina" class="mobile-nav-link block px-3 py-3 rounded-lg text-sm font-medium text-studio-ink hover:bg-studio-panel">Vetrina Lavori</a>
+                <a href="https://lorenzorusso3d.it/aziende" class="mobile-nav-link block px-3 py-3 rounded-lg text-sm font-semibold text-studio-orange hover:bg-studio-panel">Sei un'azienda o un'attività? Clicca qui ↗</a>
                 <a href="https://lorenzorusso3d.it/card.html" class="mobile-nav-link block px-3 py-3 rounded-lg text-sm font-semibold text-studio-orange hover:bg-studio-panel">Pass Clienti (-5% &amp; 10 Timbri) ↗</a>
                 <a href="#metodo" class="mobile-nav-link block px-3 py-3 rounded-lg text-sm font-medium text-studio-ink hover:bg-studio-panel">Metodo di Lavoro</a>
                 <a href="#faq" class="mobile-nav-link block px-3 py-3 rounded-lg text-sm font-medium text-studio-ink hover:bg-studio-panel">Domande Frequenti</a>
@@ -305,13 +307,31 @@
                     </div>
 
                     <div class="space-y-8">
-                        <div class="flex flex-col sm:flex-row gap-3">
-                            <a href="#preventivatore" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg bg-studio-orange hover:bg-[#ff8d29] text-black font-semibold text-sm sm:text-base transition-colors">
-                                <span>Avvia Preventivatore</span>
-                                <span aria-hidden="true">→</span>
-                            </a>
-                            <a href="#vetrina" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg bg-studio-paper hover:bg-studio-panel border border-studio-line text-studio-ink font-medium text-sm sm:text-base transition-colors">
-                                <span>Sfoglia la Vetrina</span>
+                        <div class="space-y-3">
+                            <div class="flex flex-col sm:flex-row gap-3">
+                                <a href="#preventivatore" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg bg-studio-orange hover:bg-[#ff8d29] text-black font-semibold text-sm sm:text-base transition-colors">
+                                    <span>Avvia Preventivatore</span>
+                                    <span aria-hidden="true">→</span>
+                                </a>
+                                <a href="#vetrina" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg bg-studio-paper hover:bg-studio-panel border border-studio-line text-studio-ink font-medium text-sm sm:text-base transition-colors">
+                                    <span>Sfoglia la Vetrina</span>
+                                </a>
+                            </div>
+
+                            <!-- Bottone dedicato Aziende e Attività Locali -> /aziende -->
+                            <a href="https://lorenzorusso3d.it/aziende" class="group flex items-center justify-between gap-3 px-4 py-3.5 rounded-xl bg-studio-paper hover:bg-studio-panel border border-studio-orange/50 hover:border-studio-orange transition-colors max-w-xl">
+                                <div class="flex items-center gap-3 min-w-0">
+                                    <span class="px-2 py-1 rounded-md bg-studio-orange/15 border border-studio-orange/40 font-mono text-[10px] font-bold uppercase text-studio-orange shrink-0">B2B</span>
+                                    <div class="min-w-0">
+                                        <span class="block font-display font-bold text-sm sm:text-base text-studio-ink group-hover:text-studio-orange transition-colors">
+                                            Sei un'azienda o un'attività? Clicca qui
+                                        </span>
+                                        <span class="block text-xs text-studio-muted truncate">
+                                            Stand NFC recensioni, portachiavi col logo, insegne LED e ricambi CAD
+                                        </span>
+                                    </div>
+                                </div>
+                                <span class="font-mono text-studio-orange font-bold text-base shrink-0 group-hover:translate-x-0.5 transition-transform" aria-hidden="true">→</span>
                             </a>
                         </div>
 
@@ -636,39 +656,34 @@
                                 € 9,50 – € 12,00
                             </div>
                             <p id="unit-price-note" class="font-mono text-xs text-studio-muted mt-1.5 tabular">
-                                1 pezzo • Avvio & controllo slicer inclusi
+                                1 pezzo • Controllo 3D incluso
                             </p>
                         </div>
 
                         <div class="p-6 space-y-5">
-                            <div class="space-y-2.5 text-sm">
-                                <div class="flex justify-between gap-2 text-studio-muted">
-                                    <span>Filamento stimato</span>
-                                    <span id="break-material" class="font-mono text-studio-ink tabular">€ 1,20</span>
+                            <!-- Mostra solo eventuali sconti o CAD quando realmente attivi (nessun dettaglio costo filo/macchina) -->
+                            <div id="quote-extras-wrap" class="hidden space-y-5">
+                                <div class="space-y-2.5 text-sm">
+                                    <div id="break-cad-row" class="hidden flex justify-between gap-2 text-studio-muted">
+                                        <span>Disegno CAD 3D</span>
+                                        <span id="break-cad" class="font-mono text-studio-orange tabular">€ 0,00</span>
+                                    </div>
+                                    <div id="break-discount-row" class="hidden flex justify-between gap-2 text-emerald-400">
+                                        <span>Sconto quantità</span>
+                                        <span id="break-discount" class="font-mono tabular">-€ 0,00</span>
+                                    </div>
+                                    <div id="break-custom-color-row" class="hidden flex justify-between gap-2 text-emerald-400">
+                                        <span id="break-custom-color-label">Colore su ordinazione (-5%)</span>
+                                        <span id="break-custom-color" class="font-mono tabular">-€ 0,00</span>
+                                    </div>
+                                    <div id="break-pass-row" class="hidden flex justify-between gap-2 text-studio-orange">
+                                        <span>Pass Clienti LR (-5%)</span>
+                                        <span id="break-pass" class="font-mono tabular">-€ 0,00</span>
+                                    </div>
                                 </div>
-                                <div class="flex justify-between gap-2 text-studio-muted">
-                                    <span>Macchina, energia & avvio</span>
-                                    <span id="break-machine" class="font-mono text-studio-ink tabular">€ 8,80</span>
-                                </div>
-                                <div id="break-cad-row" class="hidden flex justify-between gap-2 text-studio-muted">
-                                    <span>Disegno CAD 3D</span>
-                                    <span id="break-cad" class="font-mono text-studio-orange tabular">€ 0,00</span>
-                                </div>
-                                <div id="break-discount-row" class="hidden flex justify-between gap-2 text-emerald-400">
-                                    <span>Sconto quantità</span>
-                                    <span id="break-discount" class="font-mono tabular">-€ 0,00</span>
-                                </div>
-                                <div id="break-custom-color-row" class="hidden flex justify-between gap-2 text-emerald-400">
-                                    <span id="break-custom-color-label">Colore su ordinazione (-5%)</span>
-                                    <span id="break-custom-color" class="font-mono tabular">-€ 0,00</span>
-                                </div>
-                                <div id="break-pass-row" class="hidden flex justify-between gap-2 text-studio-orange">
-                                    <span>Pass Clienti LR (-5%)</span>
-                                    <span id="break-pass" class="font-mono tabular">-€ 0,00</span>
-                                </div>
-                            </div>
 
-                            <div class="border-t border-dashed border-studio-line"></div>
+                                <div class="border-t border-dashed border-studio-line"></div>
+                            </div>
 
                             <div class="space-y-3">
                                 <div>
@@ -936,6 +951,7 @@
                 <span class="font-mono">Laboratorio Stampa 3D FDM</span>
             </div>
             <div class="flex flex-wrap items-center justify-center gap-4 sm:gap-5 font-mono">
+                <a href="https://lorenzorusso3d.it/aziende" class="hover:text-studio-orange transition-colors">Aziende B2B</a>
                 <a href="https://lorenzorusso3d.it/card.html" class="hover:text-studio-orange transition-colors">Pass Clienti</a>
                 <a href="https://lorenzorusso3d.it/gestionale.html" class="hover:text-studio-orange transition-colors">Gestionale</a>
                 <button id="footer-lock-btn" type="button" class="hover:text-studio-orange transition-colors flex items-center gap-1.5">
@@ -2431,10 +2447,7 @@
                 ? `${qty} pezzi • ~${formatEuro(finalEstimate / qty)} / pz`
                 : (state.useCustomColor
                     ? `1 pezzo • Consegna 5–7 gg • Sconto -${customDiscPct}% applicato`
-                    : `1 pezzo • Avvio & controllo slicer inclusi`);
-
-            document.getElementById('break-material').textContent = formatEuro(matTotalWithMargin);
-            document.getElementById('break-machine').textContent = formatEuro(machineTotalWithMargin);
+                    : `1 pezzo • Controllo 3D incluso`);
 
             const cadRow = document.getElementById('break-cad-row');
             if (cadCost > 0) {
@@ -2482,6 +2495,18 @@
                 } else {
                     passRow.classList.add('hidden');
                 }
+            }
+
+            // Mostra il box extra sopra il form solo se è attivo almeno uno sconto o la voce CAD
+            const extrasWrap = document.getElementById('quote-extras-wrap');
+            if (extrasWrap) {
+                const hasExtras = Boolean(
+                    cadCost > 0 ||
+                    discountRate > 0 ||
+                    (state.useCustomColor && customColorDiscountAmount > 0) ||
+                    (state.hasPass && passDiscountAmount > 0)
+                );
+                extrasWrap.classList.toggle('hidden', !hasExtras);
             }
 
             const optStd = document.getElementById('urgency-opt-standard');
