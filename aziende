@@ -1,0 +1,1498 @@
+<!DOCTYPE html>
+<html lang="it" class="scroll-smooth overflow-x-hidden">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lorenzo Russo 3D Lab — Soluzioni 3D &amp; NFC per Aziende, Negozi e Officine</title>
+
+    <!-- =========================================================
+         SEO & META TAGS B2B (lorenzorusso3d.it/aziende.html)
+    ========================================================== -->
+    <meta name="description" content="Espositori da banco NFC e QR per recensioni Google, portachiavi 3D personalizzati col logo, insegne Lightbox LED e ricambi tecnici CAD per attività locali, negozi, bar, agenzie immobiliari e officine.">
+    <meta name="keywords" content="stand NFC recensioni Google, portachiavi NFC logo 3D, gadget aziendali stampa 3D, insegne lightbox LED personalizzate, ricambi tecnici CAD officine, Lorenzo Russo 3D Lab B2B">
+    <meta name="author" content="Lorenzo Russo">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#14161A">
+    <link rel="canonical" href="https://lorenzorusso3d.it/aziende.html">
+
+    <!-- Favicon & Touch Icon LR -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23272B33'/%3E%3Cpath d='M10 15H20V44H31V52H10V15Z' fill='none' stroke='%23F07F19' stroke-width='2.4'/%3E%3Cpath d='M34 16H47.5C53.2 16 57 19.6 57 25.5C57 30 54.4 33.4 50.5 34.7L57.5 52H49L43 36.5H41.5V52H34V16ZM41.5 22.5V30H46.8C49 30 50.2 28.5 50.2 26.2C50.2 24 49 22.5 46.8 22.5H41.5Z' fill='%23F07F19'/%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" sizes="180x180" href="https://lorenzorusso3d.it/logo.jpg">
+
+    <!-- Open Graph per anteprima pulita su WhatsApp quando mandi il link ai titolari -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="it_IT">
+    <meta property="og:site_name" content="Lorenzo Russo — 3D Lab B2B">
+    <meta property="og:title" content="Soluzioni 3D &amp; NFC per Attività Locali e Aziende — Lorenzo Russo 3D Lab">
+    <meta property="og:description" content="Stand Recensioni Google NFC, Portachiavi 3D col tuo logo, Insegne LED e Ricambi CAD su misura. Pacchetti chiavi in mano con prezzi trasparenti.">
+    <meta property="og:url" content="https://lorenzorusso3d.it/aziende.html">
+    <meta property="og:image" content="https://lorenzorusso3d.it/logo.jpg">
+
+    <!-- Google Fonts: Space Grotesk, Inter, JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        studio: {
+                            bg: '#14161A',
+                            paper: '#1B1E24',
+                            panel: '#22262E',
+                            line: '#2D323D',
+                            ink: '#F2F1EC',
+                            muted: '#949AA6',
+                            orange: '#F07F19',
+                            orangeDeep: '#C76108'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace']
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        /* Griglia tecnica CAD coerente con lorenzorusso3d.it */
+        .drafting-bg {
+            background-color: #14161A;
+            background-image:
+                linear-gradient(to right, rgba(242, 241, 236, 0.025) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(242, 241, 236, 0.025) 1px, transparent 1px);
+            background-size: 32px 32px;
+        }
+        .tabular { font-variant-numeric: tabular-nums; }
+        .reg-corner { position: relative; }
+        .reg-corner::before,
+        .reg-corner::after {
+            content: '+';
+            position: absolute;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            line-height: 1;
+            color: rgba(240, 127, 25, 0.55);
+            pointer-events: none;
+            user-select: none;
+        }
+        .reg-corner::before { top: 8px; left: 10px; }
+        .reg-corner::after { bottom: 8px; right: 10px; }
+        ::-webkit-scrollbar { width: 7px; height: 7px; }
+        ::-webkit-scrollbar-track { background: #14161A; }
+        ::-webkit-scrollbar-thumb { background: #2D323D; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #F07F19; }
+    </style>
+</head>
+<body class="bg-studio-bg text-studio-ink font-sans antialiased overflow-x-hidden selection:bg-studio-orange selection:text-black">
+
+    <!-- =========================================================
+         HEADER & NAVIGAZIONE B2B
+    ========================================================== -->
+    <header class="sticky top-0 z-40 bg-studio-bg/95 backdrop-blur border-b border-studio-line">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-[72px] gap-4">
+
+                <!-- Marchio LR + Badge B2B -->
+                <a href="#top" class="flex items-center gap-3 min-w-0 group focus:outline-none">
+                    <div class="w-10 h-10 rounded-lg bg-studio-paper border border-studio-line group-hover:border-studio-orange flex items-center justify-center shrink-0 transition-colors">
+                        <svg viewBox="0 0 64 64" class="w-8 h-8" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo LR">
+                            <path d="M11 16H20V43H30V50H11V16Z" stroke="#F07F19" stroke-width="1.8"/>
+                            <path d="M11 16L20 43M20 16L11 43M20 43L30 50" stroke="#F07F19" stroke-width="0.9" stroke-opacity="0.7"/>
+                            <rect x="41" y="7" width="8" height="5" rx="1" fill="#C76108"/>
+                            <path d="M42 12L45 16L48 12H42Z" fill="#F07F19"/>
+                            <path d="M45 4C47 4 49 5 50 7" stroke="#F07F19" stroke-width="1.5" stroke-linecap="round"/>
+                            <path d="M34 17H47C52.5 17 56 20.5 56 26C56 30.2 53.5 33.4 49.8 34.6L56.5 50H48.5L42.8 36H41V50H34V17ZM41 23V30H46.2C48.3 30 49.5 28.6 49.5 26.5C49.5 24.4 48.3 23 46.2 23H41Z" fill="#F07F19"/>
+                        </svg>
+                    </div>
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-2">
+                            <span class="font-display font-bold text-sm sm:text-base tracking-tight text-studio-ink truncate">LORENZO RUSSO</span>
+                            <span class="px-1.5 py-0.5 rounded bg-studio-orange/15 border border-studio-orange/45 font-mono text-[9px] font-bold uppercase text-studio-orange shrink-0">B2B</span>
+                        </div>
+                        <span class="block font-mono text-[10px] tracking-widest uppercase text-studio-muted truncate">Soluzioni 3D per Aziende &amp; Locali</span>
+                    </div>
+                </a>
+
+                <!-- Navigazione Desktop -->
+                <nav class="hidden md:flex items-center gap-7 text-sm text-studio-muted">
+                    <a href="#pacchetti" class="hover:text-studio-ink transition-colors">Pacchetti</a>
+                    <a href="#anteprima-verificata" class="hover:text-studio-ink transition-colors">Anteprima 3D</a>
+                    <a href="#settori" class="hover:text-studio-ink transition-colors">Settori</a>
+                    <a href="#configuratore-b2b" class="hover:text-studio-orange transition-colors font-medium text-studio-orange/90">Preventivo B2B</a>
+                    <a href="https://lorenzorusso3d.it/configuratore" class="font-mono text-xs text-studio-orange hover:underline transition-colors">Configuratore 3D ↗</a>
+                </nav>
+
+                <!-- Azioni Destra -->
+                <div class="flex items-center gap-2 shrink-0">
+                    <a href="#configuratore-b2b" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-studio-orange hover:bg-[#ff8d29] text-black font-semibold text-sm transition-colors">
+                        <span>Calcola Preventivo</span>
+                        <span aria-hidden="true">→</span>
+                    </a>
+
+                    <!-- Menu Mobile -->
+                    <button id="mobile-menu-btn" type="button" aria-label="Apri menu" aria-expanded="false" class="md:hidden w-10 h-10 rounded-lg bg-studio-paper border border-studio-line text-studio-ink flex items-center justify-center">
+                        <svg id="menu-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7h16M4 12h16M4 17h16"/></svg>
+                        <svg id="menu-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Drawer Mobile -->
+        <div id="mobile-nav" class="hidden md:hidden border-t border-studio-line bg-studio-paper">
+            <div class="px-4 py-4 space-y-1">
+                <a href="#pacchetti" class="mobile-nav-link block px-3 py-3 rounded-lg text-sm font-medium text-studio-ink hover:bg-studio-panel">Pacchetti Chiavi in Mano</a>
+                <a href="#anteprima-verificata" class="mobile-nav-link block px-3 py-3 rounded-lg text-sm font-medium text-studio-ink hover:bg-studio-panel">Anteprima 3D Verificata</a>
+                <a href="#settori" class="mobile-nav-link block px-3 py-3 rounded-lg text-sm font-medium text-studio-ink hover:bg-studio-panel">Soluzioni per Settore</a>
+                <a href="#configuratore-b2b" class="mobile-nav-link block px-3 py-3 rounded-lg text-sm font-semibold text-studio-orange hover:bg-studio-panel">Preventivo B2B Istantaneo</a>
+                <a href="https://lorenzorusso3d.it/configuratore" class="mobile-nav-link block px-3 py-3 rounded-lg text-sm font-semibold text-studio-orange hover:bg-studio-panel">Configuratore 3D Automatico ↗</a>
+                <a href="#partner" class="mobile-nav-link block px-3 py-3 rounded-lg text-sm font-medium text-studio-ink hover:bg-studio-panel">Piano Partner Mensile</a>
+                <a href="https://lorenzorusso3d.it/" class="mobile-nav-link block px-3 py-3 rounded-lg text-sm text-studio-muted hover:bg-studio-panel">Torna al Sito &amp; Preventivatore STL ↗</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- =========================================================
+         HERO B2B — FOCALIZZATO SU RISULTATI REALI PER ATTIVITÀ
+    ========================================================== -->
+    <section id="top" class="drafting-bg border-b border-studio-line">
+        <div class="border-b border-studio-line/80 bg-studio-bg/70">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-x-6 gap-y-1 font-mono text-[11px] uppercase tracking-wider text-studio-muted">
+                <span>DIVISIONE B2B // LORENZO RUSSO 3D LAB</span>
+                <span class="hidden sm:inline">BAR • BARBIERI • AGENZIE • NEGOZI • OFFICINE</span>
+                <span class="text-studio-orange">PRODUZIONE RAPIDA IN ITALIA</span>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
+            <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+                <!-- Testo Hero -->
+                <div class="lg:col-span-7 space-y-6 min-w-0">
+                    <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-studio-orange/15 border border-studio-orange/40 font-mono text-[11px] uppercase tracking-wider text-studio-orange font-semibold">
+                        <span class="w-1.5 h-1.5 rounded-full bg-studio-orange"></span>
+                        <span>Soluzioni su misura per attività locali e aziende</span>
+                    </span>
+
+                    <h1 class="font-display text-3xl sm:text-5xl lg:text-[56px] font-bold tracking-[-0.03em] text-studio-ink leading-[1.05]">
+                        Più recensioni, gadget memorabili e ricambi tecnici <span class="text-studio-orange">in 48 ore.</span>
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-studio-muted max-w-2xl leading-relaxed">
+                        Trasformiamo il tuo logo in <strong class="text-studio-ink">espositori da banco NFC/QR</strong> per raccogliere recensioni Google in 3 secondi, <strong class="text-studio-ink">portachiavi 3D intelligenti</strong>, insegne LED e <strong class="text-studio-ink">ricambi introvabili</strong> per officine. Prezzi trasparenti, zero intermediari, qualità controllata pezzo per pezzo.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row gap-3 pt-1">
+                        <a href="#pacchetti" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-studio-orange hover:bg-[#ff8d29] text-black font-bold text-sm sm:text-base transition-colors">
+                            <span>Scopri i Pacchetti &amp; Prezzi</span>
+                            <span aria-hidden="true">↓</span>
+                        </a>
+                        <a href="https://lorenzorusso3d.it/configuratore" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-studio-paper hover:bg-studio-panel border border-studio-line hover:border-studio-orange/60 text-studio-ink font-semibold text-sm sm:text-base transition-colors">
+                            <span>Prova il Configuratore 3D ↗</span>
+                        </a>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-studio-line">
+                        <div>
+                            <div class="font-mono text-lg sm:text-2xl font-bold text-studio-ink tabular">3 sec</div>
+                            <div class="text-xs text-studio-muted mt-0.5">Per 1 recensione NFC</div>
+                        </div>
+                        <div>
+                            <div class="font-mono text-lg sm:text-2xl font-bold text-studio-orange tabular">da 1 pz</div>
+                            <div class="text-xs text-studio-muted mt-0.5">Nessun minimo rigido</div>
+                        </div>
+                        <div>
+                            <div class="font-mono text-lg sm:text-2xl font-bold text-studio-ink tabular">100%</div>
+                            <div class="text-xs text-studio-muted mt-0.5">Personalizzato sul logo</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Scheda Visuale Demo NFC + Logo (SVG Tecnico Pulito) -->
+                <div class="lg:col-span-5">
+                    <div class="rounded-2xl bg-studio-paper border border-studio-line reg-corner overflow-hidden shadow-2xl">
+                        <div class="px-5 py-3.5 bg-[#171A20] border-b border-studio-line flex items-center justify-between font-mono text-[11px] text-studio-muted">
+                            <span>ESEMPIO BEST-SELLER B2B</span>
+                            <span class="text-emerald-400 font-semibold">NFC + QR INTEGRATO</span>
+                        </div>
+
+                        <div class="p-6 sm:p-7 space-y-5">
+                            <!-- Illustrazione vettoriale Stand NFC da Banco + Portachiavi -->
+                            <div class="rounded-xl bg-[#13161B] border border-studio-line p-5 flex items-center justify-center">
+                                <svg viewBox="0 0 320 190" class="w-full max-w-[300px] h-auto" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Schema Stand da Banco NFC e Portachiavi 3D">
+                                    <!-- Base Stand da Banco -->
+                                    <path d="M56 156L72 142H194L210 156H56Z" fill="#232832" stroke="#F07F19" stroke-width="1.6"/>
+                                    <!-- Corpo verticale Stand -->
+                                    <rect x="74" y="24" width="118" height="120" rx="10" fill="#1B1F27" stroke="#F07F19" stroke-width="2"/>
+                                    <!-- Logo sul top dello stand -->
+                                    <rect x="94" y="38" width="78" height="16" rx="4" fill="#F07F19" fill-opacity="0.18" stroke="#F07F19" stroke-width="1"/>
+                                    <text x="133" y="49" text-anchor="middle" fill="#F07F19" font-family="JetBrains Mono" font-size="8.5" font-weight="700">IL TUO LOGO</text>
+                                    <!-- 5 Stelle Google -->
+                                    <text x="133" y="70" text-anchor="middle" fill="#FBBF24" font-family="Inter" font-size="12">★★★★★</text>
+                                    <!-- Riquadro QR -->
+                                    <rect x="108" y="78" width="50" height="44" rx="5" fill="#F2F1EC"/>
+                                    <rect x="114" y="84" width="12" height="12" stroke="#14161A" stroke-width="2.2"/>
+                                    <rect x="140" y="84" width="12" height="12" stroke="#14161A" stroke-width="2.2"/>
+                                    <rect x="114" y="104" width="12" height="12" stroke="#14161A" stroke-width="2.2"/>
+                                    <rect x="132" y="99" width="8" height="8" fill="#14161A"/>
+                                    <rect x="144" y="108" width="7" height="7" fill="#14161A"/>
+                                    <text x="133" y="135" text-anchor="middle" fill="#949AA6" font-family="JetBrains Mono" font-size="7.5">AVVICINA IL TELEFONO</text>
+
+                                    <!-- Onde NFC -->
+                                    <path d="M198 54C208 64 208 82 198 92" stroke="#F07F19" stroke-width="2" stroke-linecap="round"/>
+                                    <path d="M206 46C220 60 220 86 206 100" stroke="#F07F19" stroke-width="1.6" stroke-opacity="0.65" stroke-linecap="round"/>
+
+                                    <!-- Portachiavi 3D NFC accanto -->
+                                    <circle cx="256" cy="96" r="30" fill="#1B1F27" stroke="#F2F1EC" stroke-width="1.8"/>
+                                    <circle cx="256" cy="96" r="22" stroke="#F07F19" stroke-width="1.5" stroke-dasharray="4 3"/>
+                                    <circle cx="256" cy="64" r="7" stroke="#949AA6" stroke-width="2"/>
+                                    <text x="256" y="100" text-anchor="middle" fill="#F07F19" font-family="Space Grotesk" font-size="13" font-weight="700">NFC</text>
+                                    <text x="256" y="144" text-anchor="middle" fill="#949AA6" font-family="JetBrains Mono" font-size="8">PORTACHIAVI 3D</text>
+                                </svg>
+                            </div>
+
+                            <div class="space-y-2.5 text-xs sm:text-sm">
+                                <div class="flex items-start gap-2.5">
+                                    <span class="text-studio-orange font-mono font-bold mt-0.5">✓</span>
+                                    <span class="text-studio-muted"><strong class="text-studio-ink">Funziona su tutti gli iPhone e Android</strong> senza scaricare alcuna app.</span>
+                                </div>
+                                <div class="flex items-start gap-2.5">
+                                    <span class="text-studio-orange font-mono font-bold mt-0.5">✓</span>
+                                    <span class="text-studio-muted"><strong class="text-studio-ink">Chip NTAG215 protetto all'interno</strong> della plastica: zero usura, zero abbonamenti.</span>
+                                </div>
+                                <div class="flex items-start gap-2.5">
+                                    <span class="text-studio-orange font-mono font-bold mt-0.5">✓</span>
+                                    <span class="text-studio-muted"><strong class="text-studio-ink">Bicolore con i colori del tuo brand</strong> e logo reale in rilievo 3D.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         SEZIONE 01 — I 4 PACCHETTI CHIAVI IN MANO (PREZZI CHIARI)
+    ========================================================== -->
+    <section id="pacchetti" class="py-14 sm:py-20 border-b border-studio-line">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-8 border-b border-studio-line">
+                <div>
+                    <span class="font-mono text-xs uppercase tracking-widest text-studio-orange">01 / Listino Trasparente</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-studio-ink mt-1.5 tracking-tight">Pacchetti Chiavi in Mano</h2>
+                    <p class="text-sm sm:text-base text-studio-muted mt-2 max-w-2xl">
+                        Prezzi chiari senza sorprese, già comprensivi di adattamento grafico 3D del tuo logo e programmazione dei chip NFC.
+                    </p>
+                </div>
+                <span class="font-mono text-xs text-studio-muted">Clicca un pacchetto per configurarlo ↓</span>
+            </div>
+
+            <div class="grid md:grid-cols-2 xl:grid-cols-4 gap-6 mt-8">
+
+                <!-- PACK 1: LOCALE RECENSIONI & MENU (BEST SELLER) -->
+                <article class="rounded-2xl bg-studio-paper border-2 border-studio-orange flex flex-col justify-between overflow-hidden shadow-xl shadow-studio-orange/5">
+                    <div>
+                        <div class="px-5 py-2.5 bg-studio-orange text-black font-mono text-[10px] font-bold uppercase tracking-wider flex items-center justify-between">
+                            <span>★ Più Scelto dai Locali</span>
+                            <span>PACK 01</span>
+                        </div>
+                        <div class="p-6 space-y-4">
+                            <div>
+                                <h3 class="font-display text-xl font-bold text-studio-ink">Pack Locale Recensioni &amp; Menu</h3>
+                                <p class="text-xs text-studio-muted mt-1">Bar, Ristoranti, Barbieri, Estetiste, B&amp;B</p>
+                            </div>
+                            <div class="pb-4 border-b border-studio-line">
+                                <div class="flex items-baseline gap-2">
+                                    <span class="font-display text-4xl font-bold text-studio-ink tabular">€ 89</span>
+                                    <span class="font-mono text-xs text-studio-muted">tutto incluso</span>
+                                </div>
+                                <div class="font-mono text-[11px] text-studio-orange mt-1">Oppure 1 Stand singolo a € 29</div>
+                            </div>
+                            <ul class="space-y-2.5 text-xs sm:text-sm text-studio-muted">
+                                <li class="flex gap-2"><span class="text-studio-orange font-bold">✓</span><span><strong class="text-studio-ink">2 Stand da Banco</strong> bicolore 3D col tuo logo</span></li>
+                                <li class="flex gap-2"><span class="text-studio-orange font-bold">✓</span><span><strong class="text-studio-ink">Chip NFC + QR Code</strong> per Google Maps / Menu / Wi-Fi</span></li>
+                                <li class="flex gap-2"><span class="text-studio-orange font-bold">✓</span><span><strong class="text-studio-ink">10 Portachiavi NFC</strong> omaggio brandizzati</span></li>
+                                <li class="flex gap-2"><span class="text-studio-orange font-bold">✓</span><span>Anteprima 3D verificata gratuita inclusa</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="p-6 pt-0">
+                        <button type="button" data-select-pack="pack_locale" class="select-pack-btn w-full py-3 px-4 rounded-xl bg-studio-orange hover:bg-[#ff8d29] text-black font-bold text-sm transition-colors">
+                            Scegli Pack Locale →
+                        </button>
+                    </div>
+                </article>
+
+                <!-- PACK 2: LOTTO PORTACHIAVI & GADGET NFC -->
+                <article class="rounded-2xl bg-studio-paper border border-studio-line hover:border-studio-orange/60 transition-colors flex flex-col justify-between overflow-hidden">
+                    <div>
+                        <div class="px-5 py-2.5 bg-[#171A20] border-b border-studio-line font-mono text-[10px] font-semibold uppercase tracking-wider text-studio-muted flex items-center justify-between">
+                            <span>Gadget Intelligenti</span>
+                            <span class="text-studio-orange">PACK 02</span>
+                        </div>
+                        <div class="p-6 space-y-4">
+                            <div>
+                                <h3 class="font-display text-xl font-bold text-studio-ink">Lotto Portachiavi 3D + NFC</h3>
+                                <p class="text-xs text-studio-muted mt-1">Agenzie Immobiliari, Concessionarie, Palestre</p>
+                            </div>
+                            <div class="pb-4 border-b border-studio-line">
+                                <div class="flex items-baseline gap-2">
+                                    <span class="font-display text-4xl font-bold text-studio-ink tabular">€ 139</span>
+                                    <span class="font-mono text-xs text-studio-muted">/ 50 pezzi</span>
+                                </div>
+                                <div class="font-mono text-[11px] text-emerald-400 mt-1">Solo € 2,78/pz • 100 pz a € 239</div>
+                            </div>
+                            <ul class="space-y-2.5 text-xs sm:text-sm text-studio-muted">
+                                <li class="flex gap-2"><span class="text-studio-orange font-bold">✓</span><span><strong class="text-studio-ink">50 Portachiavi bicolore</strong> col tuo logo in rilievo</span></li>
+                                <li class="flex gap-2"><span class="text-studio-orange font-bold">✓</span><span><strong class="text-studio-ink">Chip NFC interno</strong>: apre sito, scheda contatti o Maps</span></li>
+                                <li class="flex gap-2"><span class="text-studio-orange font-bold">✓</span><span>Anelli metallici già montati e pronti</span></li>
+                                <li class="flex gap-2"><span class="text-studio-orange font-bold">✓</span><span>Ristampa veloce in 1 clic quando li finisci</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="p-6 pt-0">
+                        <button type="button" data-select-pack="keychains_50" class="select-pack-btn w-full py-3 px-4 rounded-xl bg-studio-bg hover:bg-studio-panel border border-studio-orange/60 text-studio-orange font-bold text-sm transition-colors">
+                            Configura Quantità →
+                        </button>
+                    </div>
+                </article>
+
+                <!-- PACK 3: INSEGNA LIGHTBOX LED 3D -->
+                <article class="rounded-2xl bg-studio-paper border border-studio-line hover:border-studio-orange/60 transition-colors flex flex-col justify-between overflow-hidden">
+                    <div>
+                        <div class="px-5 py-2.5 bg-[#171A20] border-b border-studio-line font-mono text-[10px] font-semibold uppercase tracking-wider text-studio-muted flex items-center justify-between">
+                            <span>Impatto Visivo</span>
+                            <span class="text-studio-orange">PACK 03</span>
+                        </div>
+                        <div class="p-6 space-y-4">
+                            <div>
+                                <h3 class="font-display text-xl font-bold text-studio-ink">Insegna Lightbox LED 3D</h3>
+                                <p class="text-xs text-studio-muted mt-1">Vetrine, Banconi, Studi Tatuaggi, Uffici</p>
+                            </div>
+                            <div class="pb-4 border-b border-studio-line">
+                                <div class="flex items-baseline gap-2">
+                                    <span class="font-display text-4xl font-bold text-studio-ink tabular">€ 59</span>
+                                    <span class="font-mono text-xs text-studio-muted">da (22 cm)</span>
+                                </div>
+                                <div class="font-mono text-[11px] text-studio-muted mt-1">Formato XL (35 cm) da € 99</div>
+                            </div>
+                            <ul class="space-y-2.5 text-xs sm:text-sm text-studio-muted">
+                                <li class="flex gap-2"><span class="text-studio-orange font-bold">✓</span><span><strong class="text-studio-ink">Logo o scritta luminosa</strong> riprodotta fedelmente</span></li>
+                                <li class="flex gap-2"><span class="text-studio-orange font-bold">✓</span><span>Illuminazione LED interna uniforme a basso consumo</span></li>
+                                <li class="flex gap-2"><span class="text-studio-orange font-bold">✓</span><span>Alimentazione USB 5V (o telecomando RGB su richiesta)</span></li>
+                                <li class="flex gap-2"><span class="text-studio-orange font-bold">✓</span><span>Da appoggio su bancone o fissaggio a parete</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="p-6 pt-0">
+                        <button type="button" data-select-pack="lightbox_led" class="select-pack-btn w-full py-3 px-4 rounded-xl bg-studio-bg hover:bg-studio-panel border border-studio-line hover:border-studio-orange text-studio-ink font-bold text-sm transition-colors">
+                            Richiedi Insegna LED →
+                        </button>
+                    </div>
+                </article>
+
+                <!-- PACK 4: RICAMBI TECNICI, DIME & REVERSE ENGINEERING -->
+                <article class="rounded-2xl bg-studio-paper border border-studio-line hover:border-studio-orange/60 transition-colors flex flex-col justify-between overflow-hidden">
+                    <div>
+                        <div class="px-5 py-2.5 bg-[#171A20] border-b border-studio-line font-mono text-[10px] font-semibold uppercase tracking-wider text-studio-muted flex items-center justify-between">
+                            <span>Tecnico &amp; CAD</span>
+                            <span class="text-studio-orange">PACK 04</span>
+                        </div>
+                        <div class="p-6 space-y-4">
+                            <div>
+                                <h3 class="font-display text-xl font-bold text-studio-ink">Ricambi CAD, Dime &amp; Supporti</h3>
+                                <p class="text-xs text-studio-muted mt-1">Officine, Riparatori, Artigiani, Impiantisti</p>
+                            </div>
+                            <div class="pb-4 border-b border-studio-line">
+                                <div class="flex items-baseline gap-2">
+                                    <span class="font-display text-4xl font-bold text-studio-ink tabular">€ 35</span>
+                                    <span class="font-mono text-xs text-studio-muted">da / intervento</span>
+                                </div>
+                                <div class="font-mono text-[11px] text-studio-muted mt-1">Include rilievo CAD + stampa rinforzata</div>
+                            </div>
+                            <ul class="space-y-2.5 text-xs sm:text-sm text-studio-muted">
+                                <li class="flex gap-2"><span class="text-studio-orange font-bold">✓</span><span><strong class="text-studio-ink">Riproduzione pezzi rotti</strong> introvabili fuori catalogo</span></li>
+                                <li class="flex gap-2"><span class="text-studio-orange font-bold">✓</span><span>Polimeri tecnici <strong class="text-studio-ink">PETG, ASA (UV/calore) e TPU</strong></span></li>
+                                <li class="flex gap-2"><span class="text-studio-orange font-bold">✓</span><span>Dime di foratura, supporti batterie/utensili da muro</span></li>
+                                <li class="flex gap-2"><span class="text-studio-orange font-bold">✓</span><span>Archivio file salvato per riordini rapidi</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="p-6 pt-0">
+                        <button type="button" data-select-pack="cad_ricambi" class="select-pack-btn w-full py-3 px-4 rounded-xl bg-studio-bg hover:bg-studio-panel border border-studio-line hover:border-studio-orange text-studio-ink font-bold text-sm transition-colors">
+                            Richiedi Ricambio CAD →
+                        </button>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         SEZIONE 02 — ANTEPRIMA 3D VERIFICATA & CONFIGURATORE AUTOMATICO
+    ========================================================== -->
+    <section id="anteprima-verificata" class="py-14 sm:py-20 drafting-bg border-b border-studio-line">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="rounded-2xl bg-studio-paper border border-studio-orange/50 p-6 sm:p-10 grid lg:grid-cols-12 gap-8 items-center shadow-2xl">
+
+                <div class="lg:col-span-7 space-y-5">
+                    <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/40 font-mono text-[11px] uppercase tracking-wider text-emerald-300 font-bold">
+                        <span>✓ Garanzia Zero Sorprese • Anteprima 3D Verificata</span>
+                    </span>
+
+                    <h2 class="font-display text-2xl sm:text-4xl font-bold text-studio-ink tracking-tight leading-tight">
+                        Vedi prima il tuo pezzo in 3D: <span class="text-studio-orange">stampiamo solo dopo il tuo OK.</span>
+                    </h2>
+
+                    <p class="text-sm sm:text-base text-studio-muted leading-relaxed max-w-2xl">
+                        Con la nostra <strong class="text-studio-ink">Anteprima 3D Verificata</strong> non ordini mai "a scatola chiusa". Puoi iniziare subito in autonomia dal nostro <strong class="text-studio-ink">Configuratore 3D Automatico</strong> (scrivi il testo, scegli i colori e ruota il modello dal vivo) oppure inviarci il tuo logo: prima di avviare la stampa controlliamo personalmente spessori, incastri, leggibilità del QR e resa bicolore, mandandoti la bozza definitiva da approvare.
+                    </p>
+
+                    <div class="grid sm:grid-cols-3 gap-3 pt-1">
+                        <div class="p-3.5 rounded-xl bg-studio-bg border border-studio-line">
+                            <div class="font-mono text-[11px] font-bold text-studio-orange">01 / CONFIGURA</div>
+                            <div class="text-xs text-studio-muted mt-1">Testa subito testi, forme e colori in 3D dal telefono o PC.</div>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-studio-bg border border-studio-line">
+                            <div class="font-mono text-[11px] font-bold text-studio-orange">02 / VERIFICA LAB</div>
+                            <div class="text-xs text-studio-muted mt-1">Controllo tecnico su rilievi del logo, QR e sede chip NFC.</div>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-studio-bg border border-studio-line">
+                            <div class="font-mono text-[11px] font-bold text-emerald-400">03 / VIA LIBERA</div>
+                            <div class="text-xs text-studio-muted mt-1">Ricevi l'anteprima verificata: solo col tuo OK parte la stampa.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 rounded-2xl bg-[#15181E] border border-studio-line p-6 space-y-5">
+                    <div class="flex items-center justify-between border-b border-studio-line pb-3">
+                        <span class="font-mono text-[11px] uppercase tracking-wider text-studio-orange font-bold">Configuratore 3D Live</span>
+                        <span class="px-2 py-0.5 rounded bg-studio-orange/15 font-mono text-[10px] text-studio-orange">GRATUITO</span>
+                    </div>
+
+                    <div class="space-y-2">
+                        <h3 class="font-display text-xl font-bold text-studio-ink">Crea subito il tuo Portachiavi o Stand in 3D</h3>
+                        <p class="text-xs sm:text-sm text-studio-muted leading-relaxed">
+                            Scegli il modello, scrivi il nome della tua attività, prova gli abbinamenti bicolore in tempo reale e invia l'ordine direttamente al laboratorio con 1 clic.
+                        </p>
+                    </div>
+
+                    <div class="p-3 rounded-xl bg-studio-paper border border-studio-line font-mono text-xs text-studio-ink flex items-center justify-between gap-2">
+                        <span class="truncate text-studio-muted">lorenzorusso3d.it/<strong class="text-studio-orange">configuratore</strong></span>
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+                    </div>
+
+                    <div class="space-y-2.5">
+                        <a href="https://lorenzorusso3d.it/configuratore" class="w-full py-3.5 px-5 rounded-xl bg-studio-orange hover:bg-[#ff8d29] text-black font-bold text-sm flex items-center justify-center gap-2 transition-colors shadow-lg shadow-studio-orange/15">
+                            <span>Apri il Configuratore 3D Automatico →</span>
+                        </a>
+                        <a href="#configuratore-b2b" class="w-full py-2.5 px-4 rounded-xl bg-studio-paper hover:bg-studio-panel border border-studio-line text-studio-muted hover:text-studio-ink font-medium text-xs text-center block transition-colors">
+                            Hai già un logo complesso? Richiedi Anteprima Verificata qui sotto ↓
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         SEZIONE 03 — SOLUZIONI PER SETTORE (TAB INTERATTIVI)
+    ========================================================== -->
+    <section id="settori" class="py-14 sm:py-20 bg-[#171A20] border-b border-studio-line">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+                <div>
+                    <span class="font-mono text-xs uppercase tracking-widest text-studio-orange">03 / Applicazioni Reali</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-studio-ink mt-1.5 tracking-tight">Cosa funziona meglio nel tuo settore</h2>
+                </div>
+
+                <!-- Tab Settori -->
+                <div class="flex flex-wrap gap-2" id="sector-tabs">
+                    <button type="button" data-sector="food" class="sector-tab-btn px-3.5 py-2.5 rounded-lg font-mono text-xs font-bold uppercase bg-studio-orange text-black transition-colors">Bar, Ristoranti &amp; B&amp;B</button>
+                    <button type="button" data-sector="beauty" class="sector-tab-btn px-3.5 py-2.5 rounded-lg font-mono text-xs uppercase bg-studio-paper border border-studio-line text-studio-muted hover:text-studio-ink transition-colors">Barbieri &amp; Estetiste</button>
+                    <button type="button" data-sector="agency" class="sector-tab-btn px-3.5 py-2.5 rounded-lg font-mono text-xs uppercase bg-studio-paper border border-studio-line text-studio-muted hover:text-studio-ink transition-colors">Agenzie &amp; Concessionarie</button>
+                    <button type="button" data-sector="workshop" class="sector-tab-btn px-3.5 py-2.5 rounded-lg font-mono text-xs uppercase bg-studio-paper border border-studio-line text-studio-muted hover:text-studio-ink transition-colors">Officine &amp; Artigiani</button>
+                </div>
+            </div>
+
+            <!-- Box Contenuto Dinamico Settore -->
+            <div id="sector-detail-card" class="rounded-2xl bg-studio-paper border border-studio-line p-6 sm:p-8 grid lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-7 space-y-4">
+                    <div id="sec-tag" class="font-mono text-xs uppercase tracking-wider text-studio-orange">SETTORE FOOD &amp; HOSPITALITY</div>
+                    <h3 id="sec-title" class="font-display text-2xl sm:text-3xl font-bold text-studio-ink">Triplica le recensioni su Google Maps direttamente dal bancone</h3>
+                    <p id="sec-desc" class="text-sm sm:text-base text-studio-muted leading-relaxed">
+                        I clienti soddisfatti si dimenticano quasi sempre di lasciare una recensione una volta usciti. Con il nostro stand da banco bicolore col tuo logo, mentre pagano il caffè o il conto avvicinano il telefono e in 3 secondi lasciano 5 stelle.
+                    </p>
+                    <div id="sec-bullets" class="grid sm:grid-cols-2 gap-3 pt-2 text-xs sm:text-sm"></div>
+                </div>
+                <div class="lg:col-span-5 rounded-xl bg-studio-bg border border-studio-orange/40 p-6 space-y-4">
+                    <div class="font-mono text-[10px] uppercase tracking-wider text-studio-muted">Configurazione consigliata</div>
+                    <div id="sec-pack-name" class="font-display text-xl font-bold text-studio-ink">Pack Locale Recensioni &amp; Menu</div>
+                    <div id="sec-roi" class="p-3 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-xs text-emerald-300 leading-relaxed">
+                        💡 Basta che 2 nuovi clienti ti scelgano grazie alle recensioni su Google Maps per esserti già ripagato l'intero pack.
+                    </div>
+                    <div class="flex items-center justify-between pt-2">
+                        <span id="sec-price" class="font-display text-2xl font-bold text-studio-orange tabular">€ 89</span>
+                        <button id="sec-cta-btn" type="button" class="px-4 py-2.5 rounded-lg bg-studio-orange hover:bg-[#ff8d29] text-black font-bold text-xs sm:text-sm transition-colors">
+                            Configura questo Pack →
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- =========================================================
+         SEZIONE 04 — PREVENTIVO B2B ISTANTANEO & INVIO AL GESTIONALE
+    ========================================================== -->
+    <section id="configuratore-b2b" class="py-14 sm:py-20 border-b border-studio-line">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <div class="pb-8 border-b border-studio-line">
+                <span class="font-mono text-xs uppercase tracking-widest text-studio-orange">04 / Preventivo B2B Istantaneo</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-studio-ink mt-1.5 tracking-tight">Calcola il Preventivo o Richiedi l'Anteprima 3D Verificata</h2>
+                <p class="text-sm sm:text-base text-studio-muted mt-2 max-w-2xl">
+                    Seleziona il pacchetto, la quantità e la consegna: vedi subito il riepilogo completo e invia la richiesta al laboratorio senza impegno.
+                </p>
+            </div>
+
+            <div class="grid lg:grid-cols-12 gap-8 mt-8 items-start">
+
+                <!-- Sinistra: Selezione Prodotto & Quantità (7 col) -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="rounded-2xl bg-studio-paper border border-studio-line p-5 sm:p-6 space-y-5">
+                        <div class="flex items-center justify-between border-b border-studio-line pb-3.5">
+                            <h3 class="font-display font-bold text-lg text-studio-ink">1. Scegli la Soluzione</h3>
+                            <span class="font-mono text-[10px] uppercase text-studio-orange">Prezzi di lancio</span>
+                        </div>
+
+                        <div class="grid sm:grid-cols-2 gap-3" id="b2b-product-grid">
+                            <button type="button" data-prod="pack_locale" class="b2b-prod-btn p-4 rounded-xl border-2 border-studio-orange bg-studio-orange/10 text-left transition-colors">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="font-mono text-[10px] uppercase text-studio-orange font-bold">BEST SELLER</span>
+                                    <span class="font-mono text-sm font-bold text-studio-ink">€ 89</span>
+                                </div>
+                                <div class="font-display font-bold text-base text-studio-ink mt-1">Pack Locale NFC</div>
+                                <div class="text-xs text-studio-muted mt-0.5">2 Stand banco + 10 Portachiavi NFC</div>
+                            </button>
+
+                            <button type="button" data-prod="stand_single" class="b2b-prod-btn p-4 rounded-xl border border-studio-line bg-studio-bg hover:border-studio-orange/60 text-left transition-colors">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="font-mono text-[10px] uppercase text-studio-muted">SINGOLO / MULTI</span>
+                                    <span class="font-mono text-sm font-bold text-studio-ink">da € 29</span>
+                                </div>
+                                <div class="font-display font-bold text-base text-studio-ink mt-1">Stand da Banco NFC/QR</div>
+                                <div class="text-xs text-studio-muted mt-0.5">Recensioni Google, Menu o Wi-Fi</div>
+                            </button>
+
+                            <button type="button" data-prod="keychains_50" class="b2b-prod-btn p-4 rounded-xl border border-studio-line bg-studio-bg hover:border-studio-orange/60 text-left transition-colors">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="font-mono text-[10px] uppercase text-emerald-400">SCONTI QUANTITÀ</span>
+                                    <span class="font-mono text-sm font-bold text-studio-ink">da € 79</span>
+                                </div>
+                                <div class="font-display font-bold text-base text-studio-ink mt-1">Lotto Portachiavi NFC</div>
+                                <div class="text-xs text-studio-muted mt-0.5">25 / 50 / 100 / 200 pz col tuo logo</div>
+                            </button>
+
+                            <button type="button" data-prod="lightbox_led" class="b2b-prod-btn p-4 rounded-xl border border-studio-line bg-studio-bg hover:border-studio-orange/60 text-left transition-colors">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="font-mono text-[10px] uppercase text-studio-muted">VETRINA / BANCO</span>
+                                    <span class="font-mono text-sm font-bold text-studio-ink">da € 59</span>
+                                </div>
+                                <div class="font-display font-bold text-base text-studio-ink mt-1">Insegna Lightbox LED</div>
+                                <div class="text-xs text-studio-muted mt-0.5">Logo luminoso USB su misura</div>
+                            </button>
+
+                            <button type="button" data-prod="cad_ricambi" class="b2b-prod-btn p-4 rounded-xl border border-studio-line bg-studio-bg hover:border-studio-orange/60 text-left transition-colors">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="font-mono text-[10px] uppercase text-studio-muted">OFFICINE / CAD</span>
+                                    <span class="font-mono text-sm font-bold text-studio-ink">da € 35</span>
+                                </div>
+                                <div class="font-display font-bold text-base text-studio-ink mt-1">Ricambi, Dime &amp; Prototipi</div>
+                                <div class="text-xs text-studio-muted mt-0.5">PETG / ASA rinforzato + disegno CAD</div>
+                            </button>
+
+                            <button type="button" data-prod="partner_plan" class="b2b-prod-btn p-4 rounded-xl border border-studio-line bg-studio-bg hover:border-studio-orange/60 text-left transition-colors">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="font-mono text-[10px] uppercase text-studio-orange">ABBONAMENTO</span>
+                                    <span class="font-mono text-sm font-bold text-studio-ink">€ 69/mese</span>
+                                </div>
+                                <div class="font-display font-bold text-base text-studio-ink mt-1">Piano Partner Lab</div>
+                                <div class="text-xs text-studio-muted mt-0.5">Priorità 24–48h + -15% su tutto</div>
+                            </button>
+                        </div>
+
+                        <!-- Opzione Quantità / Variante + Colori -->
+                        <div class="pt-4 border-t border-studio-line grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="b2b-variant-select" class="block font-mono text-[11px] uppercase text-studio-muted mb-1.5">2. Variante / Quantità</label>
+                                <select id="b2b-variant-select" class="w-full px-3.5 py-3 rounded-xl bg-studio-bg border border-studio-line text-sm text-studio-ink focus:border-studio-orange focus:outline-none"></select>
+                            </div>
+                            <div>
+                                <label for="b2b-colors-input" class="block font-mono text-[11px] uppercase text-studio-muted mb-1.5">Colori del tuo brand</label>
+                                <input id="b2b-colors-input" type="text" placeholder="Es. Nero e Oro, Bianco e Rosso..." class="w-full px-3.5 py-3 rounded-xl bg-studio-bg border border-studio-line text-sm text-studio-ink placeholder-studio-muted/60 focus:border-studio-orange focus:outline-none">
+                            </div>
+                        </div>
+
+                        <!-- Consegna & Scopo NFC -->
+                        <div class="grid sm:grid-cols-2 gap-4 pt-1">
+                            <div>
+                                <label for="b2b-shipping-select" class="block font-mono text-[11px] uppercase text-studio-muted mb-1.5">3. Consegna</label>
+                                <select id="b2b-shipping-select" class="w-full px-3.5 py-3 rounded-xl bg-studio-bg border border-studio-line text-sm text-studio-ink focus:border-studio-orange focus:outline-none">
+                                    <option value="local" selected>Ritiro / Consegna in zona (Gratis)</option>
+                                    <option value="courier">Spedizione tracciata 24/48h (+€ 7 • Gratis da € 120)</option>
+                                </select>
+                            </div>
+
+                            <div id="b2b-nfc-row">
+                                <label for="b2b-nfc-goal" class="block font-mono text-[11px] uppercase text-studio-muted mb-1.5">Funzione Chip NFC / QR</label>
+                                <select id="b2b-nfc-goal" class="w-full px-3.5 py-3 rounded-xl bg-studio-bg border border-studio-line text-sm text-studio-ink focus:border-studio-orange focus:outline-none">
+                                    <option value="Recensioni Google Maps (5 stelle)">Recensioni Google Maps (5 stelle)</option>
+                                    <option value="Menu digitale / Listino prezzi">Menu digitale / Listino servizi</option>
+                                    <option value="Instagram + WhatsApp + Sito Web">Instagram / Sito Web / WhatsApp</option>
+                                    <option value="Scheda contatti vCard + Sito">Scheda contatti vCard (1 clic)</option>
+                                    <option value="Wi-Fi automatico per clienti">Accesso Wi-Fi automatico ospiti</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Spunta Anteprima 3D Verificata -->
+                        <label class="flex items-start gap-3 p-3.5 rounded-xl bg-studio-bg border border-emerald-500/35 cursor-pointer">
+                            <input id="b2b-verified-preview-chk" type="checkbox" checked class="mt-0.5 accent-[#F07F19] w-4 h-4 rounded shrink-0">
+                            <span class="text-xs text-studio-muted leading-snug">
+                                <strong class="text-studio-ink block">Includi Anteprima 3D Verificata gratuita prima della stampa</strong>
+                                Ricevi la bozza tecnica col tuo logo entro 24h e confermi tutto prima di avviare la produzione.
+                            </span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Destra: Riepilogo Preventivo & Form Invio Ordine al Gestionale (5 col) -->
+                <div class="lg:col-span-5 lg:sticky lg:top-24">
+                    <div class="rounded-2xl bg-studio-paper border border-studio-orange/45 overflow-hidden shadow-2xl">
+                        <div class="p-6 bg-[#171A20] border-b border-studio-line space-y-3">
+                            <div class="flex items-center justify-between font-mono text-[11px] uppercase tracking-wider text-studio-muted">
+                                <span>Preventivo B2B</span>
+                                <span id="b2b-summary-badge" class="text-emerald-400 font-semibold">Senza impegno</span>
+                            </div>
+                            <div id="b2b-price-display" class="font-display text-4xl font-bold text-studio-ink tabular">€ 89,00</div>
+                            <div id="b2b-unit-display" class="font-mono text-xs text-studio-orange">Pack Locale: 2 Stand NFC/QR + 10 Portachiavi NFC</div>
+
+                            <!-- Distinta voci chiara -->
+                            <div class="pt-3 border-t border-studio-line/80 space-y-1.5 text-xs">
+                                <div class="flex justify-between gap-2 text-studio-muted">
+                                    <span id="b2b-break-item-lbl" class="truncate">Soluzione selezionata</span>
+                                    <span id="b2b-break-item-val" class="font-mono text-studio-ink tabular shrink-0">€ 89,00</span>
+                                </div>
+                                <div class="flex justify-between gap-2 text-studio-muted">
+                                    <span>Anteprima 3D Verificata</span>
+                                    <span class="font-mono text-emerald-400">Inclusa (0 €)</span>
+                                </div>
+                                <div class="flex justify-between gap-2 text-studio-muted">
+                                    <span>Consegna / Spedizione</span>
+                                    <span id="b2b-break-ship-val" class="font-mono text-studio-ink tabular">Gratis</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <form id="b2b-order-form" class="p-6 space-y-3.5 text-sm" novalidate>
+                            <div>
+                                <label for="b2b-company" class="block font-mono text-[10px] uppercase text-studio-muted mb-1">Nome Attività / Azienda <span class="text-studio-orange">*</span></label>
+                                <input id="b2b-company" type="text" required placeholder="Es. Bar Centrale / Officina Bianchi" class="w-full px-3.5 py-2.5 rounded-xl bg-studio-bg border border-studio-line text-studio-ink placeholder-studio-muted/60 focus:border-studio-orange focus:outline-none">
+                            </div>
+
+                            <div>
+                                <label for="b2b-contact" class="block font-mono text-[10px] uppercase text-studio-muted mb-1">Tuo Nome e Cognome <span class="text-studio-orange">*</span></label>
+                                <input id="b2b-contact" type="text" required autocomplete="name" placeholder="Es. Marco Rossi" class="w-full px-3.5 py-2.5 rounded-xl bg-studio-bg border border-studio-line text-studio-ink placeholder-studio-muted/60 focus:border-studio-orange focus:outline-none">
+                            </div>
+
+                            <div class="grid sm:grid-cols-2 gap-3">
+                                <div>
+                                    <label for="b2b-phone" class="block font-mono text-[10px] uppercase text-studio-muted mb-1">WhatsApp / Tel <span class="text-studio-orange">*</span></label>
+                                    <input id="b2b-phone" type="tel" required autocomplete="tel" placeholder="Es. 339 1234567" class="w-full px-3.5 py-2.5 rounded-xl bg-studio-bg border border-studio-line font-mono text-xs text-studio-ink placeholder-studio-muted/60 focus:border-studio-orange focus:outline-none">
+                                </div>
+                                <div>
+                                    <label for="b2b-email" class="block font-mono text-[10px] uppercase text-studio-muted mb-1">Email <span class="text-studio-orange">*</span></label>
+                                    <input id="b2b-email" type="email" required autocomplete="email" placeholder="info@attivita.it" class="w-full px-3.5 py-2.5 rounded-xl bg-studio-bg border border-studio-line font-mono text-xs text-studio-ink placeholder-studio-muted/60 focus:border-studio-orange focus:outline-none">
+                                </div>
+                            </div>
+
+                            <p id="b2b-form-error" class="hidden text-xs text-red-400 font-mono">
+                                Compila Attività, Nome, numero WhatsApp/Tel e una Email valida.
+                            </p>
+
+                            <div>
+                                <label for="b2b-notes" class="block font-mono text-[10px] uppercase text-studio-muted mb-1">Note / Link Instagram o Logo</label>
+                                <textarea id="b2b-notes" rows="2" placeholder="Es. Il nostro logo è su Instagram @barcentrale, vorrei vedere l'anteprima 3D..." class="w-full px-3.5 py-2.5 rounded-xl bg-studio-bg border border-studio-line text-xs sm:text-sm text-studio-ink placeholder-studio-muted/60 focus:border-studio-orange focus:outline-none resize-none"></textarea>
+                            </div>
+
+                            <div class="space-y-2.5 pt-2">
+                                <button id="b2b-submit-btn" type="submit" class="w-full py-3.5 px-4 rounded-xl bg-studio-orange hover:bg-[#ff8d29] text-black font-bold text-sm flex items-center justify-center gap-2 transition-colors shadow-lg shadow-studio-orange/15">
+                                    <span id="b2b-submit-label">Invia Preventivo B2B al Laboratorio →</span>
+                                </button>
+
+                                <div class="grid grid-cols-2 gap-2.5">
+                                    <button id="b2b-wa-direct-btn" type="button" class="py-2.5 px-3 rounded-xl bg-[#25D366]/15 hover:bg-[#25D366]/25 border border-[#25D366]/45 text-[#25D366] font-bold text-xs flex items-center justify-center gap-1.5 transition-colors">
+                                        <span>Invia WhatsApp</span>
+                                    </button>
+                                    <button id="b2b-copy-btn" type="button" class="py-2.5 px-3 rounded-xl bg-studio-bg hover:bg-studio-panel border border-studio-line text-studio-ink font-medium text-xs transition-colors">
+                                        Copia Riepilogo
+                                    </button>
+                                </div>
+                            </div>
+
+                            <p class="text-[11px] text-studio-muted text-center leading-relaxed">
+                                Risposta entro poche ore con bozza 3D verificata del tuo logo.
+                            </p>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         SEZIONE 05 — PIANO PARTNER LAB (ENTRATE RICORRENTI)
+    ========================================================== -->
+    <section id="partner" class="py-14 sm:py-20 bg-[#171A20] border-b border-studio-line">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="rounded-2xl bg-gradient-to-br from-studio-paper via-studio-paper to-studio-orange/10 border border-studio-orange/50 p-6 sm:p-10 grid lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-8 space-y-4">
+                    <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-studio-orange/15 border border-studio-orange/40 font-mono text-[11px] uppercase tracking-wider text-studio-orange font-bold">
+                        Abbonamento Aziende &amp; Officine
+                    </span>
+                    <h2 class="font-display text-2xl sm:text-4xl font-bold text-studio-ink tracking-tight">
+                        Piano <span class="text-studio-orange">Partner Lab</span>: il tuo reparto stampa 3D sempre pronto
+                    </h2>
+                    <p class="text-sm sm:text-base text-studio-muted leading-relaxed max-w-2xl">
+                        Pensato per officine, studi tecnici, agenzie e aziende che hanno bisogno di prototipi, ricambi o riordini veloci ogni mese senza dover comprare e manutenere stampanti in casa.
+                    </p>
+                    <div class="grid sm:grid-cols-3 gap-3 pt-2 text-xs">
+                        <div class="p-3 rounded-xl bg-studio-bg border border-studio-line">
+                            <div class="font-mono text-studio-orange font-bold">PRIORITÀ 24–48H</div>
+                            <div class="text-studio-muted mt-1">Corsia preferenziale sulle macchine</div>
+                        </div>
+                        <div class="p-3 rounded-xl bg-studio-bg border border-studio-line">
+                            <div class="font-mono text-studio-orange font-bold">-15% FISSO</div>
+                            <div class="text-studio-muted mt-1">Su lotti, ricambi e prototipi CAD</div>
+                        </div>
+                        <div class="p-3 rounded-xl bg-studio-bg border border-studio-line">
+                            <div class="font-mono text-studio-orange font-bold">ARCHIVIO 1-CLIC</div>
+                            <div class="text-studio-muted mt-1">Riordini istantanei dal tuo Pass</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-4 rounded-xl bg-studio-bg border border-studio-line p-6 text-center space-y-4">
+                    <div class="font-mono text-[10px] uppercase text-studio-muted">Canone senza vincoli</div>
+                    <div class="font-display text-4xl font-bold text-studio-ink tabular">€ 69<span class="text-base font-normal text-studio-muted">/mese</span></div>
+                    <p class="text-xs text-studio-muted">Include fino a 4 ore di stampa/CAD al mese + corsia Express + disdetta libera.</p>
+                    <button type="button" data-select-pack="partner_plan" class="select-pack-btn w-full py-3.5 px-4 rounded-xl bg-studio-orange hover:bg-[#ff8d29] text-black font-bold text-sm transition-colors">
+                        Attiva o chiedi info →
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         SEZIONE 06 — FAQ B2B
+    ========================================================== -->
+    <section class="py-14 sm:py-20 border-b border-studio-line">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-8">
+                <span class="font-mono text-xs uppercase tracking-widest text-studio-orange">05 / Domande Frequenti B2B</span>
+                <h2 class="font-display text-2xl sm:text-3xl font-bold text-studio-ink mt-1.5 tracking-tight">Tutto chiaro fin da subito</h2>
+            </div>
+
+            <div class="divide-y divide-studio-line border-t border-b border-studio-line">
+                <details class="group py-5">
+                    <summary class="flex cursor-pointer items-center justify-between gap-4 font-medium text-studio-ink list-none">
+                        <span>Come funziona il chip NFC negli stand e nei portachiavi?</span>
+                        <span class="font-mono text-studio-orange text-lg shrink-0 transition-transform group-open:rotate-45">+</span>
+                    </summary>
+                    <p class="mt-3 text-sm text-studio-muted leading-relaxed pr-6">
+                        All'interno della plastica viene inserito un chip <span class="font-mono text-studio-ink">NTAG215</span> completamente invisibile e protetto. Il cliente avvicina lo smartphone (iPhone o Android) e si apre istantaneamente la tua pagina recensioni Google, il menu o i tuoi contatti — senza app e senza costi mensili. In più stampiamo sempre anche il QR Code di backup!
+                    </p>
+                </details>
+
+                <details class="group py-5">
+                    <summary class="flex cursor-pointer items-center justify-between gap-4 font-medium text-studio-ink list-none">
+                        <span>Posso vedere come viene il mio logo prima di ordinare tutto il lotto?</span>
+                        <span class="font-mono text-studio-orange text-lg shrink-0 transition-transform group-open:rotate-45">+</span>
+                    </summary>
+                    <p class="mt-3 text-sm text-studio-muted leading-relaxed pr-6">
+                        Certamente: ti preparo sempre l'anteprima 3D gratuita del tuo logo prima della produzione e, per lotti da 50 pezzi in su, possiamo realizzare prima un campione fisico di approvazione.
+                    </p>
+                </details>
+
+                <details class="group py-5">
+                    <summary class="flex cursor-pointer items-center justify-between gap-4 font-medium text-studio-ink list-none">
+                        <span>Quali sono i tempi di produzione e spedizione?</span>
+                        <span class="font-mono text-studio-orange text-lg shrink-0 transition-transform group-open:rotate-45">+</span>
+                    </summary>
+                    <p class="mt-3 text-sm text-studio-muted leading-relaxed pr-6">
+                        Gli Stand da banco e i ricambi singoli sono pronti in <strong class="text-studio-ink">2–4 giorni lavorativi</strong>. I lotti da 50–100 portachiavi NFC richiedono mediamente <strong class="text-studio-ink">4–6 giorni lavorativi</strong>. Consegna a mano in zona o spedizione tracciata 24/48h in tutta Italia.
+                    </p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         FOOTER
+    ========================================================== -->
+    <footer class="bg-studio-bg py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-studio-muted">
+            <div class="flex flex-wrap items-center justify-center sm:justify-start gap-x-3 gap-y-1">
+                <span class="font-display font-bold text-studio-ink tracking-wider">LORENZO RUSSO 3D LAB</span>
+                <span class="text-studio-line">|</span>
+                <span class="font-mono">Divisione B2B &amp; Aziende</span>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-4 sm:gap-5 font-mono">
+                <a href="https://lorenzorusso3d.it/" class="hover:text-studio-orange transition-colors">Preventivatore STL</a>
+                <a href="https://lorenzorusso3d.it/configuratore" class="hover:text-studio-orange transition-colors">Configuratore 3D</a>
+                <a href="https://lorenzorusso3d.it/card.html" class="hover:text-studio-orange transition-colors">Pass Clienti -5%</a>
+                <a id="footer-tel-link" href="tel:+393393734653" class="hover:text-studio-ink transition-colors">+39 339 373 4653</a>
+                <span>© <span id="year-now"></span></span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =========================================================
+         MODALE CONFERMA PREVENTIVO B2B INVIATO
+    ========================================================== -->
+    <div id="b2b-success-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+        <div class="w-full max-w-md rounded-2xl bg-studio-paper border border-emerald-500/50 shadow-2xl overflow-hidden">
+            <div class="px-5 py-4 bg-emerald-500/15 border-b border-emerald-500/30 flex items-center justify-between gap-3">
+                <span class="font-mono text-xs uppercase tracking-wider text-emerald-300 font-bold">✓ Preventivo B2B Ricevuto</span>
+                <button id="close-b2b-success-btn" type="button" aria-label="Chiudi" class="w-8 h-8 rounded-lg hover:bg-studio-panel text-studio-muted hover:text-studio-ink flex items-center justify-center">✕</button>
+            </div>
+            <div class="p-5 space-y-4">
+                <div class="p-4 rounded-xl bg-studio-bg border border-studio-line text-center space-y-1">
+                    <div class="font-mono text-[10px] uppercase text-studio-muted">Codice Pratica B2B</div>
+                    <div id="b2b-success-code" class="font-mono text-xl font-bold text-studio-orange tracking-wider">#B2B-0000</div>
+                    <div id="b2b-success-pack" class="font-mono text-[11px] text-emerald-400 pt-0.5"></div>
+                </div>
+                <p class="text-sm text-studio-muted leading-relaxed">
+                    Grazie <strong id="b2b-success-name" class="text-studio-ink"></strong>! La richiesta per <strong id="b2b-success-company" class="text-studio-ink"></strong> è già arrivata nel nostro laboratorio. Se vuoi velocizzare, mandami subito il logo su WhatsApp per l'<strong class="text-studio-orange">Anteprima 3D Verificata</strong> gratuita!
+                </p>
+                <a id="b2b-success-wa-btn" href="#" target="_blank" rel="noopener" class="w-full py-3.5 px-4 rounded-xl bg-[#25D366] hover:bg-[#20BD5A] text-black font-bold text-sm flex items-center justify-center gap-2 transition-colors">
+                    <span>Invia il Logo su WhatsApp →</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICA -->
+    <div id="toast" class="fixed bottom-4 right-4 left-4 sm:left-auto z-50 translate-y-24 opacity-0 pointer-events-none transition-all duration-300 sm:max-w-sm rounded-xl bg-studio-panel border border-studio-orange px-4 py-3 shadow-2xl flex items-center gap-3">
+        <span class="w-2 h-2 rounded-full bg-studio-orange shrink-0"></span>
+        <span id="toast-message" class="text-sm text-studio-ink font-medium"></span>
+    </div>
+
+    <!-- =========================================================
+         LOGICA B2B + INVIO DIRETTO AL GESTIONALE FIREBASE
+    ========================================================== -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        const FIREBASE_CONFIG = {
+            apiKey: "AIzaSyCp-2X3mNWtN6FHsGhtbY1xpBOFA_gtwQQ",
+            authDomain: "lorenzorusso3d.firebaseapp.com",
+            projectId: "lorenzorusso3d",
+            storageBucket: "lorenzorusso3d.firebasestorage.app",
+            messagingSenderId: "1053430943063",
+            appId: "1:1053430943063:web:9649089e025b8a984a0212"
+        };
+        const appId = 'lorenzorusso3d';
+
+        let db = null;
+        const labContacts = {
+            whatsapp: '393393734653',
+            email: 'm.lorenzorusso@gmail.com'
+        };
+
+        /* Catalogo B2B aggiornato con prezzi di lancio trasparenti */
+        const B2B_PRODUCTS = {
+            pack_locale: {
+                title: 'Pack Locale Recensioni & Menu',
+                material: 'PLA+ / PETG Bicolore + NFC',
+                showNfc: true,
+                variants: [
+                    { id: 'pack1', label: '1 Pack Locale (2 Stand + 10 Portachiavi NFC)', price: 89, qty: 12, grams: 240, unitNote: '2 Stand da Banco + 10 Portachiavi NFC inclusi' },
+                    { id: 'pack2', label: '2 Pack Locali (4 Stand + 20 Portachiavi NFC • -10%)', price: 159, qty: 24, grams: 480, unitNote: 'Risparmi 19 € • Ideale per più postazioni/tavoli' }
+                ]
+            },
+            stand_single: {
+                title: 'Stand da Banco NFC + QR',
+                material: 'PLA+ Bicolore + Chip NTAG215',
+                showNfc: true,
+                variants: [
+                    { id: 's1', label: '1 Stand da Banco personalizzato', price: 29, qty: 1, grams: 85, unitNote: '€ 29,00 cad. • Logo in rilievo + NFC + QR' },
+                    { id: 's3', label: '3 Stand da Banco (-9%)', price: 79, qty: 3, grams: 255, unitNote: '€ 26,33 cad. • Perfetto per cassa + tavoli' },
+                    { id: 's5', label: '5 Stand da Banco (-18%)', price: 119, qty: 5, grams: 425, unitNote: '€ 23,80 cad. • Ideale per bar, hotel e B&B' },
+                    { id: 's10', label: '10 Stand da Banco (-24%)', price: 219, qty: 10, grams: 850, unitNote: '€ 21,90 cad. • Fornitura completa sala' }
+                ]
+            },
+            keychains_50: {
+                title: 'Lotto Portachiavi 3D + Chip NFC',
+                material: 'PLA+ / PETG Bicolore + NFC',
+                showNfc: true,
+                variants: [
+                    { id: 'k25', label: '25 Portachiavi 3D + NFC', price: 79, qty: 25, grams: 250, unitNote: '€ 3,16 / pezzo • Lotto test o piccolo evento' },
+                    { id: 'k50', label: '50 Portachiavi 3D + NFC (Consigliato)', price: 139, qty: 50, grams: 500, unitNote: '€ 2,78 / pezzo • Più richiesto da agenzie e palestre' },
+                    { id: 'k100', label: '100 Portachiavi 3D + NFC (-14%)', price: 239, qty: 100, grams: 1000, unitNote: '€ 2,39 / pezzo • Massima convenienza' },
+                    { id: 'k200', label: '200 Portachiavi 3D + NFC (-25%)', price: 419, qty: 200, grams: 2000, unitNote: '€ 2,10 / pezzo • Fornitura aziendale / eventi' }
+                ]
+            },
+            lightbox_led: {
+                title: 'Insegna Lightbox LED 3D',
+                material: 'PLA+ Diffusore + Striscia LED USB',
+                showNfc: false,
+                variants: [
+                    { id: 'lb_m', label: 'Formato Bancone (~22 cm, LED Bianco caldo/freddo)', price: 59, qty: 1, grams: 220, unitNote: 'Pronta con cavo USB 5V e interruttore' },
+                    { id: 'lb_xl', label: 'Formato Vetrina XL (~32–35 cm, LED + RGB)', price: 99, qty: 1, grams: 420, unitNote: 'Grande impatto visivo per vetrina o parete' }
+                ]
+            },
+            cad_ricambi: {
+                title: 'Ricambi Tecnici CAD, Dime & Supporti',
+                material: 'PETG / ASA Rinforzato',
+                showNfc: false,
+                variants: [
+                    { id: 'cad_s', label: 'Ricambio singolo / Dima semplice (CAD + Stampa)', price: 35, qty: 1, grams: 90, unitNote: 'Rilievo misure, disegno 3D e 1 pezzo rinforzato' },
+                    { id: 'cad_kit', label: 'Kit Officina (5 supporti batterie/utensili)', price: 59, qty: 5, grams: 350, unitNote: 'Makita, DeWalt, Bosch, Milwaukee o su misura' },
+                    { id: 'cad_pro', label: 'Progetto tecnico complesso / Piccola serie', price: 99, qty: 1, grams: 250, unitNote: 'Preventivo definitivo dopo visione del pezzo' }
+                ]
+            },
+            partner_plan: {
+                title: 'Abbonamento Piano Partner Lab',
+                material: 'Priorità 24–48h + -15% su tutto',
+                showNfc: false,
+                variants: [
+                    { id: 'pm_1', label: 'Piano Partner Mensile (senza vincoli)', price: 69, qty: 1, grams: 0, unitNote: '€ 69/mese • Include 4h stampa/CAD + corsia Express' }
+                ]
+            }
+        };
+
+        const SECTOR_CONTENT = {
+            food: {
+                tag: 'SETTORE BAR, RISTORANTI & B&B',
+                title: 'Triplica le recensioni su Google Maps direttamente dal bancone',
+                desc: 'I clienti soddisfatti si dimenticano quasi sempre di lasciare una recensione una volta usciti. Con il nostro stand da banco bicolore col tuo logo, mentre pagano il conto avvicinano il telefono e in 3 secondi lasciano 5 stelle (oppure aprono il Menu o il Wi-Fi).',
+                bullets: [
+                    'Stand da banco Recensioni Google 5★',
+                    'Segnatavoli QR + NFC per Menu Digitale',
+                    'Targhette Wi-Fi NFC per camere B&B',
+                    'Insegna LED col logo sul bancone'
+                ],
+                packKey: 'pack_locale',
+                packName: 'Pack Locale Recensioni & Menu',
+                price: '€ 89',
+                roi: '💡 Basta che 2 nuovi clienti ti scelgano grazie alle recensioni su Google Maps per ripagarti l’intero pacchetto.'
+            },
+            beauty: {
+                tag: 'SETTORE BARBIERI, PARRUCCHIERI & ESTETISTE',
+                title: 'Fidelizza chi esce dal salone e porta nuovi clienti dalla tua zona',
+                desc: 'Un cliente appena uscito con un taglio perfetto è nel momento migliore per lasciarti una recensione con foto su Google o seguirti su Instagram. Uno stand pulito alla cassa e i portachiavi NFC col tuo logo fanno la differenza rispetto a qualunque bigliettino di carta.',
+                bullets: [
+                    'Stand cassa Recensioni Google + Instagram',
+                    'Portachiavi NFC con link prenotazione WhatsApp',
+                    'Organizer su misura per forbici, rasoi e flaconi',
+                    'Lightbox LED col nome del salone per le foto'
+                ],
+                packKey: 'pack_locale',
+                packName: 'Pack Locale Recensioni & Menu',
+                price: '€ 89',
+                roi: '💡 Più recensioni = compari per primo su Google Maps quando qualcuno cerca un barbiere o centro estetico vicino.'
+            },
+            agency: {
+                tag: 'SETTORE AGENZIE IMMOBILIARI, AUTO & PALESTRE',
+                title: 'Il portachiavi che nessuno butta mai (e che porta il tuo contatto sempre in tasca)',
+                desc: 'Quando consegni le chiavi di una casa nuova o di un’auto, un portachiavi 3D bicolore col tuo logo e chip NFC interno genera un effetto "wow" immediato: il cliente lo mostra agli amici e in 1 tocco apre il tuo sito, i contatti o la pagina recensioni.',
+                bullets: [
+                    'Portachiavi bicolore 3D col tuo logo in rilievo',
+                    'Chip NFC invisibile verso sito o scheda contatti',
+                    'Stand da scrivania per recensioni clienti soddisfatti',
+                    'Ristampa veloce in 1 clic quando finisci le scorte'
+                ],
+                packKey: 'keychains_50',
+                packName: 'Lotto 50 Portachiavi 3D + NFC',
+                price: '€ 139',
+                roi: '💡 Solo € 2,78 a cliente per un gadget tecnologico che resta legato alle chiavi di casa o dell’auto per anni.'
+            },
+            workshop: {
+                tag: 'SETTORE OFFICINE, RIPARATORI & ARTIGIANI',
+                title: 'Non fermare un lavoro per un pezzo di plastica introvabile',
+                desc: 'Riproduciamo in CAD e stampiamo in PETG o ASA rinforzato clip, ingranaggi, boccole, coperchi e ricambi fuori produzione. Realizziamo anche dime di foratura su misura e supporti robusti per organizzare batterie e utensili sul furgone o in officina.',
+                bullets: [
+                    'Reverse engineering da pezzo rotto o foto + misure',
+                    'Materiali tecnici resistenti a calore, urti e sole (PETG/ASA)',
+                    'Dime di lavoro e supporti batterie (Makita, DeWalt, Bosch...)',
+                    'Corsia prioritaria 24–48h col Piano Partner Lab (€ 69/mese)'
+                ],
+                packKey: 'cad_ricambi',
+                packName: 'Ricambi CAD, Dime & Supporti',
+                price: 'da € 35',
+                roi: '💡 Salvi elettrodomestici, macchinari o ricambi auto/camper da centinaia di euro con una spesa minima e zero attese.'
+            }
+        };
+
+        const state = {
+            selectedProd: 'pack_locale',
+            selectedVariantIdx: 0,
+            activeSector: 'food',
+            shipping: 'local',
+            verifiedPreview: true
+        };
+
+        let toastTimer = null;
+        function showToast(msg) {
+            const el = document.getElementById('toast');
+            const txt = document.getElementById('toast-message');
+            if (!el || !txt) return;
+            txt.textContent = msg;
+            el.classList.remove('translate-y-24', 'opacity-0', 'pointer-events-none');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                el.classList.add('translate-y-24', 'opacity-0', 'pointer-events-none');
+            }, 3400);
+        }
+
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function formatEuro(v) {
+            return '€ ' + Number(v || 0).toFixed(2).replace('.', ',');
+        }
+
+        function copyTextSafe(text, successMsg) {
+            try {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.style.position = 'fixed';
+                ta.style.left = '-9999px';
+                document.body.appendChild(ta);
+                ta.focus();
+                ta.select();
+                document.execCommand('copy');
+                document.body.removeChild(ta);
+                showToast(successMsg);
+            } catch (_) {
+                showToast('Impossibile copiare automaticamente.');
+            }
+        }
+
+        function getCurrentSelection() {
+            const prod = B2B_PRODUCTS[state.selectedProd] || B2B_PRODUCTS.pack_locale;
+            const variant = prod.variants[state.selectedVariantIdx] || prod.variants[0];
+            const isRecurring = state.selectedProd === 'partner_plan';
+            const shipCost = (!isRecurring && state.shipping === 'courier' && variant.price < 120) ? 7 : 0;
+            const totalPrice = variant.price + shipCost;
+            return { prod, variant, isRecurring, shipCost, totalPrice };
+        }
+
+        function renderProductSelection() {
+            document.querySelectorAll('.b2b-prod-btn').forEach((btn) => {
+                const active = btn.dataset.prod === state.selectedProd;
+                btn.className = active
+                    ? 'b2b-prod-btn p-4 rounded-xl border-2 border-studio-orange bg-studio-orange/10 text-left transition-colors'
+                    : 'b2b-prod-btn p-4 rounded-xl border border-studio-line bg-studio-bg hover:border-studio-orange/60 text-left transition-colors';
+            });
+
+            const prod = B2B_PRODUCTS[state.selectedProd] || B2B_PRODUCTS.pack_locale;
+            const sel = document.getElementById('b2b-variant-select');
+            sel.innerHTML = '';
+            prod.variants.forEach((v, idx) => {
+                const opt = document.createElement('option');
+                opt.value = String(idx);
+                opt.textContent = `${v.label} — € ${v.price}`;
+                sel.appendChild(opt);
+            });
+            state.selectedVariantIdx = Math.min(state.selectedVariantIdx, prod.variants.length - 1);
+            sel.value = String(state.selectedVariantIdx);
+
+            document.getElementById('b2b-nfc-row').classList.toggle('hidden', !prod.showNfc);
+            updateSummaryUI();
+        }
+
+        function updateSummaryUI() {
+            const { prod, variant, isRecurring, shipCost, totalPrice } = getCurrentSelection();
+            document.getElementById('b2b-price-display').textContent = isRecurring
+                ? `${formatEuro(totalPrice)} / mese`
+                : formatEuro(totalPrice);
+            document.getElementById('b2b-unit-display').textContent = `${prod.title} • ${variant.unitNote}`;
+
+            document.getElementById('b2b-break-item-lbl').textContent = prod.title;
+            document.getElementById('b2b-break-item-val').textContent = formatEuro(variant.price);
+
+            const shipEl = document.getElementById('b2b-break-ship-val');
+            if (isRecurring) {
+                shipEl.textContent = 'Inclusa nel piano';
+                shipEl.className = 'font-mono text-emerald-400 tabular';
+            } else if (state.shipping === 'courier') {
+                shipEl.textContent = shipCost > 0 ? formatEuro(shipCost) : 'Gratis (ordine ≥ 120 €)';
+                shipEl.className = shipCost > 0 ? 'font-mono text-studio-ink tabular' : 'font-mono text-emerald-400 tabular';
+            } else {
+                shipEl.textContent = 'Gratis (ritiro / zona)';
+                shipEl.className = 'font-mono text-emerald-400 tabular';
+            }
+        }
+
+        function renderSector(sectorKey) {
+            const sec = SECTOR_CONTENT[sectorKey] || SECTOR_CONTENT.food;
+            state.activeSector = sectorKey;
+
+            document.querySelectorAll('.sector-tab-btn').forEach((btn) => {
+                const active = btn.dataset.sector === sectorKey;
+                btn.className = active
+                    ? 'sector-tab-btn px-3.5 py-2.5 rounded-lg font-mono text-xs font-bold uppercase bg-studio-orange text-black transition-colors'
+                    : 'sector-tab-btn px-3.5 py-2.5 rounded-lg font-mono text-xs uppercase bg-studio-paper border border-studio-line text-studio-muted hover:text-studio-ink transition-colors';
+            });
+
+            document.getElementById('sec-tag').textContent = sec.tag;
+            document.getElementById('sec-title').textContent = sec.title;
+            document.getElementById('sec-desc').textContent = sec.desc;
+            document.getElementById('sec-pack-name').textContent = sec.packName;
+            document.getElementById('sec-price').textContent = sec.price;
+            document.getElementById('sec-roi').textContent = sec.roi;
+
+            const bulletsEl = document.getElementById('sec-bullets');
+            bulletsEl.innerHTML = sec.bullets.map((b) => `
+                <div class="flex items-start gap-2 p-2.5 rounded-lg bg-studio-bg border border-studio-line">
+                    <span class="text-studio-orange font-mono font-bold">✓</span>
+                    <span class="text-studio-ink">${escapeHtml(b)}</span>
+                </div>
+            `).join('');
+        }
+
+        function selectPackAndScroll(packKey) {
+            if (B2B_PRODUCTS[packKey]) {
+                state.selectedProd = packKey;
+                state.selectedVariantIdx = packKey === 'keychains_50' ? 1 : 0;
+                renderProductSelection();
+            }
+            document.getElementById('configuratore-b2b')?.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function buildWhatsAppB2BMessage(orderCode) {
+            const { prod, variant, isRecurring, shipCost, totalPrice } = getCurrentSelection();
+            const company = document.getElementById('b2b-company').value.trim();
+            const contact = document.getElementById('b2b-contact').value.trim();
+            const colors = document.getElementById('b2b-colors-input').value.trim();
+            const nfcGoal = document.getElementById('b2b-nfc-goal').value;
+            const notes = document.getElementById('b2b-notes').value.trim();
+            const shipLabel = isRecurring
+                ? 'Piano mensile'
+                : (state.shipping === 'courier'
+                    ? (shipCost > 0 ? 'Spedizione tracciata 24/48h (+€ 7,00)' : 'Spedizione tracciata 24/48h (Gratis)')
+                    : 'Ritiro / Consegna in zona (Gratis)');
+
+            return [
+                `Ciao Lorenzo! Ti scrivo dalla sezione Aziende (B2B) di lorenzorusso3d.it:`,
+                orderCode ? `• Codice pratica: #${orderCode}` : null,
+                company ? `• Attività: ${company}` : null,
+                contact ? `• Referente: ${contact}` : null,
+                `• Soluzione: ${prod.title} — ${variant.label}`,
+                `• Consegna: ${shipLabel}`,
+                `• Totale preventivo: ${isRecurring ? `${formatEuro(totalPrice)}/mese` : formatEuro(totalPrice)}`,
+                state.verifiedPreview ? `• Anteprima 3D Verificata: SÌ (gratuita prima della stampa)` : null,
+                colors ? `• Colori brand: ${colors}` : null,
+                prod.showNfc ? `• Funzione NFC/QR: ${nfcGoal}` : null,
+                notes ? `• Note: ${notes}` : null
+            ].filter(Boolean).join('\n');
+        }
+
+        function setFormError(visible, msg) {
+            const errEl = document.getElementById('b2b-form-error');
+            if (!errEl) return;
+            if (msg) errEl.textContent = msg;
+            errEl.classList.toggle('hidden', !visible);
+        }
+
+        async function submitB2BRequest(e) {
+            e.preventDefault();
+            const company = document.getElementById('b2b-company').value.trim();
+            const contact = document.getElementById('b2b-contact').value.trim();
+            const phone = document.getElementById('b2b-phone').value.trim();
+            const email = document.getElementById('b2b-email').value.trim();
+            const colors = document.getElementById('b2b-colors-input').value.trim() || 'Colori brand da definire';
+            const nfcGoal = document.getElementById('b2b-nfc-goal').value;
+            const notes = document.getElementById('b2b-notes').value.trim();
+
+            const phoneOk = phone.replace(/[^\d]/g, '').length >= 8;
+            const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+            if (!company || contact.length < 3 || !phoneOk || !emailOk) {
+                setFormError(true, 'Compila Attività, Nome, numero WhatsApp/Tel e una Email valida.');
+                showToast('Controlla i campi obbligatori del preventivo.');
+                return;
+            }
+            setFormError(false);
+
+            const btn = document.getElementById('b2b-submit-btn');
+            const label = document.getElementById('b2b-submit-label');
+            const origText = label.textContent;
+            btn.disabled = true;
+            label.textContent = 'Invio preventivo B2B...';
+
+            try {
+                const { prod, variant, isRecurring, shipCost, totalPrice } = getCurrentSelection();
+                const now = new Date();
+                const rnd = Math.floor(1000 + Math.random() * 9000);
+                const orderCode = `B2B-${String(now.getFullYear()).slice(-2)}${String(now.getMonth() + 1).padStart(2, '0')}-${rnd}`;
+                const orderId = `ord-b2b-${Date.now()}-${rnd}`;
+                const estMatCost = Number((((variant.grams || 0) / 1000) * 24 + (prod.showNfc ? variant.qty * 0.30 : 0)).toFixed(2));
+                const shipNote = isRecurring
+                    ? 'Piano Partner mensile'
+                    : (state.shipping === 'courier' ? `Spedizione 24/48h (${shipCost > 0 ? '+7€' : 'Gratis'})` : 'Ritiro/Consegna zona');
+
+                const fullNotes = [
+                    `[B2B — ${company}] ${prod.title}: ${variant.label}`,
+                    `Consegna: ${shipNote}`,
+                    state.verifiedPreview ? 'Anteprima 3D Verificata richiesta' : null,
+                    prod.showNfc ? `Scopo NFC/QR: ${nfcGoal}` : null,
+                    notes ? `Note cliente: ${notes}` : null
+                ].filter(Boolean).join(' | ');
+
+                if (db) {
+                    await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'orders', orderId), {
+                        orderCode,
+                        createdAt: Date.now(),
+                        updatedAt: Date.now(),
+                        source: 'b2b',
+                        status: 'new',
+                        clientName: `${contact} (${company})`,
+                        clientPhone: phone,
+                        clientEmail: email,
+                        clientNotes: fullNotes,
+                        mode: 'b2b',
+                        sizePreset: variant.label,
+                        materialKey: 'pla',
+                        materialName: prod.material,
+                        colorName: colors,
+                        colorHex: '#F07F19',
+                        isCustomColor: false,
+                        layer: 'B2B Quality',
+                        infill: 25,
+                        qty: variant.qty || 1,
+                        urgency: 'standard',
+                        hasPass: false,
+                        estTotalGrams: variant.grams || 0,
+                        estPriceMin: totalPrice,
+                        estPriceMax: totalPrice,
+                        finalPrice: totalPrice,
+                        estMaterialCost: estMatCost,
+                        spoolDeducted: false,
+                        passSynced: false,
+                        passStampAwarded: false,
+                        stlAttachment: { hasFile: false }
+                    });
+                }
+
+                // Notifica Email automatica via FormSubmit
+                try {
+                    fetch(`https://formsubmit.co/ajax/${encodeURIComponent(labContacts.email)}`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                        body: JSON.stringify({
+                            _subject: `Nuovo Preventivo B2B #${orderCode} — ${company}`,
+                            _replyto: email,
+                            _template: 'table',
+                            _captcha: 'false',
+                            _autoresponse: `Ciao ${contact}! Grazie per aver contattato Lorenzo Russo 3D Lab per ${company}. Abbiamo ricevuto il tuo preventivo #${orderCode} (${prod.title} — ${variant.label}, totale ${formatEuro(totalPrice)}). Ti contatteremo a breve per preparare gratuitamente l'Anteprima 3D Verificata col tuo logo!`,
+                            Codice: orderCode,
+                            Attivita: company,
+                            Referente: contact,
+                            WhatsApp: phone,
+                            Email: email,
+                            Pacchetto: `${prod.title} — ${variant.label}`,
+                            Consegna: shipNote,
+                            Totale_Preventivo: isRecurring ? `${formatEuro(totalPrice)}/mese` : formatEuro(totalPrice),
+                            Anteprima_3D_Verificata: state.verifiedPreview ? 'SÌ (inclusa)' : 'No',
+                            Colori_Brand: colors,
+                            Scopo_NFC: prod.showNfc ? nfcGoal : '—',
+                            Note: notes || '—',
+                            Apri_Gestionale: 'https://lorenzorusso3d.it/gestionale.html'
+                        })
+                    }).catch(() => {});
+                } catch (_) {}
+
+                document.getElementById('b2b-success-code').textContent = `#${orderCode}`;
+                document.getElementById('b2b-success-pack').textContent = `${prod.title} • ${isRecurring ? `${formatEuro(totalPrice)}/mese` : formatEuro(totalPrice)}`;
+                document.getElementById('b2b-success-name').textContent = contact;
+                document.getElementById('b2b-success-company').textContent = company;
+
+                const waDigits = String(labContacts.whatsapp || '393393734653').replace(/[^\d]/g, '');
+                const waText = encodeURIComponent(buildWhatsAppB2BMessage(orderCode) + '\n\nTi allego qui il logo della nostra attività per l\'Anteprima 3D Verificata!');
+                document.getElementById('b2b-success-wa-btn').href = `https://wa.me/${waDigits}?text=${waText}`;
+
+                const modal = document.getElementById('b2b-success-modal');
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                showToast(`Preventivo #${orderCode} inviato al laboratorio!`);
+            } catch (err) {
+                console.error('Errore invio richiesta B2B:', err);
+                showToast('Errore invio cloud: puoi inviare subito su WhatsApp qui sotto.');
+            } finally {
+                btn.disabled = false;
+                label.textContent = origText;
+            }
+        }
+
+        function initFirebase() {
+            try {
+                const app = initializeApp(FIREBASE_CONFIG);
+                db = getFirestore(app);
+                onSnapshot(doc(db, 'artifacts', appId, 'public', 'data', 'lab_settings', 'main'), (snap) => {
+                    if (!snap.exists()) return;
+                    const d = snap.data();
+                    if (d.whatsapp) {
+                        labContacts.whatsapp = d.whatsapp;
+                        const telLink = document.getElementById('footer-tel-link');
+                        if (telLink) {
+                            const clean = String(d.whatsapp).replace(/[^\d]/g, '');
+                            telLink.href = `tel:+${clean}`;
+                        }
+                    }
+                    if (d.email) labContacts.email = d.email;
+                }, () => {});
+            } catch (err) {
+                console.error('Errore init Firebase B2B:', err);
+            }
+        }
+
+        function startApp() {
+            const yr = document.getElementById('year-now');
+            if (yr) yr.textContent = String(new Date().getFullYear());
+
+            initFirebase();
+            renderSector('food');
+            renderProductSelection();
+
+            // Menu Mobile
+            const mobBtn = document.getElementById('mobile-menu-btn');
+            const mobNav = document.getElementById('mobile-nav');
+            const icOpen = document.getElementById('menu-icon-open');
+            const icClose = document.getElementById('menu-icon-close');
+            const closeMob = () => {
+                mobNav?.classList.add('hidden');
+                icOpen?.classList.remove('hidden');
+                icClose?.classList.add('hidden');
+                mobBtn?.setAttribute('aria-expanded', 'false');
+            };
+            mobBtn?.addEventListener('click', () => {
+                const isOpen = !mobNav.classList.contains('hidden');
+                if (isOpen) {
+                    closeMob();
+                } else {
+                    mobNav.classList.remove('hidden');
+                    icOpen?.classList.add('hidden');
+                    icClose?.classList.remove('hidden');
+                    mobBtn.setAttribute('aria-expanded', 'true');
+                }
+            });
+            document.querySelectorAll('.mobile-nav-link').forEach((a) => a.addEventListener('click', closeMob));
+
+            // Bottoni scelta pacchetto dalle card & piano partner
+            document.querySelectorAll('.select-pack-btn').forEach((btn) => {
+                btn.addEventListener('click', () => selectPackAndScroll(btn.dataset.selectPack));
+            });
+
+            // Tab settori
+            document.querySelectorAll('.sector-tab-btn').forEach((btn) => {
+                btn.addEventListener('click', () => renderSector(btn.dataset.sector));
+            });
+            document.getElementById('sec-cta-btn').addEventListener('click', () => {
+                const sec = SECTOR_CONTENT[state.activeSector];
+                if (sec) selectPackAndScroll(sec.packKey);
+            });
+
+            // Griglia prodotti configuratore
+            document.querySelectorAll('.b2b-prod-btn').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    state.selectedProd = btn.dataset.prod;
+                    state.selectedVariantIdx = state.selectedProd === 'keychains_50' ? 1 : 0;
+                    renderProductSelection();
+                });
+            });
+
+            document.getElementById('b2b-variant-select').addEventListener('change', (e) => {
+                state.selectedVariantIdx = parseInt(e.target.value, 10) || 0;
+                updateSummaryUI();
+            });
+
+            document.getElementById('b2b-shipping-select').addEventListener('change', (e) => {
+                state.shipping = e.target.value || 'local';
+                updateSummaryUI();
+            });
+
+            document.getElementById('b2b-verified-preview-chk').addEventListener('change', (e) => {
+                state.verifiedPreview = Boolean(e.target.checked);
+            });
+
+            ['b2b-company', 'b2b-contact', 'b2b-phone', 'b2b-email'].forEach((id) => {
+                document.getElementById(id)?.addEventListener('input', () => setFormError(false));
+            });
+
+            // Invio form al Gestionale
+            document.getElementById('b2b-order-form').addEventListener('submit', submitB2BRequest);
+
+            // WhatsApp diretto
+            document.getElementById('b2b-wa-direct-btn').addEventListener('click', () => {
+                const waDigits = String(labContacts.whatsapp || '393393734653').replace(/[^\d]/g, '');
+                const msg = encodeURIComponent(buildWhatsAppB2BMessage(''));
+                window.open(`https://wa.me/${waDigits}?text=${msg}`, '_blank', 'noopener');
+            });
+
+            // Copia riepilogo preventivo
+            document.getElementById('b2b-copy-btn').addEventListener('click', () => {
+                copyTextSafe(buildWhatsAppB2BMessage(''), 'Riepilogo preventivo B2B copiato!');
+            });
+
+            // Chiusura modale successo
+            const closeSuccess = () => {
+                const m = document.getElementById('b2b-success-modal');
+                m.classList.add('hidden');
+                m.classList.remove('flex');
+            };
+            document.getElementById('close-b2b-success-btn').addEventListener('click', closeSuccess);
+            document.getElementById('b2b-success-modal').addEventListener('click', (e) => {
+                if (e.target.id === 'b2b-success-modal') closeSuccess();
+            });
+            window.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') closeSuccess();
+            });
+        }
+
+        if (document.readyState === 'complete') {
+            startApp();
+        } else {
+            window.addEventListener('load', startApp);
+        }
+    </script>
+</body>
+</html>
