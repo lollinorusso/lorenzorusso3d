@@ -98,7 +98,7 @@
                 </p>
                 <div>
                     <label for="login-email" class="block font-mono text-[10px] uppercase text-studio-muted mb-1">Email Admin</label>
-                    <input id="login-email" type="email" required autocomplete="email" placeholder="m.lorenzorusso@gmail.com" class="w-full px-3.5 py-2.5 rounded-xl bg-studio-bg border border-studio-line font-mono text-sm text-studio-ink focus:border-studio-orange focus:outline-none">
+                    <input id="login-email" type="email" required autocomplete="email" class="w-full px-3.5 py-2.5 rounded-xl bg-studio-bg border border-studio-line font-mono text-sm text-studio-ink focus:border-studio-orange focus:outline-none">
                 </div>
                 <div>
                     <label for="login-pass" class="block font-mono text-[10px] uppercase text-studio-muted mb-1">Password</label>
@@ -660,6 +660,142 @@
                 pvDrag = false;
                 pvPinchDist = null;
             });
+
+            // Resize responsive della finestra 3D
+            const handleResize = () => {
+                if (!pvRend || !pvCam || !wrap) return;
+                const nw = wrap.clientWidth;
+                const nh = wrap.clientHeight;
+                if (nw > 0 && nh > 0) {
+                    pvCam.aspect = nw / nh;
+                    pvCam.updateProjectionMatrix();
+                    pvRend.setSize(nw, nh, false);
+                }
+            };
+            window.addEventListener('resize', handleResize);
+            if (typeof ResizeObserver !== 'undefined') {
+                new ResizeObserver(handleResize).observe(wrap);
+            }
+
+            // Loop di animazione e rotazione automatica lenta
+            const animate = () => {
+                requestAnimationFrame(animate);
+                if (!pvDrag && pvMesh) {
+                    pvRotY += 0.004;
+                }
+                const cy = pvMesh ? (pvMesh.userData.cy || 15) : 15;
+                pvCam.position.x = pvRad * Math.sin(pvRotY) * Math.cos(pvRotX);
+                pvCam.position.y = cy + pvRad * Math.sin(pvRotX);
+                pvCam.position.z = pvRad * Math.cos(pvRotY) * Math.cos(pvRotX);
+                pvCam.lookAt(0, cy, 0);
+                pvRend.render(pvScene, pvCam);
+            };
+            animate();
+        }
+
+        function parseStlToGeometry(uint8Bytes) {
+            const buffer = uint8Bytes.buffer.slice(uint8Bytes.byteOffset, uint8Bytes.byteOffset + uint8Bytes.byteLength);
+            const view = new DataView(buffer);
+            let isBinary = false;
+            if (buffer.byteLength > 84) {
+                const triCount = view.getUint32(80, true);
+                if (84 + triCount * 50 === buffer.byteLength) {
+                    isBinary = true;
+                }
+            }
+
+            let positions;
+            if (isBinary) {
+                const triCount = view.getUint32(80, true);
+                positions = new Float32Array(triCount * 9);
+                let offset = 84;
+                for (let i = 0; i < triCount; i++) {
+                    offset += 12; // salta normale
+                    const x1 = view.getFloat32(offset, true); offset += 4;
+                    const y1 = view.getFloat32(offset, true); offset += 4;
+                    const z1 = view.getFloat32(offset, true); offset += 4;
+                    const x2 = view.getFloat32(offset, true); offset += 4;
+                    const y2 = view.getFloat32(offset, true); offset += 4;
+                    const z2 = view.getFloat32(offset, true); offset += 4;
+                    const x3 = view.getFloat32(offset, true); offset += 4;
+                    const y3 = view.getFloat32(offset, true); offset += 4;
+                    const z3 = view.getFloat32(offset, true); offset += 4;
+                    offset += 2; // attributi
+
+                    const idx = i * 9;
+                    positions[idx] = x1; positions[idx + 1] = z1; positions[idx + 2] = -y1;
+                    positions[idx + 3] = x2; positions[idx + 4] = z2; positions[idx + 5] = -y2;
+                    positions[idx + 6] = x3; positions[idx + 7] = z3; positions[idx + 8] = -y3;
+                }
+            } else {
+                const text = new TextDecoder().decode(buffer);
+                const verts = [];
+                const regex = /vertex\s+([-+]?\d*\.?\d+(?:[eE][-+]?\d+)?)\s+([-+]?\d*\.?\d+(?:[eE][-+]?\d+)?)\s+([-+]?\d*\.?\d+(?:[eE][-+]?\d+)?)/g;
+                let match;
+                while ((match = regex.exec(text)) !== null) {
+                    verts.push(parseFloat(match[1]), parseFloat(match[2]), parseFloat(match[3]));
+                }
+                const triCount = Math.floor(verts.length / 9);
+                if (triCount === 0) throw new Error('File STL vuoto o non valido.');
+                positions = new Float32Array(triCount * 9);
+                for (let i = 0; i < triCount; i++) {
+                    const b = i * 9;
+                    positions[b] = verts[b]; positions[b + 1] = verts[b + 2]; positions[b + 2] = -verts[b + 1];
+                    positions[b + 3] = verts[b + 3]; positions[b + 4] = verts[b + 5]; positions[b + 5] = -verts[b + 4];
+                    positions[b + 6] = verts[b + 6]; positions[b + 7] = verts[b + 8]; positions[b + 8] = -verts[b + 7];
+                }
+            }
+
+            const geom = new THREE.BufferGeometry();
+            geom.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+            geom.computeVertexNormals();
+            geom.computeBoundingBox();
+            return geom;
+        }
+
+        function closeStlPreviewModal() {
+            const modal = document.getElementById('stl-viewer-modal');
+            if (!modal) return;
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            state.activePreviewOrder = null;
+        }
+
+        async function openStlPreviewModal(order) {
+            state.activePreviewOrder = order;
+            const modal = document.getElementById('stl-viewer-modal');
+            document.getElementById('stl-modal-name').textContent = order.stlAttachment?.fileName || `${order.orderCode}.stl`;
+            document.getElementById('stl-modal-dims').textContent = 'Caricamento modello 3D...';
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+
+            ensurePreviewViewerInit();
+            if (!pvScene || typeof THREE === 'undefined') {
+                document.getElementById('stl-modal-dims').textContent = 'Anteprima 3D non disponibile: usa Scarica .STL';
+                return;
+            }
+
+            try {
+                const rawBytes = await fetchOrderStlBytes(order);
+                const geom = parseStlToGeometry(rawBytes);
+                const box = geom.boundingBox;
+                const size = new THREE.Vector3();
+                const center = new THREE.Vector3();
+                box.getSize(size);
+                box.getCenter(center);
+                geom.translate(-center.x, -box.min.y, -center.z);
+
+                if (pvMesh) {
+                    pvScene.remove(pvMesh);
+                    if (pvMesh.geometry) pvMesh.geometry.dispose();
+                    if (pvMesh.material) pvMesh.material.dispose();
+                }
+
+                const mat = new THREE.MeshStandardMaterial({
+                    color: new THREE.Color(order.colorHex || '#F07F19'),
+                    roughness: 0.42,
+                    metalness: 0.12
+                });
                 pvMesh = new THREE.Mesh(geom, mat);
                 pvMesh.userData.cy = size.y * 0.45;
                 pvScene.add(pvMesh);
@@ -670,7 +806,7 @@
                 document.getElementById('stl-modal-dims').textContent =
                     `${order.stlAttachment.dimsText || ''} • ${formatBytes(order.stlAttachment.originalSize)}`;
             } catch (err) {
-                console.error(err);
+                console.error('Errore anteprima STL:', err);
                 document.getElementById('stl-modal-dims').textContent = 'Errore anteprima 3D: usa Scarica .STL';
             }
         }
@@ -1316,21 +1452,6 @@
                         showToast('Errore eliminazione bobina.');
                     }
                 });
-                });
-
-                card.querySelector('.sp-ask-del')?.addEventListener('click', () => {
-                    state.pendingDeleteSpoolId = sp.id;
-                    renderSpoolsGrid();
-                });
-                card.querySelector('.sp-cancel-del')?.addEventListener('click', () => {
-                    state.pendingDeleteSpoolId = null;
-                    renderSpoolsGrid();
-                });
-                card.querySelector('.sp-confirm-del')?.addEventListener('click', async () => {
-                    await deleteDoc(spoolDocRef(sp.id));
-                    state.pendingDeleteSpoolId = null;
-                    showToast('Bobina eliminata.');
-                });
 
                 grid.appendChild(card);
             });
@@ -1609,6 +1730,28 @@
                         submitBtn.disabled = false;
                         submitBtn.textContent = origTxt;
                     }
+                }
+            });
+
+            // Export Excel (.CSV)
+            document.getElementById('export-csv-btn').addEventListener('click', exportOrdersToCSV);
+
+            // Controlli Modale Anteprima 3D STL
+            document.getElementById('close-stl-modal-btn').addEventListener('click', closeStlPreviewModal);
+            document.getElementById('stl-viewer-modal').addEventListener('click', (e) => {
+                if (e.target.id === 'stl-viewer-modal') closeStlPreviewModal();
+            });
+            document.getElementById('stl-modal-dl-btn').addEventListener('click', () => {
+                if (state.activePreviewOrder) {
+                    downloadOrderStl(state.activePreviewOrder);
+                }
+            });
+
+            // Chiusura rapida modali con tasto ESC
+            window.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    closeManual();
+                    closeStlPreviewModal();
                 }
             });
         }
