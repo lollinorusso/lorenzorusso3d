@@ -1,0 +1,1353 @@
+<!DOCTYPE html>
+<html lang="it" class="scroll-smooth overflow-x-hidden">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configuratore 3D Automatico — Lorenzo Russo 3D Lab</title>
+
+    <!-- =========================================================
+         SEO & META TAGS (lorenzorusso3d.it/configuratore)
+    ========================================================== -->
+    <meta name="description" content="Configura in 3D in tempo reale portachiavi NFC col tuo nome o logo, stand da banco per recensioni Google o menu, targhette e insegne LED su misura. Anteprima 3D verificata e invio diretto al laboratorio.">
+    <meta name="keywords" content="configuratore 3D online, portachiavi NFC personalizzato 3D, stand recensioni google NFC 3D, insegna lightbox LED 3D, anteprima 3D verificata, Lorenzo Russo 3D Lab">
+    <meta name="author" content="Lorenzo Russo">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#14161A">
+    <link rel="canonical" href="https://lorenzorusso3d.it/configuratore">
+
+    <!-- Favicon & Touch Icon LR -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23272B33'/%3E%3Cpath d='M10 15H20V44H31V52H10V15Z' fill='none' stroke='%23F07F19' stroke-width='2.4'/%3E%3Cpath d='M34 16H47.5C53.2 16 57 19.6 57 25.5C57 30 54.4 33.4 50.5 34.7L57.5 52H49L43 36.5H41.5V52H34V16ZM41.5 22.5V30H46.8C49 30 50.2 28.5 50.2 26.2C50.2 24 49 22.5 46.8 22.5H41.5Z' fill='%23F07F19'/%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" sizes="180x180" href="https://lorenzorusso3d.it/logo.jpg">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="it_IT">
+    <meta property="og:site_name" content="Lorenzo Russo — 3D Lab">
+    <meta property="og:title" content="Configuratore 3D Automatico — Lorenzo Russo 3D Lab">
+    <meta property="og:description" content="Scrivi il tuo testo, prova i colori in 3D dal vivo e invia l'ordine con Anteprima 3D Verificata gratuita.">
+    <meta property="og:url" content="https://lorenzorusso3d.it/configuratore">
+    <meta property="og:image" content="https://lorenzorusso3d.it/logo.jpg">
+
+    <!-- Google Fonts: Space Grotesk, Inter, JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Three.js CDN per Anteprima 3D Reale Interattiva -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        studio: {
+                            bg: '#14161A',
+                            paper: '#1B1E24',
+                            panel: '#22262E',
+                            line: '#2D323D',
+                            ink: '#F2F1EC',
+                            muted: '#949AA6',
+                            orange: '#F07F19',
+                            orangeDeep: '#C76108'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace']
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        /* Griglia tecnica CAD coerente con l'ecosistema LR 3D Lab */
+        .drafting-bg {
+            background-color: #14161A;
+            background-image:
+                linear-gradient(to right, rgba(242, 241, 236, 0.025) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(242, 241, 236, 0.025) 1px, transparent 1px);
+            background-size: 32px 32px;
+        }
+        .tabular { font-variant-numeric: tabular-nums; }
+        .reg-corner { position: relative; }
+        .reg-corner::before,
+        .reg-corner::after {
+            content: '+';
+            position: absolute;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            line-height: 1;
+            color: rgba(240, 127, 25, 0.55);
+            pointer-events: none;
+            user-select: none;
+        }
+        .reg-corner::before { top: 8px; left: 10px; }
+        .reg-corner::after { bottom: 8px; right: 10px; }
+
+        /* Canvas 3D interattivo responsive */
+        #cfg-3d-viewport canvas {
+            display: block;
+            width: 100% !important;
+            height: 100% !important;
+            touch-action: none;
+            cursor: grab;
+        }
+        #cfg-3d-viewport canvas:active {
+            cursor: grabbing;
+        }
+
+        ::-webkit-scrollbar { width: 7px; height: 7px; }
+        ::-webkit-scrollbar-track { background: #14161A; }
+        ::-webkit-scrollbar-thumb { background: #2D323D; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #F07F19; }
+    </style>
+</head>
+<body class="bg-studio-bg text-studio-ink font-sans antialiased overflow-x-hidden selection:bg-studio-orange selection:text-black">
+
+    <!-- =========================================================
+         HEADER & NAVIGAZIONE
+    ========================================================== -->
+    <header class="sticky top-0 z-40 bg-studio-bg/95 backdrop-blur border-b border-studio-line">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-[72px] gap-4">
+
+                <!-- Marchio LR + Badge Configuratore -->
+                <a href="https://lorenzorusso3d.it/" class="flex items-center gap-3 min-w-0 group focus:outline-none">
+                    <div class="w-10 h-10 rounded-lg bg-studio-paper border border-studio-line group-hover:border-studio-orange flex items-center justify-center shrink-0 transition-colors">
+                        <svg viewBox="0 0 64 64" class="w-8 h-8" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo LR">
+                            <path d="M11 16H20V43H30V50H11V16Z" stroke="#F07F19" stroke-width="1.8"/>
+                            <path d="M11 16L20 43M20 16L11 43M20 43L30 50" stroke="#F07F19" stroke-width="0.9" stroke-opacity="0.7"/>
+                            <rect x="41" y="7" width="8" height="5" rx="1" fill="#C76108"/>
+                            <path d="M42 12L45 16L48 12H42Z" fill="#F07F19"/>
+                            <path d="M45 4C47 4 49 5 50 7" stroke="#F07F19" stroke-width="1.5" stroke-linecap="round"/>
+                            <path d="M34 17H47C52.5 17 56 20.5 56 26C56 30.2 53.5 33.4 49.8 34.6L56.5 50H48.5L42.8 36H41V50H34V17ZM41 23V30H46.2C48.3 30 49.5 28.6 49.5 26.5C49.5 24.4 48.3 23 46.2 23H41Z" fill="#F07F19"/>
+                        </svg>
+                    </div>
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-2">
+                            <span class="font-display font-bold text-sm sm:text-base tracking-tight text-studio-ink truncate">LORENZO RUSSO</span>
+                            <span class="px-1.5 py-0.5 rounded bg-studio-orange/15 border border-studio-orange/45 font-mono text-[9px] font-bold uppercase text-studio-orange shrink-0">3D LIVE</span>
+                        </div>
+                        <span class="block font-mono text-[10px] tracking-widest uppercase text-studio-muted truncate">Configuratore Automatico</span>
+                    </div>
+                </a>
+
+                <!-- Navigazione Desktop -->
+                <nav class="hidden md:flex items-center gap-7 text-sm text-studio-muted">
+                    <a href="https://lorenzorusso3d.it/" class="hover:text-studio-ink transition-colors">Sito &amp; STL</a>
+                    <a href="https://lorenzorusso3d.it/aziende.html" class="hover:text-studio-ink transition-colors">Aziende B2B</a>
+                    <a href="https://lorenzorusso3d.it/card.html" class="hover:text-studio-orange transition-colors font-medium text-studio-orange/90">Pass -5%</a>
+                    <a href="#invio-ordine" class="hover:text-studio-ink transition-colors">Invia Ordine</a>
+                </nav>
+
+                <!-- Azioni Destra -->
+                <div class="flex items-center gap-2 shrink-0">
+                    <a href="#invio-ordine" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-studio-orange hover:bg-[#ff8d29] text-black font-semibold text-sm transition-colors">
+                        <span>Invia al Lab</span>
+                        <span aria-hidden="true">→</span>
+                    </a>
+
+                    <button id="mobile-menu-btn" type="button" aria-label="Apri menu" aria-expanded="false" class="md:hidden w-10 h-10 rounded-lg bg-studio-paper border border-studio-line text-studio-ink flex items-center justify-center">
+                        <svg id="menu-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7h16M4 12h16M4 17h16"/></svg>
+                        <svg id="menu-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Drawer Mobile -->
+        <div id="mobile-nav" class="hidden md:hidden border-t border-studio-line bg-studio-paper">
+            <div class="px-4 py-4 space-y-1">
+                <a href="https://lorenzorusso3d.it/" class="mobile-nav-link block px-3 py-3 rounded-lg text-sm font-medium text-studio-ink hover:bg-studio-panel">Sito &amp; Preventivatore STL ↗</a>
+                <a href="https://lorenzorusso3d.it/aziende.html" class="mobile-nav-link block px-3 py-3 rounded-lg text-sm font-medium text-studio-ink hover:bg-studio-panel">Soluzioni Aziende B2B ↗</a>
+                <a href="https://lorenzorusso3d.it/card.html" class="mobile-nav-link block px-3 py-3 rounded-lg text-sm font-semibold text-studio-orange hover:bg-studio-panel">Pass Clienti (-5% &amp; 10 Timbri) ↗</a>
+                <a href="#invio-ordine" class="mobile-nav-link block px-3 py-3 rounded-lg text-sm font-semibold text-studio-orange hover:bg-studio-panel">Vai al Riepilogo &amp; Invio ↓</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- =========================================================
+         HERO COMPATTO + STRIP ANTEPRIMA 3D VERIFICATA
+    ========================================================== -->
+    <section class="drafting-bg border-b border-studio-line">
+        <div class="border-b border-studio-line/80 bg-studio-bg/70">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-x-6 gap-y-1 font-mono text-[11px] uppercase tracking-wider text-studio-muted">
+                <span>CONFIGURATORE 3D // LORENZO RUSSO 3D LAB</span>
+                <span class="hidden sm:inline">PORTACHIAVI • STAND NFC/QR • INSEGNE LED • TARGHETTE</span>
+                <span class="text-emerald-400 font-semibold">ANTEPRIMA 3D VERIFICATA INCLUSA</span>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-11 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div class="space-y-3 max-w-2xl">
+                <h1 class="font-display text-3xl sm:text-4xl lg:text-[46px] font-bold tracking-[-0.03em] text-studio-ink leading-[1.06]">
+                    Crea il tuo oggetto in <span class="text-studio-orange">3D dal vivo</span> e invialo al laboratorio.
+                </h1>
+                <p class="text-sm sm:text-base text-studio-muted leading-relaxed">
+                    Scegli il modello, scrivi il nome o il testo, testa i colori bicolore in tempo reale e controlla il prezzo. Prima di avviare la stampa ti inviamo sempre l'<strong class="text-studio-ink">Anteprima 3D Verificata</strong> gratuita per il tuo OK definitivo.
+                </p>
+            </div>
+
+            <div class="rounded-xl bg-studio-paper border border-emerald-500/35 p-4 sm:p-5 lg:max-w-sm shrink-0 space-y-1.5">
+                <div class="font-mono text-[10px] uppercase tracking-wider text-emerald-400 font-bold">✓ Come funziona l'Anteprima Verificata</div>
+                <p class="text-xs text-studio-muted leading-relaxed">
+                    Ruota qui il modello indicativo per testare colori e scritte; poi <strong class="text-studio-ink">Lorenzo rifinisce i dettagli del logo/QR</strong> e ti manda la bozza verificata prima della stampa.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         WORKSPACE PRINCIPALE: VIEWER 3D + CONTROLLI + RIEPILOGO ORDINE
+    ========================================================== -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+        <div class="grid lg:grid-cols-12 gap-8 items-start">
+
+            <!-- SINISTRA: VIEWER 3D INTERATTIVO + PARAMETRI MODELLO (7 col) -->
+            <div class="lg:col-span-7 space-y-6 min-w-0">
+
+                <!-- 1. VIEWER 3D LIVE -->
+                <div class="rounded-2xl bg-studio-paper border border-studio-line reg-corner overflow-hidden shadow-2xl">
+                    <div class="px-4 sm:px-5 py-3 bg-[#171A20] border-b border-studio-line flex flex-wrap items-center justify-between gap-2 text-xs">
+                        <div class="flex items-center gap-2 min-w-0">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+                            <span id="vp-model-badge" class="font-mono text-studio-ink font-semibold truncate">Portachiavi 3D + NFC</span>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <button id="vp-autorotate-btn" type="button" class="px-2.5 py-1.5 rounded-md bg-studio-orange/15 border border-studio-orange/50 font-mono text-[10px] text-studio-orange font-semibold transition-colors">
+                                Auto-Ruota: ON
+                            </button>
+                            <button id="vp-reset-btn" type="button" class="px-2.5 py-1.5 rounded-md bg-studio-paper hover:bg-studio-panel border border-studio-line font-mono text-[10px] text-studio-muted hover:text-studio-ink transition-colors">
+                                Centra Vista
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Contenitore WebGL Three.js -->
+                    <div id="cfg-3d-viewport" class="w-full h-72 sm:h-96 relative bg-[#111317]">
+                        <div class="pointer-events-none absolute top-3 left-3 px-2.5 py-1 rounded bg-black/65 border border-studio-line/70 font-mono text-[10px] text-studio-orange">
+                            Bozza 3D interattiva • Verifica Lab inclusa
+                        </div>
+                        <div class="pointer-events-none absolute bottom-3 left-3 px-2.5 py-1 rounded bg-black/65 font-mono text-[10px] text-studio-muted">
+                            1 dito / mouse: ruota • scroll / pinch: zoom
+                        </div>
+                    </div>
+
+                    <!-- Barra dati tecnici indicativi -->
+                    <div class="grid grid-cols-3 border-t border-studio-line divide-x divide-studio-line bg-studio-bg text-center">
+                        <div class="p-3">
+                            <div class="font-mono text-[10px] uppercase text-studio-muted">Formato / Misura</div>
+                            <div id="vp-size-stat" class="font-mono text-xs sm:text-sm font-semibold text-studio-ink mt-0.5 tabular">Standard (~42 mm)</div>
+                        </div>
+                        <div class="p-3">
+                            <div class="font-mono text-[10px] uppercase text-studio-muted">Peso Totale Stimato</div>
+                            <div id="vp-weight-stat" class="font-mono text-xs sm:text-sm font-semibold text-studio-orange mt-0.5 tabular">~150 g</div>
+                        </div>
+                        <div class="p-3">
+                            <div class="font-mono text-[10px] uppercase text-studio-muted">Tempi Medi</div>
+                            <div id="vp-eta-stat" class="font-mono text-xs sm:text-sm font-semibold text-emerald-400 mt-0.5 tabular">2–4 gg lav.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. SCELTA MODELLO, TESTO & COLORI BICOLORE -->
+                <div class="rounded-2xl bg-studio-paper border border-studio-line p-5 sm:p-6 space-y-6">
+                    <div class="flex items-center justify-between border-b border-studio-line pb-3.5">
+                        <h2 class="font-display text-lg font-bold text-studio-ink">1. Modello, Scritta &amp; Colori</h2>
+                        <span class="font-mono text-[10px] uppercase text-studio-orange">Aggiornamento 3D live</span>
+                    </div>
+
+                    <!-- Selezione Modello -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" id="model-selector-grid">
+                        <button type="button" data-model="keychain" class="model-btn p-3.5 rounded-xl border-2 border-studio-orange bg-studio-orange/10 text-left transition-colors">
+                            <div class="font-mono text-[10px] text-studio-orange font-bold">01 • GADGET</div>
+                            <div class="font-display font-bold text-sm text-studio-ink mt-0.5">Portachiavi 3D</div>
+                            <div class="text-[11px] text-studio-muted mt-0.5">Nome, logo o NFC</div>
+                        </button>
+
+                        <button type="button" data-model="stand" class="model-btn p-3.5 rounded-xl border border-studio-line bg-studio-bg hover:border-studio-orange/60 text-left transition-colors">
+                            <div class="font-mono text-[10px] text-studio-muted">02 • BANCO</div>
+                            <div class="font-display font-bold text-sm text-studio-ink mt-0.5">Stand NFC / QR</div>
+                            <div class="text-[11px] text-studio-muted mt-0.5">Recensioni &amp; Menu</div>
+                        </button>
+
+                        <button type="button" data-model="badge" class="model-btn p-3.5 rounded-xl border border-studio-line bg-studio-bg hover:border-studio-orange/60 text-left transition-colors">
+                            <div class="font-mono text-[10px] text-studio-muted">03 • TARGA</div>
+                            <div class="font-display font-bold text-sm text-studio-ink mt-0.5">Targhetta 3D</div>
+                            <div class="text-[11px] text-studio-muted mt-0.5">Porta, quadro, setup</div>
+                        </button>
+
+                        <button type="button" data-model="lightbox" class="model-btn p-3.5 rounded-xl border border-studio-line bg-studio-bg hover:border-studio-orange/60 text-left transition-colors">
+                            <div class="font-mono text-[10px] text-studio-muted">04 • LED USB</div>
+                            <div class="font-display font-bold text-sm text-studio-ink mt-0.5">Insegna Lightbox</div>
+                            <div class="text-[11px] text-studio-muted mt-0.5">Logo luminoso 3D</div>
+                        </button>
+                    </div>
+
+                    <!-- Testo Personalizzato + Variante / Taglia -->
+                    <div class="grid sm:grid-cols-2 gap-4 pt-2 border-t border-studio-line">
+                        <div>
+                            <div class="flex items-center justify-between mb-1.5">
+                                <label for="cfg-text-input" class="font-mono text-[11px] uppercase text-studio-muted">Scritta / Nome sul pezzo</label>
+                                <span id="cfg-text-len" class="font-mono text-[10px] text-studio-muted">12/24</span>
+                            </div>
+                            <input id="cfg-text-input" type="text" maxlength="24" value="LORENZO 3D" placeholder="Es. Bar Centrale, Marco, Studio..." class="w-full px-3.5 py-2.5 rounded-xl bg-studio-bg border border-studio-line text-sm font-semibold text-studio-ink placeholder-studio-muted/60 focus:border-studio-orange focus:outline-none">
+                        </div>
+
+                        <div>
+                            <label for="cfg-variant-select" class="block font-mono text-[11px] uppercase text-studio-muted mb-1.5">Formato / Taglia</label>
+                            <select id="cfg-variant-select" class="w-full px-3.5 py-2.5 rounded-xl bg-studio-bg border border-studio-line text-sm text-studio-ink focus:border-studio-orange focus:outline-none"></select>
+                        </div>
+                    </div>
+
+                    <!-- Colori Base & Rilievo / Scritta -->
+                    <div class="grid sm:grid-cols-2 gap-4 pt-2 border-t border-studio-line">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="font-mono text-[11px] uppercase text-studio-muted">Colore Base / Scocca</span>
+                                <span id="cfg-base-color-name" class="font-mono text-[11px] text-studio-ink">Nero Opaco</span>
+                            </div>
+                            <div id="cfg-base-swatches" class="flex flex-wrap gap-2"></div>
+                        </div>
+
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="font-mono text-[11px] uppercase text-studio-muted">Colore Scritta / Rilievo</span>
+                                <span id="cfg-accent-color-name" class="font-mono text-[11px] text-studio-orange">Arancione LR</span>
+                            </div>
+                            <div id="cfg-accent-swatches" class="flex flex-wrap gap-2"></div>
+                        </div>
+                    </div>
+
+                    <!-- Quantità + Opzione Chip NFC -->
+                    <div class="grid sm:grid-cols-2 gap-4 pt-3 border-t border-studio-line items-end">
+                        <div>
+                            <div class="flex items-center justify-between mb-1.5">
+                                <label for="cfg-qty-input" class="font-mono text-[11px] uppercase text-studio-muted">Quantità (pezzi)</label>
+                                <span id="cfg-qty-discount" class="hidden font-mono text-[11px] text-emerald-400 font-semibold"></span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <button id="cfg-qty-minus" type="button" aria-label="Diminuisci quantità" class="w-11 h-11 rounded-xl bg-studio-bg hover:bg-studio-panel border border-studio-line text-studio-ink font-bold text-lg shrink-0">−</button>
+                                <input id="cfg-qty-input" type="number" min="1" max="500" value="10" class="w-full h-11 text-center font-mono font-bold rounded-xl bg-studio-bg border border-studio-line text-studio-ink focus:border-studio-orange focus:outline-none tabular">
+                                <button id="cfg-qty-plus" type="button" aria-label="Aumenta quantità" class="w-11 h-11 rounded-xl bg-studio-bg hover:bg-studio-panel border border-studio-line text-studio-ink font-bold text-lg shrink-0">+</button>
+                            </div>
+                        </div>
+
+                        <div id="cfg-nfc-box">
+                            <label class="flex items-start gap-2.5 p-3 rounded-xl bg-studio-bg border border-studio-line hover:border-studio-orange/50 cursor-pointer transition-colors">
+                                <input id="cfg-nfc-chk" type="checkbox" checked class="mt-0.5 accent-[#F07F19] w-4 h-4 rounded shrink-0">
+                                <span class="text-xs leading-snug">
+                                    <strong class="text-studio-ink block">Chip NFC NTAG215 integrato</strong>
+                                    <span id="cfg-nfc-price-note" class="text-studio-muted">Sito, Google Maps, Menu o Wi-Fi</span>
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Link / Destinazione NFC (visibile se NFC attivo) -->
+                    <div id="cfg-nfc-dest-wrap" class="space-y-1.5">
+                        <label for="cfg-nfc-url" class="block font-mono text-[10px] uppercase text-studio-muted">Link o azione da programmare sul chip NFC (opzionale)</label>
+                        <input id="cfg-nfc-url" type="text" placeholder="Es. link recensioni Google, menu digitale, sito o @instagram..." class="w-full px-3.5 py-2.5 rounded-xl bg-studio-bg border border-studio-line font-mono text-xs text-studio-ink placeholder-studio-muted/60 focus:border-studio-orange focus:outline-none">
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- DESTRA: RIEPILOGO PREZZO & INVIO DIRETTO AL GESTIONALE (5 col) -->
+            <div id="invio-ordine" class="lg:col-span-5 lg:sticky lg:top-24 min-w-0">
+                <div class="rounded-2xl bg-studio-paper border border-studio-orange/50 overflow-hidden shadow-2xl">
+
+                    <!-- Header Prezzo -->
+                    <div class="p-6 bg-[#171A20] border-b border-studio-line space-y-2.5">
+                        <div class="flex items-center justify-between font-mono text-[11px] uppercase tracking-wider text-studio-muted">
+                            <span>Stima Configuratore</span>
+                            <span class="text-emerald-400 font-semibold">Anteprima 3D inclusa</span>
+                        </div>
+                        <div id="cfg-total-price" class="font-display text-4xl font-bold text-studio-ink tabular">€ 42,00</div>
+                        <div id="cfg-unit-price" class="font-mono text-xs text-studio-orange tabular">10 pezzi • € 4,20 / pezzo</div>
+
+                        <!-- Distinta rapida -->
+                        <div class="pt-3 border-t border-studio-line/80 space-y-1.5 text-xs">
+                            <div class="flex justify-between gap-2 text-studio-muted">
+                                <span id="cfg-line-item-lbl" class="truncate">10 × Portachiavi 3D</span>
+                                <span id="cfg-line-item-val" class="font-mono text-studio-ink tabular shrink-0">€ 42,00</span>
+                            </div>
+                            <div id="cfg-line-nfc-row" class="flex justify-between gap-2 text-studio-muted">
+                                <span>Chip NFC NTAG215</span>
+                                <span id="cfg-line-nfc-val" class="font-mono text-studio-ink tabular">Incluso</span>
+                            </div>
+                            <div id="cfg-line-disc-row" class="hidden flex justify-between gap-2 text-emerald-400">
+                                <span id="cfg-line-disc-lbl">Sconto quantità</span>
+                                <span id="cfg-line-disc-val" class="font-mono tabular">-€ 0,00</span>
+                            </div>
+                            <div class="flex justify-between gap-2 text-studio-muted">
+                                <span>Anteprima 3D Verificata</span>
+                                <span class="font-mono text-emerald-400">Gratuita (0 €)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Form Invio Ordine -->
+                    <form id="cfg-order-form" class="p-6 space-y-3.5 text-sm" novalidate>
+                        <div>
+                            <label for="cfg-client-name" class="block font-mono text-[10px] uppercase text-studio-muted mb-1">Nome e Cognome / Attività <span class="text-studio-orange">*</span></label>
+                            <input id="cfg-client-name" type="text" required autocomplete="name" placeholder="Es. Marco Rossi / Bar Centrale" class="w-full px-3.5 py-2.5 rounded-xl bg-studio-bg border border-studio-line text-studio-ink placeholder-studio-muted/60 focus:border-studio-orange focus:outline-none">
+                        </div>
+
+                        <div class="grid sm:grid-cols-2 gap-3">
+                            <div>
+                                <label for="cfg-client-phone" class="block font-mono text-[10px] uppercase text-studio-muted mb-1">WhatsApp / Tel <span class="text-studio-orange">*</span></label>
+                                <input id="cfg-client-phone" type="tel" required autocomplete="tel" placeholder="Es. 339 1234567" class="w-full px-3.5 py-2.5 rounded-xl bg-studio-bg border border-studio-line font-mono text-xs text-studio-ink placeholder-studio-muted/60 focus:border-studio-orange focus:outline-none">
+                            </div>
+                            <div>
+                                <label for="cfg-client-email" class="block font-mono text-[10px] uppercase text-studio-muted mb-1">Email <span class="text-studio-orange">*</span></label>
+                                <input id="cfg-client-email" type="email" required autocomplete="email" placeholder="nome@mail.it" class="w-full px-3.5 py-2.5 rounded-xl bg-studio-bg border border-studio-line font-mono text-xs text-studio-ink placeholder-studio-muted/60 focus:border-studio-orange focus:outline-none">
+                            </div>
+                        </div>
+
+                        <p id="cfg-form-error" class="hidden text-xs text-red-400 font-mono">
+                            Compila Nome, numero WhatsApp/Tel e una Email valida.
+                        </p>
+
+                        <div>
+                            <label for="cfg-client-notes" class="block font-mono text-[10px] uppercase text-studio-muted mb-1">Dettagli logo / Note extra</label>
+                            <textarea id="cfg-client-notes" rows="2" placeholder="Es. Vorrei inserire anche il nostro logo, vi mando l'immagine su WhatsApp..." class="w-full px-3.5 py-2.5 rounded-xl bg-studio-bg border border-studio-line text-xs sm:text-sm text-studio-ink placeholder-studio-muted/60 focus:border-studio-orange focus:outline-none resize-none"></textarea>
+                        </div>
+
+                        <div class="space-y-2.5 pt-1">
+                            <button id="cfg-submit-btn" type="submit" class="w-full py-3.5 px-4 rounded-xl bg-studio-orange hover:bg-[#ff8d29] text-black font-bold text-sm flex items-center justify-center gap-2 transition-colors shadow-lg shadow-studio-orange/15">
+                                <span id="cfg-submit-label">Invia Configurazione &amp; Richiedi Anteprima 3D →</span>
+                            </button>
+
+                            <div class="grid grid-cols-2 gap-2.5">
+                                <button id="cfg-wa-btn" type="button" class="py-2.5 px-3 rounded-xl bg-[#25D366]/15 hover:bg-[#25D366]/25 border border-[#25D366]/45 text-[#25D366] font-bold text-xs flex items-center justify-center gap-1.5 transition-colors">
+                                    <span>Invia WhatsApp</span>
+                                </button>
+                                <button id="cfg-copy-btn" type="button" class="py-2.5 px-3 rounded-xl bg-studio-bg hover:bg-studio-panel border border-studio-line text-studio-ink font-medium text-xs transition-colors">
+                                    Copia Riepilogo
+                                </button>
+                            </div>
+                        </div>
+
+                        <p class="text-[11px] text-studio-muted text-center leading-relaxed">
+                            Arriva subito in laboratorio: ricevi conferma e <strong class="text-studio-ink">Anteprima 3D Verificata</strong> prima della stampa.
+                        </p>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- =========================================================
+         FOOTER
+    ========================================================== -->
+    <footer class="bg-studio-bg border-t border-studio-line py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-studio-muted">
+            <div class="flex flex-wrap items-center justify-center sm:justify-start gap-x-3 gap-y-1">
+                <span class="font-display font-bold text-studio-ink tracking-wider">LORENZO RUSSO 3D LAB</span>
+                <span class="text-studio-line">|</span>
+                <span class="font-mono">Configuratore 3D Automatico</span>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-4 sm:gap-5 font-mono">
+                <a href="https://lorenzorusso3d.it/" class="hover:text-studio-orange transition-colors">Preventivatore STL</a>
+                <a href="https://lorenzorusso3d.it/aziende.html" class="hover:text-studio-orange transition-colors">Aziende B2B</a>
+                <a href="https://lorenzorusso3d.it/card.html" class="hover:text-studio-orange transition-colors">Pass Clienti -5%</a>
+                <span>© <span id="year-now"></span></span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =========================================================
+         MODALE CONFERMA ORDINE INVIATO
+    ========================================================== -->
+    <div id="cfg-success-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+        <div class="w-full max-w-md rounded-2xl bg-studio-paper border border-emerald-500/50 shadow-2xl overflow-hidden">
+            <div class="px-5 py-4 bg-emerald-500/15 border-b border-emerald-500/30 flex items-center justify-between gap-3">
+                <span class="font-mono text-xs uppercase tracking-wider text-emerald-300 font-bold">✓ Configurazione Inviata al Lab</span>
+                <button id="close-cfg-success-btn" type="button" aria-label="Chiudi" class="w-8 h-8 rounded-lg hover:bg-studio-panel text-studio-muted hover:text-studio-ink flex items-center justify-center">✕</button>
+            </div>
+            <div class="p-5 space-y-4">
+                <div class="p-4 rounded-xl bg-studio-bg border border-studio-line text-center space-y-1">
+                    <div class="font-mono text-[10px] uppercase text-studio-muted">Codice Configurazione</div>
+                    <div id="cfg-success-code" class="font-mono text-xl font-bold text-studio-orange tracking-wider">#CFG-0000</div>
+                    <div id="cfg-success-summary" class="font-mono text-[11px] text-emerald-400 pt-0.5"></div>
+                </div>
+                <p class="text-sm text-studio-muted leading-relaxed">
+                    Grazie <strong id="cfg-success-client" class="text-studio-ink"></strong>! La tua configurazione è già nel laboratorio di Lorenzo: ti invieremo l'<strong class="text-studio-orange">Anteprima 3D Verificata</strong> gratuita prima di avviare la stampa.
+                </p>
+                <a id="cfg-success-wa-btn" href="#" target="_blank" rel="noopener" class="w-full py-3.5 px-4 rounded-xl bg-[#25D366] hover:bg-[#20BD5A] text-black font-bold text-sm flex items-center justify-center gap-2 transition-colors">
+                    <span>Invia eventuale Logo su WhatsApp →</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICA -->
+    <div id="toast" class="fixed bottom-4 right-4 left-4 sm:left-auto z-50 translate-y-24 opacity-0 pointer-events-none transition-all duration-300 sm:max-w-sm rounded-xl bg-studio-panel border border-studio-orange px-4 py-3 shadow-2xl flex items-center gap-3">
+        <span class="w-2 h-2 rounded-full bg-studio-orange shrink-0"></span>
+        <span id="toast-message" class="text-sm text-studio-ink font-medium"></span>
+    </div>
+
+    <!-- =========================================================
+         LOGICA 3D (THREE.JS) + PREZZI + INVIO GESTIONALE FIREBASE
+    ========================================================== -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        const FIREBASE_CONFIG = {
+            apiKey: "AIzaSyCp-2X3mNWtN6FHsGhtbY1xpBOFA_gtwQQ",
+            authDomain: "lorenzorusso3d.firebaseapp.com",
+            projectId: "lorenzorusso3d",
+            storageBucket: "lorenzorusso3d.firebasestorage.app",
+            messagingSenderId: "1053430943063",
+            appId: "1:1053430943063:web:9649089e025b8a984a0212"
+        };
+        const appId = 'lorenzorusso3d';
+
+        let db = null;
+        const labContacts = {
+            whatsapp: '393393734653',
+            email: 'm.lorenzorusso@gmail.com'
+        };
+
+        const COLOR_CHOICES = [
+            { id: 'black', name: 'Nero Opaco', hex: '#232730' },
+            { id: 'orange', name: 'Arancione LR', hex: '#F07F19' },
+            { id: 'white', name: 'Bianco Ghiaccio', hex: '#F2F1EC' },
+            { id: 'grey', name: 'Grigio Grafite', hex: '#636B78' },
+            { id: 'blue', name: 'Blu Tecnico', hex: '#2563EB' },
+            { id: 'red', name: 'Rosso Segnale', hex: '#DC2626' },
+            { id: 'green', name: 'Verde Militare', hex: '#3F6212' }
+        ];
+
+        const MODELS_CONFIG = {
+            keychain: {
+                badge: 'Portachiavi 3D Personalizzato',
+                material: 'PLA+ / PETG Bicolore',
+                eta: '2–4 gg lav.',
+                supportsNfc: true,
+                nfcUnitPrice: 1.0,
+                variants: [
+                    { id: 'kc_std', label: 'Standard (~42 mm, anello incluso)', unitPrice: 4.5, gramsUnit: 12, dims: '~42 × 28 mm' },
+                    { id: 'kc_xl', label: 'Grande / Scudo (~56 mm)', unitPrice: 6.0, gramsUnit: 18, dims: '~56 × 36 mm' }
+                ],
+                discounts: [
+                    { minQty: 100, pct: 35 },
+                    { minQty: 50, pct: 28 },
+                    { minQty: 25, pct: 18 },
+                    { minQty: 10, pct: 10 }
+                ]
+            },
+            stand: {
+                badge: 'Stand da Banco NFC / QR',
+                material: 'PLA+ Bicolore + Base Stabile',
+                eta: '2–4 gg lav.',
+                supportsNfc: true,
+                nfcUnitPrice: 1.0,
+                variants: [
+                    { id: 'st_m', label: 'Compatto Cassa / Tavolo (~10 cm)', unitPrice: 29.0, gramsUnit: 85, dims: '~100 × 85 mm' },
+                    { id: 'st_l', label: 'Grande Bancone / Reception (~15 cm)', unitPrice: 39.0, gramsUnit: 135, dims: '~150 × 120 mm' }
+                ],
+                discounts: [
+                    { minQty: 10, pct: 22 },
+                    { minQty: 5, pct: 16 },
+                    { minQty: 3, pct: 9 }
+                ]
+            },
+            badge: {
+                badge: 'Targhetta 3D Bicolore',
+                material: 'PLA+ / PETG Rilievo 3D',
+                eta: '2–4 gg lav.',
+                supportsNfc: true,
+                nfcUnitPrice: 1.0,
+                variants: [
+                    { id: 'bd_s', label: 'Piccola / Setup / Cassetto (~9 cm)', unitPrice: 14.0, gramsUnit: 35, dims: '~90 × 35 mm' },
+                    { id: 'bd_l', label: 'Media / Porta / Parete (~16 cm)', unitPrice: 22.0, gramsUnit: 65, dims: '~160 × 55 mm' }
+                ],
+                discounts: [
+                    { minQty: 20, pct: 20 },
+                    { minQty: 10, pct: 12 },
+                    { minQty: 5, pct: 8 }
+                ]
+            },
+            lightbox: {
+                badge: 'Insegna Lightbox LED 3D',
+                material: 'PLA+ Diffusore + LED USB 5V',
+                eta: '3–5 gg lav.',
+                supportsNfc: false,
+                nfcUnitPrice: 0,
+                variants: [
+                    { id: 'lb_m', label: 'Bancone / Scrivania (~22 cm, LED USB)', unitPrice: 59.0, gramsUnit: 220, dims: '~220 × 110 mm' },
+                    { id: 'lb_xl', label: 'Vetrina / Parete XL (~35 cm, LED USB)', unitPrice: 99.0, gramsUnit: 420, dims: '~350 × 175 mm' }
+                ],
+                discounts: [
+                    { minQty: 5, pct: 12 },
+                    { minQty: 3, pct: 7 }
+                ]
+            }
+        };
+
+        const state = {
+            model: 'keychain',
+            variantIdx: 0,
+            text: 'LORENZO 3D',
+            baseColor: COLOR_CHOICES[0],
+            accentColor: COLOR_CHOICES[1],
+            qty: 10,
+            nfcEnabled: true,
+            nfcUrl: '',
+            autoRotate: true
+        };
+
+        /* ======================================================
+           VIEWER 3D THREE.JS (MODELLO DINAMICO + SCRITTA 3D)
+        ======================================================= */
+        let vpScene = null, vpCam = null, vpRend = null, vpGroup = null;
+        let isDragging = false, prevPtr = { x: 0, y: 0 }, pinchDist = null;
+        let camRotX = 0.48, camRotY = 0.55, camDist = 135;
+
+        function createTextPlateTexture(textStr, baseHex, accentHex, modeKey) {
+            const canvas = document.createElement('canvas');
+            canvas.width = 1024;
+            canvas.height = 512;
+            const ctx = canvas.getContext('2d');
+
+            ctx.fillStyle = baseHex;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // Cornice interna sottile
+            ctx.strokeStyle = accentHex;
+            ctx.globalAlpha = 0.45;
+            ctx.lineWidth = 10;
+            ctx.strokeRect(36, 36, canvas.width - 72, canvas.height - 72);
+            ctx.globalAlpha = 1;
+
+            // Badge / simbolo decorativo superiore
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            const cleanText = (textStr || 'LORENZO 3D').trim();
+
+            if (modeKey === 'stand') {
+                ctx.fillStyle = '#FBBF24';
+                ctx.font = '700 42px "Inter", sans-serif';
+                ctx.fillText('★ ★ ★ ★ ★', canvas.width / 2, 130);
+            } else if (modeKey === 'keychain') {
+                ctx.fillStyle = accentHex;
+                ctx.font = '700 30px "JetBrains Mono", monospace';
+                ctx.fillText(state.nfcEnabled ? 'NFC 3D LAB' : 'LR 3D LAB', canvas.width / 2 + 28, 125);
+            }
+
+            // Scritta principale centrata con adattamento automatico della dimensione
+            ctx.fillStyle = accentHex;
+            let fontSize = 112;
+            ctx.font = `700 ${fontSize}px "Space Grotesk", sans-serif`;
+            const maxTextW = canvas.width - 140;
+            while (ctx.measureText(cleanText).width > maxTextW && fontSize > 38) {
+                fontSize -= 4;
+                ctx.font = `700 ${fontSize}px "Space Grotesk", sans-serif`;
+            }
+            const yPos = (modeKey === 'stand' || modeKey === 'keychain') ? 275 : 256;
+            ctx.fillText(cleanText, canvas.width / 2, yPos);
+
+            if (modeKey === 'stand') {
+                ctx.fillStyle = '#F2F1EC';
+                ctx.globalAlpha = 0.85;
+                ctx.font = '600 32px "JetBrains Mono", monospace';
+                ctx.fillText(state.nfcEnabled ? 'AVVICINA O SCANSIONA' : 'SCANSIONA IL QR', canvas.width / 2, 395);
+                ctx.globalAlpha = 1;
+            }
+
+            const tex = new THREE.CanvasTexture(canvas);
+            tex.anisotropy = 4;
+            return tex;
+        }
+
+        function rebuild3DModel() {
+            if (!vpScene || typeof THREE === 'undefined') return;
+
+            if (vpGroup) {
+                vpScene.remove(vpGroup);
+                vpGroup.traverse((obj) => {
+                    if (obj.geometry) obj.geometry.dispose();
+                    if (obj.material) {
+                        if (obj.material.map) obj.material.map.dispose();
+                        obj.material.dispose();
+                    }
+                });
+            }
+
+            vpGroup = new THREE.Group();
+            const baseMat = new THREE.MeshStandardMaterial({
+                color: new THREE.Color(state.baseColor.hex),
+                roughness: 0.45,
+                metalness: 0.1
+            });
+            const accentMat = new THREE.MeshStandardMaterial({
+                color: new THREE.Color(state.accentColor.hex),
+                roughness: 0.35,
+                metalness: 0.15
+            });
+            const faceTex = createTextPlateTexture(state.text, state.baseColor.hex, state.accentColor.hex, state.model);
+            const faceMat = new THREE.MeshStandardMaterial({
+                map: faceTex,
+                roughness: 0.38,
+                metalness: 0.08
+            });
+
+            if (state.model === 'keychain') {
+                // Corpo portachiavi arrotondato
+                const bodyGeom = new THREE.BoxGeometry(72, 6, 44);
+                const bodyMesh = new THREE.Mesh(bodyGeom, [baseMat, baseMat, faceMat, baseMat, baseMat, baseMat]);
+                bodyMesh.position.set(6, 3, 0);
+                vpGroup.add(bodyMesh);
+
+                // Occhiello anello a sinistra
+                const tabGeom = new THREE.CylinderGeometry(13, 13, 6, 28);
+                const tabMesh = new THREE.Mesh(tabGeom, accentMat);
+                tabMesh.position.set(-34, 3, 0);
+                vpGroup.add(tabMesh);
+
+                const holeGeom = new THREE.CylinderGeometry(5.5, 5.5, 7, 24);
+                const holeMesh = new THREE.Mesh(holeGeom, new THREE.MeshStandardMaterial({ color: 0x111317 }));
+                holeMesh.position.set(-34, 3.2, 0);
+                vpGroup.add(holeMesh);
+
+                camDist = 115;
+            } else if (state.model === 'stand') {
+                // Base appoggio a cuneo
+                const baseGeom = new THREE.BoxGeometry(78, 8, 54);
+                const baseMesh = new THREE.Mesh(baseGeom, baseMat);
+                baseMesh.position.set(0, 4, 10);
+                vpGroup.add(baseMesh);
+
+                // Pannello verticale inclinato
+                const panelGeom = new THREE.BoxGeometry(74, 68, 7);
+                const panelMesh = new THREE.Mesh(panelGeom, [baseMat, baseMat, accentMat, baseMat, faceMat, baseMat]);
+                panelMesh.position.set(0, 36, -6);
+                panelMesh.rotation.x = -0.22;
+                vpGroup.add(panelMesh);
+
+                camDist = 140;
+            } else if (state.model === 'badge') {
+                // Targhetta pulita con bordo in rilievo
+                const plateGeom = new THREE.BoxGeometry(88, 6, 42);
+                const plateMesh = new THREE.Mesh(plateGeom, [baseMat, baseMat, faceMat, baseMat, baseMat, baseMat]);
+                plateMesh.position.set(0, 3, 0);
+                vpGroup.add(plateMesh);
+
+                const trimGeom = new THREE.BoxGeometry(92, 2.5, 46);
+                const trimMesh = new THREE.Mesh(trimGeom, accentMat);
+                trimMesh.position.set(0, 1.2, 0);
+                vpGroup.add(trimMesh);
+
+                camDist = 125;
+            } else {
+                // Lightbox LED 3D con retro profondo e diffusore frontale luminoso
+                const shellGeom = new THREE.BoxGeometry(96, 52, 22);
+                const shellMesh = new THREE.Mesh(shellGeom, baseMat);
+                shellMesh.position.set(0, 26, -2);
+                vpGroup.add(shellMesh);
+
+                const glowMat = new THREE.MeshStandardMaterial({
+                    map: faceTex,
+                    emissive: new THREE.Color(state.accentColor.hex),
+                    emissiveMap: faceTex,
+                    emissiveIntensity: 0.45,
+                    roughness: 0.25
+                });
+                const frontGeom = new THREE.BoxGeometry(92, 48, 3);
+                const frontMesh = new THREE.Mesh(frontGeom, glowMat);
+                frontMesh.position.set(0, 26, 9.5);
+                vpGroup.add(frontMesh);
+
+                camDist = 155;
+            }
+
+            vpScene.add(vpGroup);
+        }
+
+        function init3DViewport() {
+            const wrap = document.getElementById('cfg-3d-viewport');
+            if (!wrap || typeof THREE === 'undefined') return;
+            try {
+                vpScene = new THREE.Scene();
+                vpScene.background = new THREE.Color(0x111317);
+
+                const w = wrap.clientWidth || 500;
+                const h = wrap.clientHeight || 340;
+                vpCam = new THREE.PerspectiveCamera(42, w / h, 0.5, 1500);
+
+                vpRend = new THREE.WebGLRenderer({ antialias: true });
+                vpRend.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+                vpRend.setSize(w, h, false);
+                wrap.appendChild(vpRend.domElement);
+
+                vpScene.add(new THREE.AmbientLight(0xffffff, 0.65));
+                const key = new THREE.DirectionalLight(0xffffff, 0.85);
+                key.position.set(80, 130, 110);
+                vpScene.add(key);
+
+                const rim = new THREE.DirectionalLight(0xf07f19, 0.35);
+                rim.position.set(-90, 50, -80);
+                vpScene.add(rim);
+
+                vpScene.add(new THREE.GridHelper(180, 18, 0x3b4250, 0x22262e));
+                rebuild3DModel();
+
+                const dom = vpRend.domElement;
+                dom.addEventListener('mousedown', (e) => { isDragging = true; prevPtr = { x: e.clientX, y: e.clientY }; });
+                window.addEventListener('mouseup', () => { isDragging = false; });
+                window.addEventListener('mousemove', (e) => {
+                    if (!isDragging) return;
+                    camRotY -= (e.clientX - prevPtr.x) * 0.008;
+                    camRotX = Math.max(-0.15, Math.min(1.4, camRotX + (e.clientY - prevPtr.y) * 0.008));
+                    prevPtr = { x: e.clientX, y: e.clientY };
+                });
+                dom.addEventListener('wheel', (e) => {
+                    e.preventDefault();
+                    camDist = Math.max(45, Math.min(340, camDist * (1 + e.deltaY * 0.001)));
+                }, { passive: false });
+                dom.addEventListener('touchstart', (e) => {
+                    if (e.touches.length === 1) {
+                        isDragging = true;
+                        prevPtr = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+                    } else if (e.touches.length === 2) {
+                        isDragging = false;
+                        pinchDist = Math.hypot(
+                            e.touches[0].clientX - e.touches[1].clientX,
+                            e.touches[0].clientY - e.touches[1].clientY
+                        );
+                    }
+                }, { passive: true });
+                dom.addEventListener('touchmove', (e) => {
+                    if (e.touches.length === 1 && isDragging) {
+                        camRotY -= (e.touches[0].clientX - prevPtr.x) * 0.01;
+                        camRotX = Math.max(-0.15, Math.min(1.4, camRotX + (e.touches[0].clientY - prevPtr.y) * 0.01));
+                        prevPtr = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+                    } else if (e.touches.length === 2 && pinchDist) {
+                        const d = Math.hypot(
+                            e.touches[0].clientX - e.touches[1].clientX,
+                            e.touches[0].clientY - e.touches[1].clientY
+                        );
+                        camDist = Math.max(45, Math.min(340, camDist * (pinchDist / Math.max(d, 1))));
+                        pinchDist = d;
+                    }
+                }, { passive: true });
+                dom.addEventListener('touchend', () => { isDragging = false; pinchDist = null; });
+
+                const onResize = () => {
+                    if (!vpRend || !vpCam || !wrap) return;
+                    const nw = wrap.clientWidth;
+                    const nh = wrap.clientHeight;
+                    if (nw > 0 && nh > 0) {
+                        vpCam.aspect = nw / nh;
+                        vpCam.updateProjectionMatrix();
+                        vpRend.setSize(nw, nh, false);
+                    }
+                };
+                window.addEventListener('resize', onResize);
+                if (typeof ResizeObserver !== 'undefined') new ResizeObserver(onResize).observe(wrap);
+
+                const loop = () => {
+                    requestAnimationFrame(loop);
+                    if (!isDragging && state.autoRotate) {
+                        camRotY += 0.004;
+                    }
+                    const targetY = 18;
+                    vpCam.position.x = camDist * Math.sin(camRotY) * Math.cos(camRotX);
+                    vpCam.position.y = targetY + camDist * Math.sin(camRotX);
+                    vpCam.position.z = camDist * Math.cos(camRotY) * Math.cos(camRotX);
+                    vpCam.lookAt(0, targetY, 0);
+                    vpRend.render(vpScene, vpCam);
+                };
+                loop();
+            } catch (err) {
+                console.error('Errore init 3D configuratore:', err);
+            }
+        }
+
+        /* ======================================================
+           CALCOLO PREZZO & AGGIORNAMENTO UI
+        ======================================================= */
+        function formatEuro(v) {
+            return '€ ' + Number(v || 0).toFixed(2).replace('.', ',');
+        }
+
+        function escapeHtml(s) {
+            return String(s || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function computeConfigQuote() {
+            const mCfg = MODELS_CONFIG[state.model] || MODELS_CONFIG.keychain;
+            const variant = mCfg.variants[state.variantIdx] || mCfg.variants[0];
+            const qty = Math.max(1, Math.min(500, parseInt(state.qty, 10) || 1));
+            const nfcActive = mCfg.supportsNfc && state.nfcEnabled;
+
+            const baseSub = variant.unitPrice * qty;
+            const nfcSub = nfcActive ? (mCfg.nfcUnitPrice * qty) : 0;
+            const gross = baseSub + nfcSub;
+
+            let discPct = 0;
+            for (const d of (mCfg.discounts || [])) {
+                if (qty >= d.minQty) {
+                    discPct = d.pct;
+                    break;
+                }
+            }
+            const discAmt = Number((gross * (discPct / 100)).toFixed(2));
+            const total = Number(Math.max(5, gross - discAmt).toFixed(2));
+            const gramsTotal = Math.round((variant.gramsUnit || 20) * qty);
+
+            return { mCfg, variant, qty, nfcActive, baseSub, nfcSub, discPct, discAmt, total, gramsTotal };
+        }
+
+        function renderSwatches() {
+            const renderGroup = (containerId, activeId, onPick) => {
+                const el = document.getElementById(containerId);
+                if (!el) return;
+                el.innerHTML = '';
+                COLOR_CHOICES.forEach((c) => {
+                    const sel = c.id === activeId;
+                    const b = document.createElement('button');
+                    b.type = 'button';
+                    b.title = c.name;
+                    b.className = sel
+                        ? 'w-8 h-8 rounded-full border-2 border-studio-orange ring-2 ring-studio-orange/35 ring-offset-2 ring-offset-studio-paper transition-transform scale-105 shrink-0'
+                        : 'w-8 h-8 rounded-full border border-white/25 hover:border-studio-orange/80 transition-transform shrink-0';
+                    b.style.backgroundColor = c.hex;
+                    b.addEventListener('click', () => onPick(c));
+                    el.appendChild(b);
+                });
+            };
+
+            renderGroup('cfg-base-swatches', state.baseColor.id, (c) => {
+                state.baseColor = c;
+                document.getElementById('cfg-base-color-name').textContent = c.name;
+                renderSwatches();
+                rebuild3DModel();
+            });
+
+            renderGroup('cfg-accent-swatches', state.accentColor.id, (c) => {
+                state.accentColor = c;
+                document.getElementById('cfg-accent-color-name').textContent = c.name;
+                renderSwatches();
+                rebuild3DModel();
+            });
+        }
+
+        function syncModelSelectorUI() {
+            document.querySelectorAll('.model-btn').forEach((btn) => {
+                const act = btn.dataset.model === state.model;
+                btn.className = act
+                    ? 'model-btn p-3.5 rounded-xl border-2 border-studio-orange bg-studio-orange/10 text-left transition-colors'
+                    : 'model-btn p-3.5 rounded-xl border border-studio-line bg-studio-bg hover:border-studio-orange/60 text-left transition-colors';
+            });
+
+            const mCfg = MODELS_CONFIG[state.model] || MODELS_CONFIG.keychain;
+            const sel = document.getElementById('cfg-variant-select');
+            sel.innerHTML = '';
+            mCfg.variants.forEach((v, idx) => {
+                const opt = document.createElement('option');
+                opt.value = String(idx);
+                opt.textContent = `${v.label} — € ${v.unitPrice.toFixed(2).replace('.', ',')}/pz`;
+                sel.appendChild(opt);
+            });
+            state.variantIdx = Math.min(state.variantIdx, mCfg.variants.length - 1);
+            sel.value = String(state.variantIdx);
+
+            const nfcBox = document.getElementById('cfg-nfc-box');
+            const nfcDestWrap = document.getElementById('cfg-nfc-dest-wrap');
+            nfcBox.classList.toggle('hidden', !mCfg.supportsNfc);
+            nfcDestWrap.classList.toggle('hidden', !(mCfg.supportsNfc && state.nfcEnabled));
+            document.getElementById('cfg-nfc-price-note').textContent = mCfg.nfcUnitPrice > 0
+                ? `+€ ${mCfg.nfcUnitPrice.toFixed(2).replace('.', ',')} / pezzo • Sito, Maps, Menu`
+                : 'Incluso';
+        }
+
+        function updateUI() {
+            const { mCfg, variant, qty, nfcActive, baseSub, nfcSub, discPct, discAmt, total, gramsTotal } = computeConfigQuote();
+
+            document.getElementById('vp-model-badge').textContent = `${mCfg.badge} — "${state.text || 'Senza testo'}"`;
+            document.getElementById('vp-size-stat').textContent = variant.dims;
+            document.getElementById('vp-weight-stat').textContent = `~${gramsTotal} g`;
+            document.getElementById('vp-eta-stat').textContent = mCfg.eta;
+            document.getElementById('cfg-text-len').textContent = `${(state.text || '').length}/24`;
+
+            const discBadge = document.getElementById('cfg-qty-discount');
+            if (discPct > 0) {
+                discBadge.textContent = `-${discPct}% quantità`;
+                discBadge.classList.remove('hidden');
+            } else {
+                discBadge.classList.add('hidden');
+            }
+
+            document.getElementById('cfg-nfc-dest-wrap').classList.toggle('hidden', !(mCfg.supportsNfc && state.nfcEnabled));
+
+            document.getElementById('cfg-total-price').textContent = formatEuro(total);
+            document.getElementById('cfg-unit-price').textContent = `${qty} ${qty === 1 ? 'pezzo' : 'pezzi'} • ~${formatEuro(total / qty)} / pz`;
+
+            document.getElementById('cfg-line-item-lbl').textContent = `${qty} × ${mCfg.badge}`;
+            document.getElementById('cfg-line-item-val').textContent = formatEuro(baseSub);
+
+            const nfcRow = document.getElementById('cfg-line-nfc-row');
+            if (nfcActive) {
+                nfcRow.classList.remove('hidden');
+                document.getElementById('cfg-line-nfc-val').textContent = `+${formatEuro(nfcSub)}`;
+            } else {
+                nfcRow.classList.add('hidden');
+            }
+
+            const discRow = document.getElementById('cfg-line-disc-row');
+            if (discPct > 0 && discAmt > 0) {
+                discRow.classList.remove('hidden');
+                document.getElementById('cfg-line-disc-lbl').textContent = `Sconto quantità (-${discPct}%)`;
+                document.getElementById('cfg-line-disc-val').textContent = `-${formatEuro(discAmt)}`;
+            } else {
+                discRow.classList.add('hidden');
+            }
+        }
+
+        function buildSummaryMessage(code) {
+            const { mCfg, variant, qty, nfcActive, total } = computeConfigQuote();
+            const clientName = document.getElementById('cfg-client-name').value.trim();
+            const notes = document.getElementById('cfg-client-notes').value.trim();
+            const nfcUrl = document.getElementById('cfg-nfc-url').value.trim();
+
+            return [
+                `Ciao Lorenzo! Ti scrivo dal Configuratore 3D (lorenzorusso3d.it/configuratore):`,
+                code ? `• Codice: #${code}` : null,
+                clientName ? `• Cliente/Attività: ${clientName}` : null,
+                `• Modello: ${mCfg.badge} (${variant.label})`,
+                `• Scritta: "${state.text || '—'}"`,
+                `• Colori: Base ${state.baseColor.name} + Scritta/Rilievo ${state.accentColor.name}`,
+                `• Quantità: ${qty} pz • Stima: ${formatEuro(total)}`,
+                `• Anteprima 3D Verificata: SÌ (gratuita prima della stampa)`,
+                mCfg.supportsNfc ? `• Chip NFC: ${nfcActive ? 'SÌ' : 'No'}${nfcActive && nfcUrl ? ` (${nfcUrl})` : ''}` : null,
+                notes ? `• Note: ${notes}` : null
+            ].filter(Boolean).join('\n');
+        }
+
+        let toastTimer = null;
+        function showToast(msg) {
+            const el = document.getElementById('toast');
+            const txt = document.getElementById('toast-message');
+            if (!el || !txt) return;
+            txt.textContent = msg;
+            el.classList.remove('translate-y-24', 'opacity-0', 'pointer-events-none');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                el.classList.add('translate-y-24', 'opacity-0', 'pointer-events-none');
+            }, 3400);
+        }
+
+        function copyTextSafe(text, msg) {
+            try {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.style.position = 'fixed';
+                ta.style.left = '-9999px';
+                document.body.appendChild(ta);
+                ta.focus();
+                ta.select();
+                document.execCommand('copy');
+                document.body.removeChild(ta);
+                showToast(msg);
+            } catch (_) {
+                showToast('Impossibile copiare automaticamente.');
+            }
+        }
+
+        async function submitConfigOrder(e) {
+            e.preventDefault();
+            const clientName = document.getElementById('cfg-client-name').value.trim();
+            const phone = document.getElementById('cfg-client-phone').value.trim();
+            const email = document.getElementById('cfg-client-email').value.trim();
+            const notes = document.getElementById('cfg-client-notes').value.trim();
+            const nfcUrl = document.getElementById('cfg-nfc-url').value.trim();
+            const errEl = document.getElementById('cfg-form-error');
+
+            const phoneOk = phone.replace(/[^\d]/g, '').length >= 8;
+            const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+            if (clientName.length < 3 || !phoneOk || !emailOk) {
+                errEl.classList.remove('hidden');
+                showToast('Compila Nome, WhatsApp/Tel e una Email valida.');
+                return;
+            }
+            errEl.classList.add('hidden');
+
+            const btn = document.getElementById('cfg-submit-btn');
+            const label = document.getElementById('cfg-submit-label');
+            const origLabel = label.textContent;
+            btn.disabled = true;
+            label.textContent = 'Invio al laboratorio...';
+
+            try {
+                const { mCfg, variant, qty, nfcActive, total, gramsTotal } = computeConfigQuote();
+                const now = new Date();
+                const rnd = Math.floor(1000 + Math.random() * 9000);
+                const orderCode = `CFG-${String(now.getFullYear()).slice(-2)}${String(now.getMonth() + 1).padStart(2, '0')}-${rnd}`;
+                const orderId = `ord-cfg-${Date.now()}-${rnd}`;
+                const estMatCost = Number(((gramsTotal / 1000) * 24 + (nfcActive ? qty * 0.30 : 0)).toFixed(2));
+
+                const fullNotes = [
+                    `[Configuratore 3D] ${mCfg.badge} (${variant.label}) • Scritta: "${state.text || '—'}"`,
+                    `Colori: ${state.baseColor.name} / ${state.accentColor.name}`,
+                    mCfg.supportsNfc ? `NFC: ${nfcActive ? `SÌ${nfcUrl ? ` (${nfcUrl})` : ''}` : 'No'}` : null,
+                    'Richiesta Anteprima 3D Verificata gratuita',
+                    notes ? `Note: ${notes}` : null
+                ].filter(Boolean).join(' | ');
+
+                if (db) {
+                    await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'orders', orderId), {
+                        orderCode,
+                        createdAt: Date.now(),
+                        updatedAt: Date.now(),
+                        source: 'configuratore',
+                        status: 'new',
+                        clientName,
+                        clientPhone: phone,
+                        clientEmail: email,
+                        clientNotes: fullNotes,
+                        mode: 'configuratore',
+                        sizePreset: variant.label,
+                        materialKey: 'pla',
+                        materialName: mCfg.material,
+                        colorName: `${state.baseColor.name} + ${state.accentColor.name}`,
+                        colorHex: state.accentColor.hex,
+                        isCustomColor: false,
+                        layer: '0.20mm Config 3D',
+                        infill: 25,
+                        qty,
+                        urgency: 'standard',
+                        hasPass: false,
+                        estTotalGrams: gramsTotal,
+                        estPriceMin: total,
+                        estPriceMax: total,
+                        finalPrice: total,
+                        estMaterialCost: estMatCost,
+                        spoolDeducted: false,
+                        passSynced: false,
+                        passStampAwarded: false,
+                        stlAttachment: { hasFile: false }
+                    });
+                }
+
+                // Notifica Email automatica via FormSubmit
+                try {
+                    fetch(`https://formsubmit.co/ajax/${encodeURIComponent(labContacts.email)}`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                        body: JSON.stringify({
+                            _subject: `Nuova Configurazione 3D #${orderCode} — ${clientName}`,
+                            _replyto: email,
+                            _template: 'table',
+                            _captcha: 'false',
+                            _autoresponse: `Ciao ${clientName}! Abbiamo ricevuto la tua configurazione 3D #${orderCode} (${mCfg.badge}, scritta "${state.text}", ${qty} pz, stima ${formatEuro(total)}). Ti invieremo l'Anteprima 3D Verificata gratuita prima di avviare la stampa!`,
+                            Codice: orderCode,
+                            Cliente: clientName,
+                            WhatsApp: phone,
+                            Email: email,
+                            Modello: `${mCfg.badge} — ${variant.label}`,
+                            Scritta: state.text || '—',
+                            Colori: `${state.baseColor.name} + ${state.accentColor.name}`,
+                            Quantita: qty,
+                            Chip_NFC: mCfg.supportsNfc ? (nfcActive ? `SÌ (${nfcUrl || 'link da definire'})` : 'No') : '—',
+                            Stima: formatEuro(total),
+                            Note: notes || '—',
+                            Apri_Gestionale: 'https://lorenzorusso3d.it/gestionale.html'
+                        })
+                    }).catch(() => {});
+                } catch (_) {}
+
+                document.getElementById('cfg-success-code').textContent = `#${orderCode}`;
+                document.getElementById('cfg-success-summary').textContent = `${mCfg.badge} • ${qty} pz • ${formatEuro(total)}`;
+                document.getElementById('cfg-success-client').textContent = clientName;
+
+                const waDigits = String(labContacts.whatsapp || '393393734653').replace(/[^\d]/g, '');
+                const waText = encodeURIComponent(buildSummaryMessage(orderCode) + '\n\nTi invio qui eventuali loghi per l\'Anteprima 3D Verificata!');
+                document.getElementById('cfg-success-wa-btn').href = `https://wa.me/${waDigits}?text=${waText}`;
+
+                const modal = document.getElementById('cfg-success-modal');
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                showToast(`Configurazione #${orderCode} inviata al laboratorio!`);
+            } catch (err) {
+                console.error('Errore invio configuratore:', err);
+                showToast('Errore invio cloud: puoi inviare subito su WhatsApp.');
+            } finally {
+                btn.disabled = false;
+                label.textContent = origLabel;
+            }
+        }
+
+        function initFirebase() {
+            try {
+                const app = initializeApp(FIREBASE_CONFIG);
+                db = getFirestore(app);
+                onSnapshot(doc(db, 'artifacts', appId, 'public', 'data', 'lab_settings', 'main'), (snap) => {
+                    if (!snap.exists()) return;
+                    const d = snap.data();
+                    if (d.whatsapp) labContacts.whatsapp = d.whatsapp;
+                    if (d.email) labContacts.email = d.email;
+                }, () => {});
+            } catch (err) {
+                console.error('Errore init Firebase configuratore:', err);
+            }
+        }
+
+        function startApp() {
+            const yr = document.getElementById('year-now');
+            if (yr) yr.textContent = String(new Date().getFullYear());
+
+            initFirebase();
+            syncModelSelectorUI();
+            renderSwatches();
+            updateUI();
+            init3DViewport();
+
+            // Menu Mobile
+            const mobBtn = document.getElementById('mobile-menu-btn');
+            const mobNav = document.getElementById('mobile-nav');
+            const icOpen = document.getElementById('menu-icon-open');
+            const icClose = document.getElementById('menu-icon-close');
+            const closeMob = () => {
+                mobNav?.classList.add('hidden');
+                icOpen?.classList.remove('hidden');
+                icClose?.classList.add('hidden');
+                mobBtn?.setAttribute('aria-expanded', 'false');
+            };
+            mobBtn?.addEventListener('click', () => {
+                const open = !mobNav.classList.contains('hidden');
+                if (open) closeMob();
+                else {
+                    mobNav.classList.remove('hidden');
+                    icOpen?.classList.add('hidden');
+                    icClose?.classList.remove('hidden');
+                    mobBtn.setAttribute('aria-expanded', 'true');
+                }
+            });
+            document.querySelectorAll('.mobile-nav-link').forEach((a) => a.addEventListener('click', closeMob));
+
+            // Selezione Modello
+            document.querySelectorAll('.model-btn').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    state.model = btn.dataset.model;
+                    state.variantIdx = 0;
+                    if (state.model === 'keychain') state.qty = 10;
+                    else if (state.model === 'stand') state.qty = 2;
+                    else state.qty = 1;
+                    document.getElementById('cfg-qty-input').value = String(state.qty);
+                    syncModelSelectorUI();
+                    updateUI();
+                    rebuild3DModel();
+                });
+            });
+
+            document.getElementById('cfg-variant-select').addEventListener('change', (e) => {
+                state.variantIdx = parseInt(e.target.value, 10) || 0;
+                updateUI();
+            });
+
+            document.getElementById('cfg-text-input').addEventListener('input', (e) => {
+                state.text = e.target.value;
+                updateUI();
+                rebuild3DModel();
+            });
+
+            // Quantità
+            const qtyInput = document.getElementById('cfg-qty-input');
+            const setQty = (v) => {
+                const c = Math.max(1, Math.min(500, parseInt(v, 10) || 1));
+                state.qty = c;
+                qtyInput.value = String(c);
+                updateUI();
+            };
+            document.getElementById('cfg-qty-minus').addEventListener('click', () => setQty(state.qty - 1));
+            document.getElementById('cfg-qty-plus').addEventListener('click', () => setQty(state.qty + 1));
+            qtyInput.addEventListener('change', (e) => setQty(e.target.value));
+            qtyInput.addEventListener('input', (e) => {
+                const n = parseInt(e.target.value, 10);
+                if (Number.isFinite(n) && n >= 1 && n <= 500) {
+                    state.qty = n;
+                    updateUI();
+                }
+            });
+
+            // NFC
+            document.getElementById('cfg-nfc-chk').addEventListener('change', (e) => {
+                state.nfcEnabled = Boolean(e.target.checked);
+                updateUI();
+                rebuild3DModel();
+            });
+            document.getElementById('cfg-nfc-url').addEventListener('input', (e) => {
+                state.nfcUrl = e.target.value;
+            });
+
+            // Controlli Viewport 3D
+            const rotBtn = document.getElementById('vp-autorotate-btn');
+            rotBtn.addEventListener('click', () => {
+                state.autoRotate = !state.autoRotate;
+                rotBtn.textContent = state.autoRotate ? 'Auto-Ruota: ON' : 'Auto-Ruota: OFF';
+                rotBtn.className = state.autoRotate
+                    ? 'px-2.5 py-1.5 rounded-md bg-studio-orange/15 border border-studio-orange/50 font-mono text-[10px] text-studio-orange font-semibold transition-colors'
+                    : 'px-2.5 py-1.5 rounded-md bg-studio-paper border border-studio-line font-mono text-[10px] text-studio-muted transition-colors';
+            });
+            document.getElementById('vp-reset-btn').addEventListener('click', () => {
+                camRotX = 0.48;
+                camRotY = 0.55;
+            });
+
+            // Invio, WhatsApp, Copia
+            ['cfg-client-name', 'cfg-client-phone', 'cfg-client-email'].forEach((id) => {
+                document.getElementById(id)?.addEventListener('input', () => {
+                    document.getElementById('cfg-form-error').classList.add('hidden');
+                });
+            });
+
+            document.getElementById('cfg-order-form').addEventListener('submit', submitConfigOrder);
+
+            document.getElementById('cfg-wa-btn').addEventListener('click', () => {
+                const waDigits = String(labContacts.whatsapp || '393393734653').replace(/[^\d]/g, '');
+                window.open(`https://wa.me/${waDigits}?text=${encodeURIComponent(buildSummaryMessage(''))}`, '_blank', 'noopener');
+            });
+
+            document.getElementById('cfg-copy-btn').addEventListener('click', () => {
+                copyTextSafe(buildSummaryMessage(''), 'Riepilogo configurazione 3D copiato!');
+            });
+
+            // Chiusura modale conferma
+            const closeModal = () => {
+                const m = document.getElementById('cfg-success-modal');
+                m.classList.add('hidden');
+                m.classList.remove('flex');
+            };
+            document.getElementById('close-cfg-success-btn').addEventListener('click', closeModal);
+            document.getElementById('cfg-success-modal').addEventListener('click', (e) => {
+                if (e.target.id === 'cfg-success-modal') closeModal();
+            });
+            window.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') closeModal();
+            });
+        }
+
+        if (document.readyState === 'complete') {
+            startApp();
+        } else {
+            window.addEventListener('load', startApp);
+        }
+    </script>
+</body>
+</html>
