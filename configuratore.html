@@ -219,13 +219,34 @@
                             <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
                             <span id="vp-model-badge" class="font-mono text-studio-ink font-semibold truncate">Portachiavi 3D + NFC</span>
                         </div>
-                        <div class="flex items-center gap-1.5">
+                        <div class="flex flex-wrap items-center gap-1.5">
+                            <button id="vp-wireframe-btn" type="button" class="px-2.5 py-1.5 rounded-md bg-studio-paper hover:bg-studio-panel border border-studio-line font-mono text-[10px] text-studio-muted hover:text-studio-orange transition-colors">
+                                Wireframe CAD
+                            </button>
                             <button id="vp-autorotate-btn" type="button" class="px-2.5 py-1.5 rounded-md bg-studio-orange/15 border border-studio-orange/50 font-mono text-[10px] text-studio-orange font-semibold transition-colors">
                                 Auto-Ruota: ON
                             </button>
                             <button id="vp-reset-btn" type="button" class="px-2.5 py-1.5 rounded-md bg-studio-paper hover:bg-studio-panel border border-studio-line font-mono text-[10px] text-studio-muted hover:text-studio-ink transition-colors">
-                                Centra Vista
+                                Centra
                             </button>
+                            <button id="vp-export-stl-btn" type="button" title="Scarica file .STL pronto per lo slicer" class="px-2.5 py-1.5 rounded-md bg-studio-orange hover:bg-[#ff8d29] text-black font-mono text-[10px] font-bold transition-colors">
+                                ↓ .STL Slicer
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Contenitore WebGL Three.js -->
+                    <div id="cfg-3d-viewport" class="w-full h-72 sm:h-96 relative bg-[#111317]">
+                        <div class="pointer-events-none absolute top-3 left-3 px-2.5 py-1 rounded bg-black/65 border border-studio-line/70 font-mono text-[10px] text-studio-orange">
+                            Bozza 3D interattiva • Verifica Lab inclusa
+                        </div>
+                        <div class="pointer-events-none absolute bottom-3 left-3 px-2.5 py-1 rounded bg-black/65 font-mono text-[10px] text-studio-muted">
+                            1 dito / mouse: ruota • scroll / pinch: zoom
+                        </div>
+                        <div id="vp-fallback-msg" class="hidden absolute inset-0 flex items-center justify-center p-6 text-center bg-[#111317]/95">
+                            <p class="font-mono text-xs text-studio-muted max-w-xs">
+                                Anteprima WebGL non supportata su questo browser: puoi comunque configurare colori, testo e inviare l'ordine con Anteprima 3D Verificata gratuita.
+                            </p>
                         </div>
                     </div>
 
@@ -496,7 +517,7 @@
     </div>
 
     <!-- =========================================================
-         LOGICA 3D (THREE.JS) + PREZZI + INVIO GESTIONALE FIREBASE
+         LOGICA 3D (THREE.JS) + EXPORT STL + INVIO GESTIONALE FIREBASE
     ========================================================== -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
@@ -535,6 +556,7 @@
                 eta: '2–4 gg lav.',
                 supportsNfc: true,
                 nfcUnitPrice: 1.0,
+                camDefaults: { rotX: 0.72, rotY: 0.32, dist: 118, targetY: 4 },
                 variants: [
                     { id: 'kc_std', label: 'Standard (~42 mm, anello incluso)', unitPrice: 4.5, gramsUnit: 12, dims: '~42 × 28 mm' },
                     { id: 'kc_xl', label: 'Grande / Scudo (~56 mm)', unitPrice: 6.0, gramsUnit: 18, dims: '~56 × 36 mm' }
@@ -552,6 +574,7 @@
                 eta: '2–4 gg lav.',
                 supportsNfc: true,
                 nfcUnitPrice: 1.0,
+                camDefaults: { rotX: 0.30, rotY: 0.38, dist: 148, targetY: 34 },
                 variants: [
                     { id: 'st_m', label: 'Compatto Cassa / Tavolo (~10 cm)', unitPrice: 29.0, gramsUnit: 85, dims: '~100 × 85 mm' },
                     { id: 'st_l', label: 'Grande Bancone / Reception (~15 cm)', unitPrice: 39.0, gramsUnit: 135, dims: '~150 × 120 mm' }
@@ -568,6 +591,7 @@
                 eta: '2–4 gg lav.',
                 supportsNfc: true,
                 nfcUnitPrice: 1.0,
+                camDefaults: { rotX: 0.74, rotY: 0.24, dist: 128, targetY: 4 },
                 variants: [
                     { id: 'bd_s', label: 'Piccola / Setup / Cassetto (~9 cm)', unitPrice: 14.0, gramsUnit: 35, dims: '~90 × 35 mm' },
                     { id: 'bd_l', label: 'Media / Porta / Parete (~16 cm)', unitPrice: 22.0, gramsUnit: 65, dims: '~160 × 55 mm' }
@@ -584,6 +608,7 @@
                 eta: '3–5 gg lav.',
                 supportsNfc: false,
                 nfcUnitPrice: 0,
+                camDefaults: { rotX: 0.24, rotY: 0.34, dist: 158, targetY: 28 },
                 variants: [
                     { id: 'lb_m', label: 'Bancone / Scrivania (~22 cm, LED USB)', unitPrice: 59.0, gramsUnit: 220, dims: '~220 × 110 mm' },
                     { id: 'lb_xl', label: 'Vetrina / Parete XL (~35 cm, LED USB)', unitPrice: 99.0, gramsUnit: 420, dims: '~350 × 175 mm' }
@@ -604,179 +629,556 @@
             qty: 10,
             nfcEnabled: true,
             nfcUrl: '',
-            autoRotate: true
+            autoRotate: true,
+            wireframe: false
         };
 
         /* ======================================================
-           VIEWER 3D THREE.JS (MODELLO DINAMICO + SCRITTA 3D)
+           VIEWER 3D THREE.JS — GEOMETRIE SMUSSATE + FIX MATERIALI
         ======================================================= */
         let vpScene = null, vpCam = null, vpRend = null, vpGroup = null;
         let isDragging = false, prevPtr = { x: 0, y: 0 }, pinchDist = null;
-        let camRotX = 0.48, camRotY = 0.55, camDist = 135;
+        let camRotX = 0.72, camRotY = 0.32, camDist = 118, camTargetY = 4;
+
+        /* Helper rettangolo arrotondato 2D per estrusioni 3D pulite */
+        function createRoundedRectShape(w, h, r) {
+            const hw = w / 2;
+            const hh = h / 2;
+            const rad = Math.min(r, hw, hh);
+            const s = new THREE.Shape();
+            s.moveTo(-hw + rad, -hh);
+            s.lineTo(hw - rad, -hh);
+            s.quadraticCurveTo(hw, -hh, hw, -hh + rad);
+            s.lineTo(hw, hh - rad);
+            s.quadraticCurveTo(hw, hh, hw - rad, hh);
+            s.lineTo(-hw + rad, hh);
+            s.quadraticCurveTo(-hw, hh, -hw, hh - rad);
+            s.lineTo(-hw, -hh + rad);
+            s.quadraticCurveTo(-hw, -hh, -hw + rad, -hh);
+            return s;
+        }
+
+        /* Pulizia sicura di geometrie, texture e materiali (singoli o array) senza errori */
+        function disposeGroupSafely(group) {
+            if (!group) return;
+            const disposedGeoms = new Set();
+            const disposedMats = new Set();
+
+            const disposeMaterial = (mat) => {
+                if (!mat || disposedMats.has(mat)) return;
+                disposedMats.add(mat);
+                if (mat.map && typeof mat.map.dispose === 'function') mat.map.dispose();
+                if (mat.emissiveMap && typeof mat.emissiveMap.dispose === 'function') mat.emissiveMap.dispose();
+                if (typeof mat.dispose === 'function') mat.dispose();
+            };
+
+            group.traverse((obj) => {
+                if (obj.geometry && !disposedGeoms.has(obj.geometry)) {
+                    disposedGeoms.add(obj.geometry);
+                    if (typeof obj.geometry.dispose === 'function') {
+                        obj.geometry.dispose();
+                    }
+                }
+                if (obj.material) {
+                    if (Array.isArray(obj.material)) {
+                        obj.material.forEach(disposeMaterial);
+                    } else {
+                        disposeMaterial(obj.material);
+                    }
+                }
+            });
+        }
+
+        function applyCameraDefaultsForModel(modelKey) {
+            const cfg = MODELS_CONFIG[modelKey] || MODELS_CONFIG.keychain;
+            const d = cfg.camDefaults || { rotX: 0.48, rotY: 0.4, dist: 135, targetY: 16 };
+            camRotX = d.rotX;
+            camRotY = d.rotY;
+            camDist = d.dist;
+            camTargetY = d.targetY;
+        }
 
         function createTextPlateTexture(textStr, baseHex, accentHex, modeKey) {
             const canvas = document.createElement('canvas');
             canvas.width = 1024;
-            canvas.height = 512;
+            canvas.height = modeKey === 'stand' ? 1024 : 512;
             const ctx = canvas.getContext('2d');
 
             ctx.fillStyle = baseHex;
             ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-            // Cornice interna sottile
+            // Cornice interna bicolore
             ctx.strokeStyle = accentHex;
-            ctx.globalAlpha = 0.45;
-            ctx.lineWidth = 10;
-            ctx.strokeRect(36, 36, canvas.width - 72, canvas.height - 72);
-            ctx.globalAlpha = 1;
+            ctx.lineWidth = 14;
+            ctx.strokeRect(28, 28, canvas.width - 56, canvas.height - 56);
 
-            // Badge / simbolo decorativo superiore
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
-            const cleanText = (textStr || 'LORENZO 3D').trim();
+            const cleanText = (textStr || 'LORENZO 3D').trim().toUpperCase();
 
             if (modeKey === 'stand') {
-                ctx.fillStyle = '#FBBF24';
-                ctx.font = '700 42px "Inter", sans-serif';
-                ctx.fillText('★ ★ ★ ★ ★', canvas.width / 2, 130);
-            } else if (modeKey === 'keychain') {
+                // Intestazione nome attività
                 ctx.fillStyle = accentHex;
-                ctx.font = '700 30px "JetBrains Mono", monospace';
-                ctx.fillText(state.nfcEnabled ? 'NFC 3D LAB' : 'LR 3D LAB', canvas.width / 2 + 28, 125);
-            }
+                let fs = 88;
+                ctx.font = `700 ${fs}px "Space Grotesk", sans-serif`;
+                while (ctx.measureText(cleanText).width > canvas.width - 140 && fs > 34) {
+                    fs -= 4;
+                    ctx.font = `700 ${fs}px "Space Grotesk", sans-serif`;
+                }
+                ctx.fillText(cleanText, canvas.width / 2, 165);
 
-            // Scritta principale centrata con adattamento automatico della dimensione
-            ctx.fillStyle = accentHex;
-            let fontSize = 112;
-            ctx.font = `700 ${fontSize}px "Space Grotesk", sans-serif`;
-            const maxTextW = canvas.width - 140;
-            while (ctx.measureText(cleanText).width > maxTextW && fontSize > 38) {
-                fontSize -= 4;
-                ctx.font = `700 ${fontSize}px "Space Grotesk", sans-serif`;
-            }
-            const yPos = (modeKey === 'stand' || modeKey === 'keychain') ? 275 : 256;
-            ctx.fillText(cleanText, canvas.width / 2, yPos);
+                // 5 stelle recensioni
+                ctx.fillStyle = '#FBBF24';
+                ctx.font = '700 64px "Inter", sans-serif';
+                ctx.fillText('★ ★ ★ ★ ★', canvas.width / 2, 278);
 
-            if (modeKey === 'stand') {
+                // Box QR stilizzato ad alto contrasto
+                const qrSize = 360;
+                const qx = (canvas.width - qrSize) / 2;
+                const qy = 355;
                 ctx.fillStyle = '#F2F1EC';
-                ctx.globalAlpha = 0.85;
-                ctx.font = '600 32px "JetBrains Mono", monospace';
-                ctx.fillText(state.nfcEnabled ? 'AVVICINA O SCANSIONA' : 'SCANSIONA IL QR', canvas.width / 2, 395);
+                ctx.fillRect(qx, qy, qrSize, qrSize);
+
+                // Pattern QR pulito per anteprima visiva
+                ctx.fillStyle = '#14161A';
+                const drawFinder = (fx, fy) => {
+                    ctx.fillRect(fx, fy, 84, 84);
+                    ctx.fillStyle = '#F2F1EC';
+                    ctx.fillRect(fx + 14, fy + 14, 56, 56);
+                    ctx.fillStyle = '#14161A';
+                    ctx.fillRect(fx + 26, fy + 26, 32, 32);
+                };
+                drawFinder(qx + 26, qy + 26);
+                drawFinder(qx + qrSize - 110, qy + 26);
+                drawFinder(qx + 26, qy + qrSize - 110);
+
+                // Moduli centrali stilizzati
+                const blocks = [
+                    [135, 45], [175, 45], [215, 75], [135, 115], [175, 145], [225, 145],
+                    [275, 145], [45, 145], [85, 175], [145, 185], [195, 185], [255, 195],
+                    [295, 195], [145, 235], [185, 255], [235, 245], [285, 255], [155, 295],
+                    [205, 295], [265, 295], [295, 295]
+                ];
+                blocks.forEach(([bx, by]) => ctx.fillRect(qx + bx, qy + by, 26, 26));
+
+                // Call to action inferiore
+                ctx.fillStyle = accentHex;
+                ctx.font = '700 42px "JetBrains Mono", monospace';
+                ctx.fillText(state.nfcEnabled ? 'AVVICINA NFC O SCANSIONA' : 'INQUADRA IL QR CODE', canvas.width / 2, 815);
+
+                ctx.fillStyle = '#F2F1EC';
+                ctx.globalAlpha = 0.72;
+                ctx.font = '500 28px "Inter", sans-serif';
+                ctx.fillText('Lascia la tua recensione in 3 sec', canvas.width / 2, 882);
                 ctx.globalAlpha = 1;
+            } else {
+                // Badge superiore su Portachiavi
+                if (modeKey === 'keychain') {
+                    ctx.fillStyle = accentHex;
+                    ctx.globalAlpha = 0.85;
+                    ctx.font = '700 32px "JetBrains Mono", monospace';
+                    ctx.fillText(state.nfcEnabled ? '● NFC INTEGRATO ●' : '3D LAB CUSTOM', canvas.width / 2, 128);
+                    ctx.globalAlpha = 1;
+                }
+
+                // Scritta principale centrata con auto-scaling
+                ctx.fillStyle = accentHex;
+                let fontSize = modeKey === 'lightbox' ? 124 : 108;
+                ctx.font = `700 ${fontSize}px "Space Grotesk", sans-serif`;
+                const maxTextW = canvas.width - 130;
+                while (ctx.measureText(cleanText).width > maxTextW && fontSize > 34) {
+                    fontSize -= 4;
+                    ctx.font = `700 ${fontSize}px "Space Grotesk", sans-serif`;
+                }
+                const yCenter = modeKey === 'keychain' ? 286 : 256;
+                ctx.fillText(cleanText, canvas.width / 2, yCenter);
+
+                if (modeKey === 'lightbox') {
+                    ctx.strokeStyle = accentHex;
+                    ctx.globalAlpha = 0.35;
+                    ctx.lineWidth = 6;
+                    ctx.strokeRect(52, 52, canvas.width - 104, canvas.height - 104);
+                    ctx.globalAlpha = 1;
+                }
             }
 
             const tex = new THREE.CanvasTexture(canvas);
             tex.anisotropy = 4;
+            tex.needsUpdate = true;
             return tex;
         }
 
-        function rebuild3DModel() {
+        function rebuild3DModel(resetCamera = false) {
             if (!vpScene || typeof THREE === 'undefined') return;
+            try {
+                if (vpGroup) {
+                    vpScene.remove(vpGroup);
+                    disposeGroupSafely(vpGroup);
+                    vpGroup = null;
+                }
 
-            if (vpGroup) {
-                vpScene.remove(vpGroup);
+                vpGroup = new THREE.Group();
+                const isWire = Boolean(state.wireframe);
+
+                const baseMat = new THREE.MeshStandardMaterial({
+                    color: new THREE.Color(state.baseColor.hex),
+                    roughness: 0.44,
+                    metalness: 0.12,
+                    wireframe: isWire
+                });
+                const accentMat = new THREE.MeshStandardMaterial({
+                    color: new THREE.Color(state.accentColor.hex),
+                    roughness: 0.34,
+                    metalness: 0.16,
+                    wireframe: isWire
+                });
+                const metalMat = new THREE.MeshStandardMaterial({
+                    color: 0xb8bec8,
+                    roughness: 0.25,
+                    metalness: 0.85,
+                    wireframe: isWire
+                });
+
+                const faceTex = createTextPlateTexture(state.text, state.baseColor.hex, state.accentColor.hex, state.model);
+                const faceMat = new THREE.MeshStandardMaterial({
+                    map: faceTex,
+                    roughness: 0.36,
+                    metalness: 0.08,
+                    wireframe: isWire
+                });
+
+                if (state.model === 'keychain') {
+                    // Corpo portachiavi smussato con foro reale per l'anello
+                    const kcShape = createRoundedRectShape(82, 38, 13);
+                    const hole = new THREE.Path();
+                    hole.absarc(-30, 0, 4.4, 0, Math.PI * 2, true);
+                    kcShape.holes.push(hole);
+
+                    const bodyGeom = new THREE.ExtrudeGeometry(kcShape, {
+                        depth: 4.8,
+                        bevelEnabled: true,
+                        bevelThickness: 0.8,
+                        bevelSize: 0.8,
+                        bevelSegments: 3,
+                        curveSegments: 24
+                    });
+                    const bodyMesh = new THREE.Mesh(bodyGeom, baseMat);
+                    bodyMesh.rotation.x = -Math.PI / 2;
+                    bodyMesh.position.set(0, 0.8, 0);
+                    vpGroup.add(bodyMesh);
+
+                    // Bordo inferiore/cornice di stacco bicolore
+                    const rimShape = createRoundedRectShape(83.2, 39.2, 13.5);
+                    const rimHole = new THREE.Path();
+                    rimHole.absarc(-30, 0, 4.4, 0, Math.PI * 2, true);
+                    rimShape.holes.push(rimHole);
+                    const rimGeom = new THREE.ExtrudeGeometry(rimShape, {
+                        depth: 1.4,
+                        bevelEnabled: true,
+                        bevelThickness: 0.3,
+                        bevelSize: 0.3,
+                        bevelSegments: 2,
+                        curveSegments: 24
+                    });
+                    const rimMesh = new THREE.Mesh(rimGeom, accentMat);
+                    rimMesh.rotation.x = -Math.PI / 2;
+                    rimMesh.position.set(0, 0.3, 0);
+                    vpGroup.add(rimMesh);
+
+                    // Anello metallico realistico (non incluso nell'STL di stampa plastica)
+                    const ringGeom = new THREE.TorusGeometry(9.5, 1.35, 14, 36);
+                    const ringMesh = new THREE.Mesh(ringGeom, metalMat);
+                    ringMesh.rotation.x = Math.PI / 2;
+                    ringMesh.position.set(-40, 3.2, 0);
+                    ringMesh.userData.exportStl = false;
+                    vpGroup.add(ringMesh);
+
+                    // Faccia superiore con scritta e badge NFC
+                    const plateGeom = new THREE.PlaneGeometry(58, 30);
+                    const plateMesh = new THREE.Mesh(plateGeom, faceMat);
+                    plateMesh.rotation.x = -Math.PI / 2;
+                    plateMesh.position.set(7, 6.5, 0);
+                    plateMesh.userData.exportStl = false;
+                    vpGroup.add(plateMesh);
+                } else if (state.model === 'stand') {
+                    // Base stabile da banco con angoli smussati
+                    const baseShape = createRoundedRectShape(82, 52, 8);
+                    const baseGeom = new THREE.ExtrudeGeometry(baseShape, {
+                        depth: 6.5,
+                        bevelEnabled: true,
+                        bevelThickness: 1.0,
+                        bevelSize: 1.0,
+                        bevelSegments: 3,
+                        curveSegments: 18
+                    });
+                    const baseMesh = new THREE.Mesh(baseGeom, baseMat);
+                    baseMesh.rotation.x = -Math.PI / 2;
+                    baseMesh.position.set(0, 1.0, 6);
+                    vpGroup.add(baseMesh);
+
+                    // Fascia accento frontale sulla base
+                    const stripGeom = new THREE.BoxGeometry(74, 2.2, 3.2);
+                    const stripMesh = new THREE.Mesh(stripGeom, accentMat);
+                    stripMesh.position.set(0, 8.2, 28);
+                    vpGroup.add(stripMesh);
+
+                    // Gruppo pannello verticale inclinato (così fronte + cornice restano allineati)
+                    const panelGroup = new THREE.Group();
+                    panelGroup.position.set(0, 42, -5);
+                    panelGroup.rotation.x = -0.22;
+
+                    const panelShape = createRoundedRectShape(74, 74, 9);
+                    const panelGeom = new THREE.ExtrudeGeometry(panelShape, {
+                        depth: 5.5,
+                        bevelEnabled: true,
+                        bevelThickness: 1.0,
+                        bevelSize: 1.0,
+                        bevelSegments: 3,
+                        curveSegments: 20
+                    });
+                    const panelMesh = new THREE.Mesh(panelGeom, baseMat);
+                    panelMesh.position.set(0, 0, -2.75);
+                    panelGroup.add(panelMesh);
+
+                    // Cornice bicolore posteriore di rinforzo
+                    const backTrimShape = createRoundedRectShape(76.5, 76.5, 10);
+                    const backTrimGeom = new THREE.ExtrudeGeometry(backTrimShape, {
+                        depth: 1.6,
+                        bevelEnabled: true,
+                        bevelThickness: 0.4,
+                        bevelSize: 0.4,
+                        bevelSegments: 2,
+                        curveSegments: 20
+                    });
+                    const backTrimMesh = new THREE.Mesh(backTrimGeom, accentMat);
+                    backTrimMesh.position.set(0, 0, -3.9);
+                    panelGroup.add(backTrimMesh);
+
+                    // Faccia grafica frontale con nome, stelle e QR
+                    const frontPlane = new THREE.Mesh(new THREE.PlaneGeometry(66, 66), faceMat);
+                    frontPlane.position.set(0, 0, 3.9);
+                    frontPlane.userData.exportStl = false;
+                    panelGroup.add(frontPlane);
+
+                    vpGroup.add(panelGroup);
+                } else if (state.model === 'badge') {
+                    // Targhetta 3D bicolore con 2 fori di fissaggio reali
+                    const plateShape = createRoundedRectShape(94, 42, 7);
+                    const leftHole = new THREE.Path();
+                    leftHole.absarc(-40, 0, 2.3, 0, Math.PI * 2, true);
+                    const rightHole = new THREE.Path();
+                    rightHole.absarc(40, 0, 2.3, 0, Math.PI * 2, true);
+                    plateShape.holes.push(leftHole, rightHole);
+
+                    const plateGeom = new THREE.ExtrudeGeometry(plateShape, {
+                        depth: 4.5,
+                        bevelEnabled: true,
+                        bevelThickness: 0.9,
+                        bevelSize: 0.9,
+                        bevelSegments: 3,
+                        curveSegments: 18
+                    });
+                    const plateMesh = new THREE.Mesh(plateGeom, baseMat);
+                    plateMesh.rotation.x = -Math.PI / 2;
+                    plateMesh.position.set(0, 0.9, 0);
+                    vpGroup.add(plateMesh);
+
+                    // Strato bicolore inferiore
+                    const trimShape = createRoundedRectShape(96.5, 44.5, 8);
+                    trimShape.holes.push(leftHole, rightHole);
+                    const trimGeom = new THREE.ExtrudeGeometry(trimShape, {
+                        depth: 1.6,
+                        bevelEnabled: true,
+                        bevelThickness: 0.4,
+                        bevelSize: 0.4,
+                        bevelSegments: 2,
+                        curveSegments: 18
+                    });
+                    const trimMesh = new THREE.Mesh(trimGeom, accentMat);
+                    trimMesh.rotation.x = -Math.PI / 2;
+                    trimMesh.position.set(0, 0.4, 0);
+                    vpGroup.add(trimMesh);
+
+                    // Faccia superiore con scritta personalizzata
+                    const topPlane = new THREE.Mesh(new THREE.PlaneGeometry(68, 34), faceMat);
+                    topPlane.rotation.x = -Math.PI / 2;
+                    topPlane.position.set(0, 6.45, 0);
+                    topPlane.userData.exportStl = false;
+                    vpGroup.add(topPlane);
+                } else {
+                    // Insegna Lightbox LED 3D con scocca profonda e fronte retroilluminato
+                    const shellShape = createRoundedRectShape(100, 52, 10);
+                    const shellGeom = new THREE.ExtrudeGeometry(shellShape, {
+                        depth: 22,
+                        bevelEnabled: true,
+                        bevelThickness: 1.2,
+                        bevelSize: 1.2,
+                        bevelSegments: 3,
+                        curveSegments: 22
+                    });
+                    const shellMesh = new THREE.Mesh(shellGeom, baseMat);
+                    shellMesh.position.set(0, 27.5, -11);
+                    vpGroup.add(shellMesh);
+
+                    // Profilo frontale bicolore
+                    const bezelShape = createRoundedRectShape(102, 54, 11);
+                    const bezelGeom = new THREE.ExtrudeGeometry(bezelShape, {
+                        depth: 2.2,
+                        bevelEnabled: true,
+                        bevelThickness: 0.5,
+                        bevelSize: 0.5,
+                        bevelSegments: 2,
+                        curveSegments: 22
+                    });
+                    const bezelMesh = new THREE.Mesh(bezelGeom, accentMat);
+                    bezelMesh.position.set(0, 27.5, 9.2);
+                    vpGroup.add(bezelMesh);
+
+                    // Diffusore frontale luminoso LED
+                    const glowMat = new THREE.MeshStandardMaterial({
+                        map: faceTex,
+                        emissive: new THREE.Color(state.accentColor.hex),
+                        emissiveMap: faceTex,
+                        emissiveIntensity: isWire ? 0.1 : 0.45,
+                        roughness: 0.24,
+                        metalness: 0.05,
+                        wireframe: isWire
+                    });
+                    const frontMesh = new THREE.Mesh(new THREE.PlaneGeometry(92, 44), glowMat);
+                    frontMesh.position.set(0, 27.5, 12.45);
+                    frontMesh.userData.exportStl = false;
+                    vpGroup.add(frontMesh);
+
+                    // Passacavo USB sul retro
+                    const usbStub = new THREE.Mesh(new THREE.CylinderGeometry(2.2, 2.2, 10, 14), metalMat);
+                    usbStub.rotation.x = Math.PI / 2;
+                    usbStub.position.set(34, 8, -16);
+                    usbStub.userData.exportStl = false;
+                    vpGroup.add(usbStub);
+                }
+
+                vpScene.add(vpGroup);
+                if (resetCamera) {
+                    applyCameraDefaultsForModel(state.model);
+                }
+            } catch (err) {
+                console.error('Errore costruzione modello 3D:', err);
+                showToast('Impossibile aggiornare il modello 3D su questo dispositivo.');
+            }
+        }
+
+        /* ======================================================
+           ESPORTATORE BINARIO .STL REALE (PRONTO PER SLICER)
+        ======================================================= */
+        function exportCurrentModelToSTL() {
+            if (!vpGroup || typeof THREE === 'undefined') {
+                showToast('Modello 3D non pronto per l\'esportazione.');
+                return;
+            }
+            try {
+                vpGroup.updateMatrixWorld(true);
+                const triangles = [];
+                const vA = new THREE.Vector3();
+                const vB = new THREE.Vector3();
+                const vC = new THREE.Vector3();
+                const cb = new THREE.Vector3();
+                const ab = new THREE.Vector3();
+
+                // Converte coordinate Three.js (Y-up) in coordinate Slicer 3D (Z-up)
+                const toPrinterCoords = (v) => new THREE.Vector3(v.x, -v.z, v.y);
+
                 vpGroup.traverse((obj) => {
-                    if (obj.geometry) obj.geometry.dispose();
-                    if (obj.material) {
-                        if (obj.material.map) obj.material.map.dispose();
-                        obj.material.dispose();
+                    if (!obj.isMesh || obj.userData.exportStl === false || !obj.geometry) return;
+                    const geom = obj.geometry;
+                    const pos = geom.attributes.position;
+                    if (!pos) return;
+                    const idx = geom.index;
+                    const matrix = obj.matrixWorld;
+
+                    const pushTri = (i0, i1, i2) => {
+                        vA.fromBufferAttribute(pos, i0).applyMatrix4(matrix);
+                        vB.fromBufferAttribute(pos, i1).applyMatrix4(matrix);
+                        vC.fromBufferAttribute(pos, i2).applyMatrix4(matrix);
+                        const pA = toPrinterCoords(vA);
+                        const pB = toPrinterCoords(vB);
+                        const pC = toPrinterCoords(vC);
+                        cb.subVectors(pC, pB);
+                        ab.subVectors(pA, pB);
+                        cb.cross(ab).normalize();
+                        triangles.push([cb.clone(), pA, pB, pC]);
+                    };
+
+                    if (idx) {
+                        for (let i = 0; i < idx.count; i += 3) {
+                            pushTri(idx.getX(i), idx.getX(i + 1), idx.getX(i + 2));
+                        }
+                    } else {
+                        for (let i = 0; i < pos.count; i += 3) {
+                            pushTri(i, i + 1, i + 2);
+                        }
                     }
                 });
+
+                if (triangles.length === 0) {
+                    showToast('Nessuna geometria esportabile trovata.');
+                    return;
+                }
+
+                const bufferLength = 84 + triangles.length * 50;
+                const arrayBuffer = new ArrayBuffer(bufferLength);
+                const view = new DataView(arrayBuffer);
+
+                const headerText = 'Lorenzo Russo 3D Lab - Configuratore 3D Binary STL';
+                for (let i = 0; i < headerText.length && i < 80; i++) {
+                    view.setUint8(i, headerText.charCodeAt(i));
+                }
+                view.setUint32(80, triangles.length, true);
+
+                let offset = 84;
+                for (let i = 0; i < triangles.length; i++) {
+                    const [n, pA, pB, pC] = triangles[i];
+                    view.setFloat32(offset, n.x, true); offset += 4;
+                    view.setFloat32(offset, n.y, true); offset += 4;
+                    view.setFloat32(offset, n.z, true); offset += 4;
+                    view.setFloat32(offset, pA.x, true); offset += 4;
+                    view.setFloat32(offset, pA.y, true); offset += 4;
+                    view.setFloat32(offset, pA.z, true); offset += 4;
+                    view.setFloat32(offset, pB.x, true); offset += 4;
+                    view.setFloat32(offset, pB.y, true); offset += 4;
+                    view.setFloat32(offset, pB.z, true); offset += 4;
+                    view.setFloat32(offset, pC.x, true); offset += 4;
+                    view.setFloat32(offset, pC.y, true); offset += 4;
+                    view.setFloat32(offset, pC.z, true); offset += 4;
+                    view.setUint16(offset, 0, true); offset += 2;
+                }
+
+                const slug = (state.text || state.model)
+                    .toLowerCase()
+                    .replace(/[^a-z0-9]+/g, '_')
+                    .replace(/^_|_$/g, '') || state.model;
+                const blob = new Blob([arrayBuffer], { type: 'application/octet-stream' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `LR3D_${state.model}_${slug}.stl`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                setTimeout(() => URL.revokeObjectURL(url), 2500);
+                showToast(`File .STL esportato (${triangles.length} triangoli) — pronto per lo slicer!`);
+            } catch (err) {
+                console.error('Errore esportazione STL:', err);
+                showToast('Impossibile esportare il file .STL.');
             }
-
-            vpGroup = new THREE.Group();
-            const baseMat = new THREE.MeshStandardMaterial({
-                color: new THREE.Color(state.baseColor.hex),
-                roughness: 0.45,
-                metalness: 0.1
-            });
-            const accentMat = new THREE.MeshStandardMaterial({
-                color: new THREE.Color(state.accentColor.hex),
-                roughness: 0.35,
-                metalness: 0.15
-            });
-            const faceTex = createTextPlateTexture(state.text, state.baseColor.hex, state.accentColor.hex, state.model);
-            const faceMat = new THREE.MeshStandardMaterial({
-                map: faceTex,
-                roughness: 0.38,
-                metalness: 0.08
-            });
-
-            if (state.model === 'keychain') {
-                // Corpo portachiavi arrotondato
-                const bodyGeom = new THREE.BoxGeometry(72, 6, 44);
-                const bodyMesh = new THREE.Mesh(bodyGeom, [baseMat, baseMat, faceMat, baseMat, baseMat, baseMat]);
-                bodyMesh.position.set(6, 3, 0);
-                vpGroup.add(bodyMesh);
-
-                // Occhiello anello a sinistra
-                const tabGeom = new THREE.CylinderGeometry(13, 13, 6, 28);
-                const tabMesh = new THREE.Mesh(tabGeom, accentMat);
-                tabMesh.position.set(-34, 3, 0);
-                vpGroup.add(tabMesh);
-
-                const holeGeom = new THREE.CylinderGeometry(5.5, 5.5, 7, 24);
-                const holeMesh = new THREE.Mesh(holeGeom, new THREE.MeshStandardMaterial({ color: 0x111317 }));
-                holeMesh.position.set(-34, 3.2, 0);
-                vpGroup.add(holeMesh);
-
-                camDist = 115;
-            } else if (state.model === 'stand') {
-                // Base appoggio a cuneo
-                const baseGeom = new THREE.BoxGeometry(78, 8, 54);
-                const baseMesh = new THREE.Mesh(baseGeom, baseMat);
-                baseMesh.position.set(0, 4, 10);
-                vpGroup.add(baseMesh);
-
-                // Pannello verticale inclinato
-                const panelGeom = new THREE.BoxGeometry(74, 68, 7);
-                const panelMesh = new THREE.Mesh(panelGeom, [baseMat, baseMat, accentMat, baseMat, faceMat, baseMat]);
-                panelMesh.position.set(0, 36, -6);
-                panelMesh.rotation.x = -0.22;
-                vpGroup.add(panelMesh);
-
-                camDist = 140;
-            } else if (state.model === 'badge') {
-                // Targhetta pulita con bordo in rilievo
-                const plateGeom = new THREE.BoxGeometry(88, 6, 42);
-                const plateMesh = new THREE.Mesh(plateGeom, [baseMat, baseMat, faceMat, baseMat, baseMat, baseMat]);
-                plateMesh.position.set(0, 3, 0);
-                vpGroup.add(plateMesh);
-
-                const trimGeom = new THREE.BoxGeometry(92, 2.5, 46);
-                const trimMesh = new THREE.Mesh(trimGeom, accentMat);
-                trimMesh.position.set(0, 1.2, 0);
-                vpGroup.add(trimMesh);
-
-                camDist = 125;
-            } else {
-                // Lightbox LED 3D con retro profondo e diffusore frontale luminoso
-                const shellGeom = new THREE.BoxGeometry(96, 52, 22);
-                const shellMesh = new THREE.Mesh(shellGeom, baseMat);
-                shellMesh.position.set(0, 26, -2);
-                vpGroup.add(shellMesh);
-
-                const glowMat = new THREE.MeshStandardMaterial({
-                    map: faceTex,
-                    emissive: new THREE.Color(state.accentColor.hex),
-                    emissiveMap: faceTex,
-                    emissiveIntensity: 0.45,
-                    roughness: 0.25
-                });
-                const frontGeom = new THREE.BoxGeometry(92, 48, 3);
-                const frontMesh = new THREE.Mesh(frontGeom, glowMat);
-                frontMesh.position.set(0, 26, 9.5);
-                vpGroup.add(frontMesh);
-
-                camDist = 155;
-            }
-
-            vpScene.add(vpGroup);
         }
 
         function init3DViewport() {
             const wrap = document.getElementById('cfg-3d-viewport');
-            if (!wrap || typeof THREE === 'undefined') return;
+            const fallback = document.getElementById('vp-fallback-msg');
+            if (!wrap || typeof THREE === 'undefined') {
+                fallback?.classList.remove('hidden');
+                return;
+            }
             try {
                 vpScene = new THREE.Scene();
                 vpScene.background = new THREE.Color(0x111317);
@@ -790,17 +1192,17 @@
                 vpRend.setSize(w, h, false);
                 wrap.appendChild(vpRend.domElement);
 
-                vpScene.add(new THREE.AmbientLight(0xffffff, 0.65));
+                vpScene.add(new THREE.AmbientLight(0xffffff, 0.68));
                 const key = new THREE.DirectionalLight(0xffffff, 0.85);
-                key.position.set(80, 130, 110);
+                key.position.set(80, 140, 110);
                 vpScene.add(key);
 
-                const rim = new THREE.DirectionalLight(0xf07f19, 0.35);
+                const rim = new THREE.DirectionalLight(0xf07f19, 0.38);
                 rim.position.set(-90, 50, -80);
                 vpScene.add(rim);
 
                 vpScene.add(new THREE.GridHelper(180, 18, 0x3b4250, 0x22262e));
-                rebuild3DModel();
+                rebuild3DModel(true);
 
                 const dom = vpRend.domElement;
                 dom.addEventListener('mousedown', (e) => { isDragging = true; prevPtr = { x: e.clientX, y: e.clientY }; });
@@ -808,7 +1210,7 @@
                 window.addEventListener('mousemove', (e) => {
                     if (!isDragging) return;
                     camRotY -= (e.clientX - prevPtr.x) * 0.008;
-                    camRotX = Math.max(-0.15, Math.min(1.4, camRotX + (e.clientY - prevPtr.y) * 0.008));
+                    camRotX = Math.max(-0.15, Math.min(1.42, camRotX + (e.clientY - prevPtr.y) * 0.008));
                     prevPtr = { x: e.clientX, y: e.clientY };
                 });
                 dom.addEventListener('wheel', (e) => {
@@ -830,7 +1232,7 @@
                 dom.addEventListener('touchmove', (e) => {
                     if (e.touches.length === 1 && isDragging) {
                         camRotY -= (e.touches[0].clientX - prevPtr.x) * 0.01;
-                        camRotX = Math.max(-0.15, Math.min(1.4, camRotX + (e.touches[0].clientY - prevPtr.y) * 0.01));
+                        camRotX = Math.max(-0.15, Math.min(1.42, camRotX + (e.touches[0].clientY - prevPtr.y) * 0.01));
                         prevPtr = { x: e.touches[0].clientX, y: e.touches[0].clientY };
                     } else if (e.touches.length === 2 && pinchDist) {
                         const d = Math.hypot(
@@ -856,21 +1258,26 @@
                 window.addEventListener('resize', onResize);
                 if (typeof ResizeObserver !== 'undefined') new ResizeObserver(onResize).observe(wrap);
 
+                // Ridisegna la scritta 3D appena i font Google terminano il caricamento
+                if (document.fonts && document.fonts.ready) {
+                    document.fonts.ready.then(() => rebuild3DModel(false));
+                }
+
                 const loop = () => {
                     requestAnimationFrame(loop);
                     if (!isDragging && state.autoRotate) {
                         camRotY += 0.004;
                     }
-                    const targetY = 18;
                     vpCam.position.x = camDist * Math.sin(camRotY) * Math.cos(camRotX);
-                    vpCam.position.y = targetY + camDist * Math.sin(camRotX);
+                    vpCam.position.y = camTargetY + camDist * Math.sin(camRotX);
                     vpCam.position.z = camDist * Math.cos(camRotY) * Math.cos(camRotX);
-                    vpCam.lookAt(0, targetY, 0);
+                    vpCam.lookAt(0, camTargetY, 0);
                     vpRend.render(vpScene, vpCam);
                 };
                 loop();
             } catch (err) {
                 console.error('Errore init 3D configuratore:', err);
+                fallback?.classList.remove('hidden');
             }
         }
 
@@ -879,14 +1286,6 @@
         ======================================================= */
         function formatEuro(v) {
             return '€ ' + Number(v || 0).toFixed(2).replace('.', ',');
-        }
-
-        function escapeHtml(s) {
-            return String(s || '')
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;');
         }
 
         function computeConfigQuote() {
@@ -936,14 +1335,14 @@
                 state.baseColor = c;
                 document.getElementById('cfg-base-color-name').textContent = c.name;
                 renderSwatches();
-                rebuild3DModel();
+                rebuild3DModel(false);
             });
 
             renderGroup('cfg-accent-swatches', state.accentColor.id, (c) => {
                 state.accentColor = c;
                 document.getElementById('cfg-accent-color-name').textContent = c.name;
                 renderSwatches();
-                rebuild3DModel();
+                rebuild3DModel(false);
             });
         }
 
@@ -1252,7 +1651,7 @@
                     document.getElementById('cfg-qty-input').value = String(state.qty);
                     syncModelSelectorUI();
                     updateUI();
-                    rebuild3DModel();
+                    rebuild3DModel(true);
                 });
             });
 
@@ -1264,7 +1663,7 @@
             document.getElementById('cfg-text-input').addEventListener('input', (e) => {
                 state.text = e.target.value;
                 updateUI();
-                rebuild3DModel();
+                rebuild3DModel(false);
             });
 
             // Quantità
@@ -1290,13 +1689,22 @@
             document.getElementById('cfg-nfc-chk').addEventListener('change', (e) => {
                 state.nfcEnabled = Boolean(e.target.checked);
                 updateUI();
-                rebuild3DModel();
+                rebuild3DModel(false);
             });
             document.getElementById('cfg-nfc-url').addEventListener('input', (e) => {
                 state.nfcUrl = e.target.value;
             });
 
-            // Controlli Viewport 3D
+            // Controlli Viewport 3D (Wireframe CAD, Auto-Ruota, Centra, Esporta .STL per Slicer)
+            const wireBtn = document.getElementById('vp-wireframe-btn');
+            wireBtn.addEventListener('click', () => {
+                state.wireframe = !state.wireframe;
+                wireBtn.className = state.wireframe
+                    ? 'px-2.5 py-1.5 rounded-md bg-studio-orange/15 border border-studio-orange font-mono text-[10px] text-studio-orange font-semibold transition-colors'
+                    : 'px-2.5 py-1.5 rounded-md bg-studio-paper hover:bg-studio-panel border border-studio-line font-mono text-[10px] text-studio-muted hover:text-studio-orange transition-colors';
+                rebuild3DModel(false);
+            });
+
             const rotBtn = document.getElementById('vp-autorotate-btn');
             rotBtn.addEventListener('click', () => {
                 state.autoRotate = !state.autoRotate;
@@ -1305,10 +1713,12 @@
                     ? 'px-2.5 py-1.5 rounded-md bg-studio-orange/15 border border-studio-orange/50 font-mono text-[10px] text-studio-orange font-semibold transition-colors'
                     : 'px-2.5 py-1.5 rounded-md bg-studio-paper border border-studio-line font-mono text-[10px] text-studio-muted transition-colors';
             });
+
             document.getElementById('vp-reset-btn').addEventListener('click', () => {
-                camRotX = 0.48;
-                camRotY = 0.55;
+                applyCameraDefaultsForModel(state.model);
             });
+
+            document.getElementById('vp-export-stl-btn').addEventListener('click', exportCurrentModelToSTL);
 
             // Invio, WhatsApp, Copia
             ['cfg-client-name', 'cfg-client-phone', 'cfg-client-email'].forEach((id) => {
