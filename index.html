@@ -230,6 +230,7 @@
                 <nav class="hidden md:flex items-center gap-8 text-sm text-studio-muted">
                     <a href="#preventivatore" class="hover:text-studio-ink transition-colors">Preventivo</a>
                     <a href="#vetrina" class="hover:text-studio-ink transition-colors">Vetrina Lavori</a>
+                    <a href="#pass-clienti" class="hover:text-studio-orange transition-colors font-medium text-studio-orange/90">Pass -5%</a>
                     <a href="#metodo" class="hover:text-studio-ink transition-colors">Metodo</a>
                     <a href="#faq" class="hover:text-studio-ink transition-colors">Domande</a>
                 </nav>
@@ -260,6 +261,7 @@
             <div class="px-4 py-4 space-y-1">
                 <a href="#preventivatore" class="mobile-nav-link block px-3 py-3 rounded-lg text-sm font-medium text-studio-ink hover:bg-studio-panel">Preventivatore 3D</a>
                 <a href="#vetrina" class="mobile-nav-link block px-3 py-3 rounded-lg text-sm font-medium text-studio-ink hover:bg-studio-panel">Vetrina Lavori</a>
+                <a href="https://lorenzorusso3d.it/card.html" class="mobile-nav-link block px-3 py-3 rounded-lg text-sm font-semibold text-studio-orange hover:bg-studio-panel">Pass Clienti (-5% &amp; 10 Timbri) ↗</a>
                 <a href="#metodo" class="mobile-nav-link block px-3 py-3 rounded-lg text-sm font-medium text-studio-ink hover:bg-studio-panel">Metodo di Lavoro</a>
                 <a href="#faq" class="mobile-nav-link block px-3 py-3 rounded-lg text-sm font-medium text-studio-ink hover:bg-studio-panel">Domande Frequenti</a>
                 <div class="pt-2">
@@ -311,6 +313,12 @@
                             <a href="#vetrina" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg bg-studio-paper hover:bg-studio-panel border border-studio-line text-studio-ink font-medium text-sm sm:text-base transition-colors">
                                 <span>Sfoglia la Vetrina</span>
                             </a>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-mono text-studio-muted">
+                            <span class="w-2 h-2 rounded-full bg-studio-orange shrink-0"></span>
+                            <span>Pass Clienti LR: <strong class="text-studio-ink">-5% fisso</strong> + 1 stampa omaggio ogni 10</span>
+                            <a href="https://lorenzorusso3d.it/card.html" class="text-studio-orange hover:underline font-semibold">Apri o attiva gratis →</a>
                         </div>
 
                         <div class="grid grid-cols-3 gap-4 pt-6 border-t border-studio-line">
@@ -654,6 +662,10 @@
                                     <span id="break-custom-color-label">Colore su ordinazione (-5%)</span>
                                     <span id="break-custom-color" class="font-mono tabular">-€ 0,00</span>
                                 </div>
+                                <div id="break-pass-row" class="hidden flex justify-between gap-2 text-studio-orange">
+                                    <span>Pass Clienti LR (-5%)</span>
+                                    <span id="break-pass" class="font-mono tabular">-€ 0,00</span>
+                                </div>
                             </div>
 
                             <div class="border-t border-dashed border-studio-line"></div>
@@ -671,10 +683,36 @@
                                         Inserisci sia il nome che il cognome per procedere.
                                     </p>
                                 </div>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                    <div>
+                                        <label for="client-phone" class="block font-mono text-[11px] uppercase text-studio-muted mb-1">
+                                            WhatsApp / Tel <span class="text-studio-orange">*</span>
+                                        </label>
+                                        <input id="client-phone" type="tel" autocomplete="tel" placeholder="Es. 339 1234567" class="w-full px-3 py-2.5 rounded-lg bg-studio-bg border border-studio-line font-mono text-xs sm:text-sm text-studio-ink placeholder-studio-muted/60 focus:border-studio-orange focus:outline-none transition-colors">
+                                    </div>
+                                    <div>
+                                        <label for="client-email" class="block font-mono text-[11px] uppercase text-studio-muted mb-1">
+                                            Email conferma <span class="text-studio-orange">*</span>
+                                        </label>
+                                        <input id="client-email" type="email" autocomplete="email" placeholder="nome@mail.it" class="w-full px-3 py-2.5 rounded-lg bg-studio-bg border border-studio-line font-mono text-xs sm:text-sm text-studio-ink placeholder-studio-muted/60 focus:border-studio-orange focus:outline-none transition-colors">
+                                    </div>
+                                </div>
+                                <p id="client-contact-error" class="hidden text-xs text-red-400 font-mono">
+                                    Inserisci un numero WhatsApp/Tel e un'email valida per ricevere la conferma dell'ordine.
+                                </p>
                                 <div>
                                     <label for="client-notes" class="block font-mono text-[11px] uppercase text-studio-muted mb-1">Note / Dettagli</label>
                                     <textarea id="client-notes" rows="2" placeholder="Es. Uso esterno, serve robusto, oppure allego foto su WhatsApp..." class="w-full px-3.5 py-2.5 rounded-lg bg-studio-bg border border-studio-line text-sm text-studio-ink placeholder-studio-muted/60 focus:border-studio-orange focus:outline-none resize-none"></textarea>
                                 </div>
+
+                                <!-- Opzione Pass Clienti LR (-5%) collegata direttamente a card.html -->
+                                <label class="flex items-center justify-between gap-2 p-2.5 rounded-lg bg-studio-bg border border-studio-line hover:border-studio-orange/50 cursor-pointer transition-colors">
+                                    <span class="flex items-center gap-2 text-xs text-studio-ink">
+                                        <input id="client-has-pass" type="checkbox" class="accent-[#F07F19] w-4 h-4 rounded shrink-0">
+                                        <span>Ho il <strong class="text-studio-orange">Pass Clienti LR (-5%)</strong></span>
+                                    </span>
+                                    <a href="https://lorenzorusso3d.it/card.html" target="_blank" rel="noopener" class="font-mono text-[10px] text-studio-orange hover:underline shrink-0">Attiva gratis ↗</a>
+                                </label>
 
                                 <!-- Box Allegato 3D automatico quando viene caricato un file .STL -->
                                 <div id="quote-attachment-box" class="hidden p-3 rounded-lg bg-studio-bg border border-studio-orange/50 flex items-center justify-between gap-3">
@@ -696,9 +734,15 @@
                             </div>
 
                             <div class="space-y-2.5">
-                                <button id="send-whatsapp-btn" type="button" class="w-full py-3.5 px-4 rounded-lg bg-[#25D366] hover:bg-[#20BD5A] text-black font-bold text-sm flex items-center justify-center gap-2 transition-colors">
+                                <!-- Pulsante Principale: Invio Diretto al Gestionale + File STL + Conferma Email -->
+                                <button id="submit-direct-order-btn" type="button" class="w-full py-3.5 px-4 rounded-lg bg-studio-orange hover:bg-[#ff8d29] text-black font-bold text-sm flex items-center justify-center gap-2 transition-colors shadow-lg shadow-studio-orange/15">
+                                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 13l4 4L19 7"/></svg>
+                                    <span id="submit-direct-order-label">Invia Richiesta &amp; File al Lab</span>
+                                </button>
+
+                                <button id="send-whatsapp-btn" type="button" class="w-full py-3 px-4 rounded-lg bg-[#25D366]/15 hover:bg-[#25D366]/25 border border-[#25D366]/45 text-[#25D366] font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-colors">
                                     <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.391c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.812 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.188.109-1.922-.125-.453-.141-1.031-.344-1.766-.656-3.109-1.344-5.141-4.5-5.297-4.703-.156-.203-1.266-1.688-1.266-3.219 0-1.531.797-2.281 1.078-2.594.281-.312.625-.391.828-.391.203 0 .422.016.609.016.188 0 .453-.078.703.531.266.625.891 2.188.969 2.344.078.156.125.344.031.547-.094.203-.141.328-.297.516-.156.188-.328.406-.469.547-.156.156-.312.328-.141.641.188.312.812 1.344 1.75 2.172 1.203 1.078 2.219 1.406 2.531 1.562.312.156.5.125.688-.078.188-.203.797-.922 1.016-1.25.219-.312.422-.266.719-.156.297.109 1.875.891 2.203 1.047.328.156.547.234.625.375.078.141.078.812-.172 1.516z"/></svg>
-                                    <span>Invia su WhatsApp</span>
+                                    <span>Oppure invia su WhatsApp</span>
                                 </button>
 
                                 <div class="grid grid-cols-2 gap-2.5">
@@ -712,7 +756,7 @@
                             </div>
 
                             <p class="text-[11px] text-studio-muted leading-relaxed">
-                                Il prezzo esatto viene sempre confermato gratuitamente dopo verifica del file nello slicer.
+                                Inviando la richiesta il tuo preventivo e l'eventuale <span class="font-mono text-studio-ink">.STL</span> arrivano subito in laboratorio: ricevi conferma e prezzo definitivo prima di iniziare la stampa.
                             </p>
                         </div>
                     </div>
@@ -800,7 +844,7 @@
     <!-- =========================================================
          SEZIONE 04 — DOMANDE FREQUENTI
     ========================================================== -->
-    <section id="faq" class="py-14 sm:py-20 bg-[#171A20]">
+    <section id="faq" class="py-14 sm:py-20 bg-[#171A20] border-b border-studio-line">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="mb-8">
                 <span class="font-mono text-xs uppercase tracking-widest text-studio-orange">04 / FAQ</span>
@@ -842,7 +886,47 @@
     </section>
 
     <!-- =========================================================
-         FOOTER SOBRIO CON ACCESSO AREA RISERVATA
+         SEZIONE 05 — PASS CLIENTI NOMINATIVO & PORTA UN AMICO
+    ========================================================== -->
+    <section id="pass-clienti" class="py-14 sm:py-20 drafting-bg border-b border-studio-line">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="rounded-2xl bg-studio-paper border border-studio-orange/45 p-6 sm:p-10 grid lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-7 space-y-4">
+                    <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-studio-orange/15 border border-studio-orange/35 font-mono text-[11px] uppercase tracking-wider text-studio-orange font-semibold">
+                        <span>Pass Clienti LR • Gratuito</span>
+                    </span>
+                    <h2 class="font-display text-2xl sm:text-4xl font-bold text-studio-ink tracking-tight">
+                        Sconto <span class="text-studio-orange">-5% fisso</span>, stato stampa live e 1 pezzo gratis ogni 10
+                    </h2>
+                    <p class="text-sm sm:text-base text-studio-muted leading-relaxed max-w-2xl">
+                        Attiva gratis il tuo <strong class="text-studio-ink">Pass Personale Nominativo</strong>: segui le tue stampe in tempo reale dal telefono, accumuli 10 timbri reali (1 oggetto omaggio fino a 15 €), ristampi i vecchi pezzi in 1 clic e se inviti un amico prende il <strong class="text-emerald-400">-10%</strong> e tu ricevi <strong class="text-studio-orange">+1 timbro gratis</strong>.
+                    </p>
+                </div>
+                <div class="lg:col-span-5 flex flex-col sm:flex-row lg:flex-col gap-3">
+                    <a href="https://lorenzorusso3d.it/card.html" class="w-full py-4 px-6 rounded-xl bg-studio-orange hover:bg-[#ff8d29] text-black font-bold text-sm sm:text-base text-center transition-colors">
+                        Apri o Attiva il Tuo Pass Clienti →
+                    </a>
+                    <div class="grid grid-cols-3 gap-2 text-center font-mono text-[10px]">
+                        <div class="p-2.5 rounded-lg bg-studio-bg border border-studio-line">
+                            <div class="text-studio-orange font-bold text-sm">-5%</div>
+                            <div class="text-studio-muted mt-0.5">Sempre attivo</div>
+                        </div>
+                        <div class="p-2.5 rounded-lg bg-studio-bg border border-studio-line">
+                            <div class="text-studio-ink font-bold text-sm">10 → 1</div>
+                            <div class="text-studio-muted mt-0.5">Gratis max 15€</div>
+                        </div>
+                        <div class="p-2.5 rounded-lg bg-studio-bg border border-studio-line">
+                            <div class="text-emerald-400 font-bold text-sm">-10%</div>
+                            <div class="text-studio-muted mt-0.5">Porta un amico</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         FOOTER SOBRIO CON ACCESSO AREA RISERVATA & GESTIONALE
     ========================================================== -->
     <footer class="bg-studio-bg border-t border-studio-line py-8">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-studio-muted">
@@ -851,7 +935,9 @@
                 <span class="text-studio-line">|</span>
                 <span class="font-mono">Laboratorio Stampa 3D FDM</span>
             </div>
-            <div class="flex items-center gap-5 font-mono">
+            <div class="flex flex-wrap items-center justify-center gap-4 sm:gap-5 font-mono">
+                <a href="https://lorenzorusso3d.it/card.html" class="hover:text-studio-orange transition-colors">Pass Clienti</a>
+                <a href="https://lorenzorusso3d.it/gestionale.html" class="hover:text-studio-orange transition-colors">Gestionale</a>
                 <button id="footer-lock-btn" type="button" class="hover:text-studio-orange transition-colors flex items-center gap-1.5">
                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
                     <span>Area Riservata</span>
@@ -907,14 +993,18 @@
             <div class="px-5 py-4 bg-[#171A20] border-b border-studio-line flex flex-wrap items-center justify-between gap-3 shrink-0">
                 <div>
                     <div class="flex flex-wrap items-center gap-2">
-                        <span class="font-display font-bold text-base sm:text-lg text-studio-ink">Console Laboratorio LR</span>
-                        <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400 font-mono text-[10px] uppercase">Autenticata</span>
-                        <span id="cloud-status-badge" class="px-2 py-0.5 rounded bg-studio-bg border border-studio-line text-studio-muted font-mono text-[10px] uppercase">Connessione cloud...</span>
+                        <h3 class="font-display font-bold text-base sm:text-lg text-studio-ink">Console Laboratorio</h3>
+                        <span id="cloud-status-badge" class="px-2 py-0.5 rounded bg-studio-bg border border-studio-line text-studio-muted font-mono text-[10px] uppercase">Cloud</span>
                     </div>
-                    <p class="text-xs text-studio-muted mt-0.5">Ogni modifica viene salvata nel database cloud e pubblicata dal vivo sul sito.</p>
+                    <p class="text-xs text-studio-muted mt-0.5">Modifiche sincronizzate in tempo reale su tutti i dispositivi.</p>
                 </div>
-
-                <div class="flex items-center gap-2">
+                <div class="flex flex-wrap items-center gap-2">
+                    <a href="https://lorenzorusso3d.it/gestionale.html" class="px-3 py-2 rounded-md bg-studio-orange/15 hover:bg-studio-orange/25 border border-studio-orange/45 font-mono text-xs text-studio-orange font-semibold transition-colors">
+                        Gestionale Ordini ↗
+                    </a>
+                    <a href="https://lorenzorusso3d.it/card.html" class="px-3 py-2 rounded-md bg-studio-paper hover:bg-studio-panel border border-studio-line hover:border-studio-orange/60 font-mono text-xs text-studio-ink transition-colors">
+                        Pass Clienti ↗
+                    </a>
                     <button id="lock-session-btn" type="button" class="px-3 py-2 rounded-md bg-studio-paper hover:bg-studio-panel border border-studio-line font-mono text-xs text-studio-muted hover:text-studio-orange transition-colors">
                         Esci / Blocca
                     </button>
@@ -1225,6 +1315,41 @@
         </div>
     </div>
 
+    <!-- =========================================================
+         MODALE 4: CONFERMA ORDINE INVIATO AL GESTIONALE
+    ========================================================== -->
+    <div id="order-success-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+        <div class="w-full max-w-md rounded-xl bg-studio-paper border border-emerald-500/50 shadow-2xl overflow-hidden">
+            <div class="px-5 py-4 bg-emerald-500/15 border-b border-emerald-500/30 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-emerald-300 font-bold">
+                    <span>✓ Richiesta Ricevuta dal Lab</span>
+                </div>
+                <button id="close-order-success-btn" type="button" aria-label="Chiudi" class="w-8 h-8 rounded-md hover:bg-studio-panel text-studio-muted hover:text-studio-ink flex items-center justify-center">✕</button>
+            </div>
+
+            <div class="p-5 space-y-4">
+                <div class="p-4 rounded-lg bg-studio-bg border border-studio-line text-center space-y-1">
+                    <div class="font-mono text-[10px] uppercase text-studio-muted">Codice Richiesta</div>
+                    <div id="order-success-code" class="font-mono text-xl font-bold text-studio-orange tracking-wider">#LR-0000</div>
+                    <div id="order-success-stl-status" class="font-mono text-[11px] text-emerald-400 pt-1"></div>
+                </div>
+
+                <p class="text-sm text-studio-muted leading-relaxed">
+                    Perfetto <strong id="order-success-client" class="text-studio-ink"></strong>! La tua richiesta è già arrivata nel gestionale di Lorenzo. Ti confermerò prezzo definitivo e tempi al più presto via WhatsApp o Email.
+                </p>
+
+                <div class="space-y-2.5">
+                    <a id="order-success-wa-btn" href="#" target="_blank" rel="noopener" class="w-full py-3 px-4 rounded-lg bg-[#25D366] hover:bg-[#20BD5A] text-black font-bold text-sm flex items-center justify-center gap-2 transition-colors">
+                        <span>Scrivimi su WhatsApp col Codice Ordine →</span>
+                    </a>
+                    <a href="https://lorenzorusso3d.it/card.html" class="w-full py-2.5 px-4 rounded-lg bg-studio-bg hover:bg-studio-panel border border-studio-orange/50 text-studio-orange font-semibold text-xs text-center block transition-colors">
+                        Attiva il tuo Pass Clienti (-5% fisso &amp; stato stampa live) ↗
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- TOAST NOTIFICA -->
     <div id="toast" class="fixed bottom-4 right-4 left-4 sm:left-auto z-50 translate-y-24 opacity-0 pointer-events-none transition-all duration-300 sm:max-w-sm rounded-lg bg-studio-panel border border-studio-orange px-4 py-3 shadow-2xl flex items-center gap-3">
         <span class="w-2 h-2 rounded-full bg-studio-orange shrink-0"></span>
@@ -1268,8 +1393,8 @@
         const DEFAULT_COLOR_IDS = FILAMENT_COLORS.map((c) => c.id);
 
         const INITIAL_CONFIG = {
-            whatsapp: '393330000000',
-            email: 'info@lorenzorusso3d.it',
+            whatsapp: '393393734653',
+            email: 'm.lorenzorusso@gmail.com',
             hourlyMachineRate: 2.20,
             setupFee: 3.50,
             cadHourlyRate: 25.00,
@@ -1422,6 +1547,7 @@
             infill: 20,
             qty: 1,
             urgency: 'standard',
+            hasPass: false,
             wireframe: false,
             activeFilter: 'all',
             isAdminUnlocked: false,
@@ -1933,20 +2059,275 @@
             return true;
         }
 
+        function setClientContactError(hasError) {
+            const phoneEl = document.getElementById('client-phone');
+            const emailEl = document.getElementById('client-email');
+            const errEl = document.getElementById('client-contact-error');
+            if (!phoneEl || !emailEl || !errEl) return;
+
+            [phoneEl, emailEl].forEach((el) => {
+                el.classList.toggle('border-red-500', hasError);
+                el.classList.toggle('border-studio-line', !hasError);
+            });
+            errEl.classList.toggle('hidden', !hasError);
+        }
+
+        function validateClientContactInfo() {
+            const phone = (document.getElementById('client-phone')?.value || '').replace(/[^\d+]/g, '');
+            const email = (document.getElementById('client-email')?.value || '').trim();
+            const phoneOk = phone.replace(/[^\d]/g, '').length >= 8;
+            const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+            if (!phoneOk || !emailOk) {
+                setClientContactError(true);
+                showToast('Inserisci un numero WhatsApp/Tel e una Email valida.');
+                return false;
+            }
+            setClientContactError(false);
+            return true;
+        }
+
+        /* ======================================================
+           HELPER COMPRESSIONE GZIP & CHUNKING FILE .STL PER FIRESTORE
+        ======================================================= */
+        function uint8ToBase64(bytes) {
+            let binary = '';
+            const step = 0x8000;
+            for (let i = 0; i < bytes.length; i += step) {
+                binary += String.fromCharCode.apply(null, bytes.subarray(i, i + step));
+            }
+            return btoa(binary);
+        }
+
+        async function compressBytesGzip(rawBytes) {
+            if (typeof CompressionStream === 'undefined') {
+                return { bytes: rawBytes, compressed: false };
+            }
+            try {
+                const cs = new CompressionStream('gzip');
+                const writer = cs.writable.getWriter();
+                writer.write(rawBytes);
+                writer.close();
+                const buf = await new Response(cs.readable).arrayBuffer();
+                return { bytes: new Uint8Array(buf), compressed: true };
+            } catch (_) {
+                return { bytes: rawBytes, compressed: false };
+            }
+        }
+
+        async function submitOrderToLab() {
+            if (!validateClientFullName()) return;
+            if (!validateClientContactInfo()) return;
+            if (!validateCustomColorName()) return;
+            if (!db) {
+                showToast('Connessione cloud non pronta. Riprova tra un secondo o usa WhatsApp.');
+                return;
+            }
+
+            const btn = document.getElementById('submit-direct-order-btn');
+            const labelEl = document.getElementById('submit-direct-order-label');
+            const origLabel = labelEl.textContent;
+            btn.disabled = true;
+            labelEl.textContent = 'Invio richiesta in corso...';
+
+            try {
+                const clientName = document.getElementById('client-name').value.trim();
+                const clientPhone = document.getElementById('client-phone').value.trim();
+                const clientEmail = document.getElementById('client-email').value.trim();
+                const clientNotes = document.getElementById('client-notes').value.trim();
+                const mat = config.materials[state.material] || config.materials.pla;
+                const layerLabel = document.getElementById('layer-select').selectedOptions[0].text;
+                const customDiscPct = Math.max(0, Math.min(50, Number(config.customColorDiscountPercent ?? 5)));
+
+                const now = new Date();
+                const randPart = Math.floor(1000 + Math.random() * 9000);
+                const orderCode = `LR-${String(now.getFullYear()).slice(-2)}${String(now.getMonth() + 1).padStart(2, '0')}-${randPart}`;
+                const orderId = `ord-${Date.now()}-${randPart}`;
+
+                let stlAttachment = {
+                    hasFile: false,
+                    fileName: '',
+                    originalSize: 0,
+                    storedSize: 0,
+                    compressed: false,
+                    chunkCount: 0,
+                    dimsText: state.mode === 'stl' ? state.stlDimsText : (SIZE_PRESETS[state.manualPreset]?.dims || ''),
+                    volumeCm3: state.mode === 'stl' ? Number(state.stlVolumeCm3.toFixed(2)) : (SIZE_PRESETS[state.manualPreset]?.volCm3 || 0),
+                    oversizedNote: ''
+                };
+
+                // Se il cliente ha caricato un file .STL reale, lo comprimiamo e lo carichiamo a blocchi per il gestionale
+                if (state.mode === 'stl' && state.stlLoaded && state.stlFile) {
+                    const maxOriginalBytes = 15 * 1024 * 1024; // 15 MB limite comodo
+                    if (state.stlFile.size > maxOriginalBytes) {
+                        stlAttachment.fileName = state.stlFile.name;
+                        stlAttachment.originalSize = state.stlFile.size;
+                        stlAttachment.oversizedNote = 'File superiore a 15MB: da inviare su WhatsApp/Email.';
+                    } else {
+                        labelEl.textContent = 'Compressione & caricamento .STL...';
+                        const rawBuf = await state.stlFile.arrayBuffer();
+                        const { bytes: packedBytes, compressed } = await compressBytesGzip(new Uint8Array(rawBuf));
+                        const b64 = uint8ToBase64(packedBytes);
+
+                        // Ogni chunk massimo 480 KB di stringa base64 (ben sotto il limite 1 MB di Firestore)
+                        const chunkLen = 480000;
+                        const totalChunks = Math.ceil(b64.length / chunkLen);
+
+                        if (totalChunks <= 20) {
+                            for (let i = 0; i < totalChunks; i++) {
+                                labelEl.textContent = totalChunks > 1
+                                    ? `Invio file .STL (${i + 1}/${totalChunks})...`
+                                    : 'Invio file .STL al laboratorio...';
+                                const slice = b64.slice(i * chunkLen, (i + 1) * chunkLen);
+                                const chunkDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'order_file_chunks', `${orderId}_chunk_${i}`);
+                                await setDoc(chunkDocRef, {
+                                    orderId,
+                                    index: i,
+                                    data: slice,
+                                    createdAt: Date.now()
+                                });
+                            }
+                            stlAttachment = {
+                                hasFile: true,
+                                fileName: state.stlFile.name,
+                                originalSize: state.stlFile.size,
+                                storedSize: packedBytes.byteLength,
+                                compressed,
+                                chunkCount: totalChunks,
+                                dimsText: state.stlDimsText,
+                                volumeCm3: Number(state.stlVolumeCm3.toFixed(2)),
+                                oversizedNote: ''
+                            };
+                        } else {
+                            stlAttachment.fileName = state.stlFile.name;
+                            stlAttachment.originalSize = state.stlFile.size;
+                            stlAttachment.oversizedNote = 'File molto complesso: invialo via WhatsApp citando il codice ordine.';
+                        }
+                    }
+                }
+
+                labelEl.textContent = 'Salvataggio ordine...';
+
+                const avgEstimate = Number(((state.lastQuote.minPrice + state.lastQuote.maxPrice) / 2).toFixed(2));
+                const estMaterialCost = Number((((state.lastQuote.weightGrams * state.qty) / 1000) * (mat.pricePerKg || 24)).toFixed(2));
+                const estTotalGrams = Math.round(state.lastQuote.weightGrams * state.qty);
+
+                const orderDoc = {
+                    orderCode,
+                    createdAt: Date.now(),
+                    updatedAt: Date.now(),
+                    source: 'sito',
+                    status: 'new',
+                    clientName,
+                    clientPhone,
+                    clientEmail,
+                    clientNotes,
+                    mode: state.mode,
+                    sizePreset: state.mode === 'manual' ? (SIZE_PRESETS[state.manualPreset]?.label || '') : '',
+                    cadHours: state.mode === 'manual' ? state.cadHours : 0,
+                    materialKey: state.material,
+                    materialName: mat.name,
+                    colorName: state.useCustomColor ? state.customColorName : (state.color?.name || ''),
+                    colorHex: state.useCustomColor ? state.customColorHex : (state.color?.hex || '#F07F19'),
+                    isCustomColor: Boolean(state.useCustomColor),
+                    customColorDiscountPct: state.useCustomColor ? customDiscPct : 0,
+                    layer: layerLabel,
+                    infill: state.infill,
+                    qty: state.qty,
+                    urgency: state.urgency,
+                    hasPass: Boolean(state.hasPass),
+                    estWeightUnitGrams: state.lastQuote.weightGrams,
+                    estTotalGrams,
+                    estPrintHoursUnit: Number(state.lastQuote.timeHours.toFixed(2)),
+                    estPriceMin: state.lastQuote.minPrice,
+                    estPriceMax: state.lastQuote.maxPrice,
+                    finalPrice: avgEstimate,
+                    estMaterialCost,
+                    spoolDeducted: false,
+                    spoolDeductedId: '',
+                    passSynced: false,
+                    stlAttachment
+                };
+
+                await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'orders', orderId), orderDoc);
+
+                // Notifica Email automatica in background via FormSubmit (non blocca l'ordine se offline)
+                try {
+                    const targetLabEmail = (config.email || 'm.lorenzorusso@gmail.com').trim();
+                    fetch(`https://formsubmit.co/ajax/${encodeURIComponent(targetLabEmail)}`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Accept': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            _subject: `Nuovo Ordine 3D ${orderCode} — ${clientName}`,
+                            _replyto: clientEmail,
+                            _template: 'table',
+                            _captcha: 'false',
+                            _autoresponse: `Ciao ${clientName}! Grazie per aver scelto Lorenzo Russo 3D Lab. Abbiamo ricevuto la tua richiesta ${orderCode} (${mat.name}, ${state.qty} pz, stima ${formatEuro(state.lastQuote.minPrice)} - ${formatEuro(state.lastQuote.maxPrice)}). Ti confermeremo al più presto il prezzo definitivo dopo la verifica nello slicer!`,
+                            Codice_Ordine: orderCode,
+                            Cliente: clientName,
+                            WhatsApp_Tel: clientPhone,
+                            Email_Cliente: clientEmail,
+                            Materiale_Colore: `${mat.name} — ${orderDoc.colorName}${orderDoc.isCustomColor ? ' (SU ORDINAZIONE)' : ''}`,
+                            Parametri: `${layerLabel} | Infill ${state.infill}% | Qty ${state.qty}`,
+                            Pass_Clienti: state.hasPass ? 'SÌ (-5% Pass LR)' : 'No',
+                            Stima_Sito: `${formatEuro(state.lastQuote.minPrice)} - ${formatEuro(state.lastQuote.maxPrice)}`,
+                            File_STL: stlAttachment.hasFile
+                                ? `ALLEGATO NEL GESTIONALE: ${stlAttachment.fileName} (${formatFileSize(stlAttachment.originalSize)})`
+                                : (stlAttachment.oversizedNote || 'Nessun STL allegato'),
+                            Note: clientNotes || '—',
+                            Apri_Gestionale: 'https://lorenzorusso3d.it/gestionale.html'
+                        })
+                    }).catch(() => {});
+                } catch (_) {}
+
+                // Mostra modale di conferma ordine al cliente
+                document.getElementById('order-success-code').textContent = `#${orderCode}`;
+                document.getElementById('order-success-client').textContent = clientName;
+                const stlStatusEl = document.getElementById('order-success-stl-status');
+                if (stlAttachment.hasFile) {
+                    stlStatusEl.textContent = `✓ File "${stlAttachment.fileName}" trasferito al laboratorio`;
+                    stlStatusEl.className = 'font-mono text-[11px] text-emerald-400 pt-1';
+                } else if (stlAttachment.oversizedNote) {
+                    stlStatusEl.textContent = stlAttachment.oversizedNote;
+                    stlStatusEl.className = 'font-mono text-[11px] text-amber-300 pt-1';
+                } else {
+                    stlStatusEl.textContent = '✓ Richiesta salvata e pronta per verifica';
+                    stlStatusEl.className = 'font-mono text-[11px] text-emerald-400 pt-1';
+                }
+
+                const waPhone = (config.whatsapp || '393393734653').replace(/[^\d]/g, '');
+                const waConfirmMsg = encodeURIComponent(
+                    `Ciao Lorenzo! Ho appena inviato la richiesta #${orderCode} dal sito (${clientName} • ${mat.name} ${orderDoc.colorName} • ${state.qty} pz).${stlAttachment.hasFile ? ` Ho già caricato anche il file ${stlAttachment.fileName}!` : ''}`
+                );
+                document.getElementById('order-success-wa-btn').href = `https://wa.me/${waPhone}?text=${waConfirmMsg}`;
+
+                const modal = document.getElementById('order-success-modal');
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                showToast(`Richiesta #${orderCode} inviata al laboratorio!`);
+            } catch (err) {
+                console.error('Errore invio ordine al gestionale:', err);
+                const msg = err?.code === 'permission-denied'
+                    ? 'Permessi Firestore non ancora aggiornati: usa WhatsApp o pubblica le nuove Regole.'
+                    : 'Errore invio richiesta al lab. Riprova o usa WhatsApp qui sotto.';
+                showToast(msg);
+            } finally {
+                btn.disabled = false;
+                labelEl.textContent = origLabel;
+            }
+        }
+
         function setCustomColorError(hasError) {
             const input = document.getElementById('custom-color-input');
             const errEl = document.getElementById('custom-color-error');
             if (!input || !errEl) return;
 
-            if (hasError) {
-                input.classList.remove('border-studio-line');
-                input.classList.add('border-red-500');
-                errEl.classList.remove('hidden');
-            } else {
-                input.classList.remove('border-red-500');
-                input.classList.add('border-studio-line');
-                errEl.classList.add('hidden');
-            }
+            input.classList.toggle('border-red-500', hasError);
+            input.classList.toggle('border-studio-line', !hasError);
+            errEl.classList.toggle('hidden', !hasError);
         }
 
         function validateCustomColorName() {
@@ -2021,13 +2402,16 @@
             const customColorDiscountAmount = printableTotal * customColorRate;
             printableTotal -= customColorDiscountAmount;
 
+            // Sconto fisso -5% per chi ha già il Pass Clienti LR
+            const passRate = state.hasPass ? 0.05 : 0;
+            const passDiscountAmount = printableTotal * passRate;
+            printableTotal -= passDiscountAmount;
+
             const cadCost = state.mode === 'manual' ? (state.cadHours * config.cadHourlyRate) : 0;
             const finalEstimate = printableTotal + cadCost;
 
-            const minFloor = state.useCustomColor
-                ? Math.max(1, config.minOrderPrice * (1 - customColorRate))
-                : config.minOrderPrice;
-            const minPrice = Math.max(minFloor, Math.floor((finalEstimate * 0.92) * 2) / 2);
+            const minFloor = config.minOrderPrice * (1 - customColorRate) * (1 - passRate);
+            const minPrice = Math.max(Math.max(1, minFloor), Math.floor((finalEstimate * 0.92) * 2) / 2);
             const maxPrice = Math.max(minPrice + 1.5, Math.ceil((finalEstimate * 1.10) * 2) / 2);
 
             state.lastQuote = {
@@ -2089,6 +2473,17 @@
                 }
             }
 
+            const passRow = document.getElementById('break-pass-row');
+            const passValEl = document.getElementById('break-pass');
+            if (passRow && passValEl) {
+                if (state.hasPass && passDiscountAmount > 0) {
+                    passRow.classList.remove('hidden');
+                    passValEl.textContent = `-${formatEuro(passDiscountAmount)}`;
+                } else {
+                    passRow.classList.add('hidden');
+                }
+            }
+
             const optStd = document.getElementById('urgency-opt-standard');
             const optExp = document.getElementById('urgency-opt-express');
             if (optStd && optExp) {
@@ -2130,6 +2525,7 @@
                 colorLine,
                 `• Parametri: ${layerLabel} | Infill ${state.infill}%`,
                 `• Quantità: ${state.qty} pz | Consegna: ${urgencyLabel}`,
+                state.hasPass ? `• Pass Clienti LR: SÌ (-5% fisso attivo)` : null,
                 `• Stima indicativa sito: ${formatEuro(state.lastQuote.minPrice)} – ${formatEuro(state.lastQuote.maxPrice)}`,
                 notes ? `• Note: ${notes}` : null,
                 hasAttachedFile ? `📎 Allego il file "${state.stlFileName}" a questa richiesta.` : null
@@ -3231,12 +3627,38 @@
                 calculateQuote();
             });
 
+            // Spunta Pass Clienti LR (-5%) + precompilazione automatica se il cliente arriva da card.html
+            const passChk = document.getElementById('client-has-pass');
+            if (passChk) {
+                passChk.addEventListener('change', (e) => {
+                    state.hasPass = Boolean(e.target.checked);
+                    calculateQuote();
+                });
+            }
+            try {
+                const urlParams = new URLSearchParams(window.location.search);
+                if (urlParams.get('pass') === '1' && passChk) {
+                    passChk.checked = true;
+                    state.hasPass = true;
+                }
+                const prefillClient = (urlParams.get('client') || '').trim();
+                if (prefillClient) {
+                    const nameInput = document.getElementById('client-name');
+                    if (nameInput && !nameInput.value) {
+                        nameInput.value = prefillClient;
+                    }
+                }
+                if (state.hasPass) {
+                    calculateQuote();
+                }
+            } catch (_) {}
+
             // Invio Preventivo (WhatsApp / Email) + Nome Obbligatorio + Allegato STL
             const openDirectChannel = (channel) => {
                 const summary = buildQuoteSummaryText();
                 if (channel === 'whatsapp') {
                     const msg = encodeURIComponent(summary);
-                    const phone = (config.whatsapp || '393330000000').replace(/[^\d]/g, '');
+                    const phone = (config.whatsapp || '393393734653').replace(/[^\d]/g, '');
                     window.open(`https://wa.me/${phone}?text=${msg}`, '_blank', 'noopener');
                 } else {
                     const clientFullName = document.getElementById('client-name').value.trim();
@@ -3365,6 +3787,21 @@
 
             document.getElementById('send-whatsapp-btn').addEventListener('click', () => handleQuoteSend('whatsapp'));
             document.getElementById('send-email-btn').addEventListener('click', () => handleQuoteSend('email'));
+            document.getElementById('submit-direct-order-btn').addEventListener('click', submitOrderToLab);
+
+            const closeOrderSuccess = () => {
+                const m = document.getElementById('order-success-modal');
+                if (!m) return;
+                m.classList.add('hidden');
+                m.classList.remove('flex');
+            };
+            document.getElementById('close-order-success-btn').addEventListener('click', closeOrderSuccess);
+            document.getElementById('order-success-modal').addEventListener('click', (e) => {
+                if (e.target.id === 'order-success-modal') closeOrderSuccess();
+            });
+            ['client-phone', 'client-email'].forEach((id) => {
+                document.getElementById(id)?.addEventListener('input', () => setClientContactError(false));
+            });
 
             document.getElementById('copy-quote-btn').addEventListener('click', () => {
                 copyTextSafe(buildQuoteSummaryText(), 'Riepilogo preventivo copiato!');
@@ -3659,6 +4096,7 @@
                     closeAuthModal();
                     closeAdminModal();
                     closeAttachmentModal();
+                    closeOrderSuccess();
                 }
             });
         }
