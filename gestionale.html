@@ -1,0 +1,1623 @@
+<!DOCTYPE html>
+<html lang="it" class="overflow-x-hidden">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Gestionale Ordini &amp; Bobine — Lorenzo Russo 3D Lab</title>
+
+    <!-- Pagina privata admin: esclusa dai motori di ricerca -->
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#14161A">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="LR Gestionale">
+
+    <!-- Icona LR -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23272B33'/%3E%3Cpath d='M10 15H20V44H31V52H10V15Z' fill='none' stroke='%23F07F19' stroke-width='2.4'/%3E%3Cpath d='M34 16H47.5C53.2 16 57 19.6 57 25.5C57 30 54.4 33.4 50.5 34.7L57.5 52H49L43 36.5H41.5V52H34V16ZM41.5 22.5V30H46.8C49 30 50.2 28.5 50.2 26.2C50.2 24 49 22.5 46.8 22.5H41.5Z' fill='%23F07F19'/%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" sizes="180x180" href="https://lorenzorusso3d.it/logo.jpg">
+
+    <!-- Google Fonts coerenti con lorenzorusso3d.it -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Three.js per Anteprima 3D dei file .STL ricevuti dai clienti -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        studio: {
+                            bg: '#14161A',
+                            paper: '#1B1E24',
+                            panel: '#22262E',
+                            line: '#2D323D',
+                            ink: '#F2F1EC',
+                            muted: '#949AA6',
+                            orange: '#F07F19',
+                            orangeDeep: '#C76108'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace']
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        .drafting-bg {
+            background-color: #14161A;
+            background-image:
+                linear-gradient(to right, rgba(242, 241, 236, 0.025) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(242, 241, 236, 0.025) 1px, transparent 1px);
+            background-size: 28px 28px;
+        }
+        .tabular { font-variant-numeric: tabular-nums; }
+        #stl-preview-canvas-wrap canvas {
+            display: block;
+            width: 100% !important;
+            height: 100% !important;
+            touch-action: none;
+            cursor: grab;
+        }
+        #stl-preview-canvas-wrap canvas:active { cursor: grabbing; }
+        ::-webkit-scrollbar { width: 7px; height: 7px; }
+        ::-webkit-scrollbar-track { background: #14161A; }
+        ::-webkit-scrollbar-thumb { background: #2D323D; border-radius: 4px; }
+    </style>
+</head>
+<body class="drafting-bg text-studio-ink font-sans antialiased min-h-screen selection:bg-studio-orange selection:text-black">
+
+    <!-- =========================================================
+         SCHERMATA LOGIN ADMIN (VISIBILE FINCHÉ NON SEI CONNESSO)
+    ========================================================== -->
+    <section id="login-screen" class="min-h-screen flex items-center justify-center p-4">
+        <div class="w-full max-w-sm rounded-2xl bg-studio-paper border border-studio-line shadow-2xl overflow-hidden">
+            <div class="p-6 bg-[#171A20] border-b border-studio-line text-center space-y-2">
+                <div class="w-12 h-12 mx-auto rounded-xl bg-[#272B33] border border-studio-line flex items-center justify-center">
+                    <svg viewBox="0 0 64 64" class="w-8 h-8" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M11 16H20V43H30V50H11V16Z" stroke="#F07F19" stroke-width="2"/>
+                        <path d="M34 17H47C52.5 17 56 20.5 56 26C56 30.2 53.5 33.4 49.8 34.6L56.5 50H48.5L42.8 36H41V50H34V17ZM41 23V30H46.2C48.3 30 49.5 28.6 49.5 26.5C49.5 24.4 48.3 23 46.2 23H41Z" fill="#F07F19"/>
+                    </svg>
+                </div>
+                <h1 class="font-display text-xl font-bold text-studio-ink">Gestionale Lab LR</h1>
+                <p class="font-mono text-[11px] uppercase tracking-wider text-studio-orange">Ordini • File .STL • Bobine • Guadagni</p>
+            </div>
+
+            <form id="login-form" class="p-6 space-y-4">
+                <p class="text-xs text-studio-muted leading-relaxed">
+                    Accedi con la stessa Email e Password Admin del tuo sito: resterai connesso sul dispositivo.
+                </p>
+                <div>
+                    <label for="login-email" class="block font-mono text-[10px] uppercase text-studio-muted mb-1">Email Admin</label>
+                    <input id="login-email" type="email" required autocomplete="email" placeholder="m.lorenzorusso@gmail.com" class="w-full px-3.5 py-2.5 rounded-xl bg-studio-bg border border-studio-line font-mono text-sm text-studio-ink focus:border-studio-orange focus:outline-none">
+                </div>
+                <div>
+                    <label for="login-pass" class="block font-mono text-[10px] uppercase text-studio-muted mb-1">Password</label>
+                    <input id="login-pass" type="password" required autocomplete="current-password" placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-xl bg-studio-bg border border-studio-line font-mono text-sm text-studio-ink focus:border-studio-orange focus:outline-none">
+                    <p id="login-err" class="hidden text-xs text-red-400 font-mono mt-1.5">Credenziali non valide. Riprova.</p>
+                </div>
+                <button id="login-btn" type="submit" class="w-full py-3 rounded-xl bg-studio-orange hover:bg-[#ff8d29] text-black font-bold text-sm transition-colors">
+                    Apri Gestionale
+                </button>
+                <div class="text-center pt-1">
+                    <a href="https://lorenzorusso3d.it/" class="font-mono text-[11px] text-studio-muted hover:text-studio-orange">← Torna al sito pubblico</a>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         APP GESTIONALE PRINCIPALE (VISIBILE DOPO LOGIN)
+    ========================================================== -->
+    <div id="app-shell" class="hidden min-h-screen flex flex-col">
+
+        <!-- TOPBAR -->
+        <header class="sticky top-0 z-40 bg-studio-bg/95 backdrop-blur border-b border-studio-line">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                    <div class="w-9 h-9 rounded-lg bg-studio-paper border border-studio-orange/50 flex items-center justify-center shrink-0">
+                        <span class="font-display font-bold text-studio-orange text-sm">LR</span>
+                    </div>
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-2">
+                            <h1 class="font-display font-bold text-sm sm:text-base text-studio-ink truncate">Gestionale 3D Lab</h1>
+                            <span id="live-sync-dot" class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400 font-mono text-[10px] uppercase shrink-0">Live</span>
+                        </div>
+                        <p id="admin-user-label" class="font-mono text-[10px] text-studio-muted truncate">Connesso</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2 shrink-0">
+                    <a href="https://lorenzorusso3d.it/" target="_blank" rel="noopener" class="px-2.5 py-2 rounded-lg bg-studio-paper hover:bg-studio-panel border border-studio-line font-mono text-[11px] text-studio-muted hover:text-studio-ink transition-colors">
+                        Sito ↗
+                    </a>
+                    <a href="https://lorenzorusso3d.it/card.html" target="_blank" rel="noopener" class="px-2.5 py-2 rounded-lg bg-studio-paper hover:bg-studio-panel border border-studio-line font-mono text-[11px] text-studio-orange transition-colors">
+                        Pass ↗
+                    </a>
+                    <button id="logout-btn" type="button" class="px-2.5 py-2 rounded-lg bg-studio-paper hover:bg-red-500/15 border border-studio-line hover:border-red-500/40 font-mono text-[11px] text-studio-muted hover:text-red-400 transition-colors">
+                        Esci
+                    </button>
+                </div>
+            </div>
+
+            <!-- NAVIGAZIONE 3 TAB PRINCIPALI -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 flex gap-1.5 overflow-x-auto border-t border-studio-line/70">
+                <button id="nav-tab-orders" type="button" class="nav-tab-btn px-4 py-3 font-mono text-xs uppercase tracking-wider border-b-2 border-studio-orange text-studio-orange font-bold whitespace-nowrap flex items-center gap-2">
+                    <span>1. Ordini &amp; File STL</span>
+                    <span id="badge-new-orders" class="hidden px-1.5 py-0.5 rounded-full bg-studio-orange text-black text-[10px] font-bold">0</span>
+                </button>
+                <button id="nav-tab-spools" type="button" class="nav-tab-btn px-4 py-3 font-mono text-xs uppercase tracking-wider border-b-2 border-transparent text-studio-muted hover:text-studio-ink whitespace-nowrap flex items-center gap-2">
+                    <span>2. Scorte Bobine</span>
+                    <span id="badge-low-spools" class="hidden px-1.5 py-0.5 rounded-full bg-red-500 text-white text-[10px] font-bold">!</span>
+                </button>
+                <button id="nav-tab-finance" type="button" class="nav-tab-btn px-4 py-3 font-mono text-xs uppercase tracking-wider border-b-2 border-transparent text-studio-muted hover:text-studio-ink whitespace-nowrap">
+                    3. Guadagni &amp; Export
+                </button>
+            </div>
+        </header>
+
+        <!-- CONTENUTO PRINCIPALE -->
+        <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 flex-1 space-y-6">
+
+            <!-- KPI RIEPILOGO SEMPRE VISIBILE -->
+            <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+                <div class="rounded-xl bg-studio-paper border border-studio-line p-4">
+                    <div class="font-mono text-[10px] uppercase text-studio-muted">Nuovi / Da Confermare</div>
+                    <div id="kpi-new-count" class="font-display text-2xl sm:text-3xl font-bold text-studio-orange mt-1 tabular">0</div>
+                    <div class="text-[11px] text-studio-muted mt-0.5">Richieste in attesa</div>
+                </div>
+                <div class="rounded-xl bg-studio-paper border border-studio-line p-4">
+                    <div class="font-mono text-[10px] uppercase text-studio-muted">In Stampa / Pronti</div>
+                    <div id="kpi-active-count" class="font-display text-2xl sm:text-3xl font-bold text-sky-400 mt-1 tabular">0</div>
+                    <div class="text-[11px] text-studio-muted mt-0.5">Lavori attivi</div>
+                </div>
+                <div class="rounded-xl bg-studio-paper border border-studio-line p-4">
+                    <div class="font-mono text-[10px] uppercase text-studio-muted">Incasso Mese</div>
+                    <div id="kpi-month-rev" class="font-display text-2xl sm:text-3xl font-bold text-studio-ink mt-1 tabular">€ 0,00</div>
+                    <div id="kpi-month-orders" class="text-[11px] text-studio-muted mt-0.5">0 ordini pagati</div>
+                </div>
+                <div class="rounded-xl bg-studio-paper border border-emerald-500/35 p-4">
+                    <div class="font-mono text-[10px] uppercase text-emerald-400">Guadagno Netto Mese</div>
+                    <div id="kpi-month-net" class="font-display text-2xl sm:text-3xl font-bold text-emerald-400 mt-1 tabular">€ 0,00</div>
+                    <div class="text-[11px] text-studio-muted mt-0.5">Tolto costo filamento</div>
+                </div>
+            </section>
+
+            <!-- =========================================================
+                 TAB 1: ORDINI & FILE .STL DAL SITO
+            ========================================================== -->
+            <section id="panel-orders" class="space-y-5">
+
+                <!-- Barra azioni & filtri -->
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+                    <div class="flex flex-wrap gap-1.5" id="order-status-filters">
+                        <button type="button" data-filter="all" class="ord-filter-btn px-3 py-2 rounded-lg font-mono text-[11px] uppercase bg-studio-orange text-black font-bold">Tutti</button>
+                        <button type="button" data-filter="new" class="ord-filter-btn px-3 py-2 rounded-lg font-mono text-[11px] uppercase bg-studio-paper border border-studio-line text-studio-muted hover:text-studio-ink">Nuovi</button>
+                        <button type="button" data-filter="active" class="ord-filter-btn px-3 py-2 rounded-lg font-mono text-[11px] uppercase bg-studio-paper border border-studio-line text-studio-muted hover:text-studio-ink">In Corso</button>
+                        <button type="button" data-filter="ready" class="ord-filter-btn px-3 py-2 rounded-lg font-mono text-[11px] uppercase bg-studio-paper border border-studio-line text-studio-muted hover:text-studio-ink">Pronti</button>
+                        <button type="button" data-filter="paid" class="ord-filter-btn px-3 py-2 rounded-lg font-mono text-[11px] uppercase bg-studio-paper border border-studio-line text-studio-muted hover:text-studio-ink">Pagati</button>
+                    </div>
+
+                    <div class="flex items-center gap-2">
+                        <input id="order-search-input" type="search" placeholder="Cerca cliente, codice o file..." class="flex-1 md:w-60 px-3.5 py-2 rounded-lg bg-studio-paper border border-studio-line text-xs sm:text-sm text-studio-ink placeholder-studio-muted/60 focus:border-studio-orange focus:outline-none">
+                        <button id="open-manual-order-btn" type="button" class="px-3.5 py-2 rounded-lg bg-studio-orange hover:bg-[#ff8d29] text-black font-bold text-xs sm:text-sm shrink-0 transition-colors">
+                            + Ordine Manuale
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Lista Ordini -->
+                <div id="orders-list" class="space-y-4"></div>
+            </section>
+
+            <!-- =========================================================
+                 TAB 2: SCORTE BOBINE FILAMENTO
+            ========================================================== -->
+            <section id="panel-spools" class="hidden space-y-5">
+
+                <!-- Form aggiunta rapida bobina -->
+                <form id="add-spool-form" class="rounded-xl bg-studio-paper border border-studio-line p-4 sm:p-5 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h2 class="font-display font-bold text-base text-studio-ink">+ Aggiungi Bobina in Laboratorio</h2>
+                        <span class="font-mono text-[10px] text-studio-orange uppercase">Avviso automatico sotto 200g</span>
+                    </div>
+
+                    <div class="grid grid-cols-2 sm:grid-cols-6 gap-3 text-sm">
+                        <div class="col-span-2 sm:col-span-2">
+                            <label for="sp-name" class="block font-mono text-[10px] uppercase text-studio-muted mb-1">Colore / Nome *</label>
+                            <input id="sp-name" type="text" required placeholder="Es. Nero Opaco, Arancione LR..." class="w-full px-3 py-2 rounded-lg bg-studio-bg border border-studio-line text-studio-ink focus:border-studio-orange focus:outline-none">
+                        </div>
+                        <div>
+                            <label for="sp-mat" class="block font-mono text-[10px] uppercase text-studio-muted mb-1">Materiale</label>
+                            <select id="sp-mat" class="w-full px-3 py-2 rounded-lg bg-studio-bg border border-studio-line text-studio-ink focus:border-studio-orange focus:outline-none">
+                                <option value="PLA+">PLA+</option>
+                                <option value="PETG">PETG</option>
+                                <option value="TPU Flex">TPU Flex</option>
+                                <option value="ASA / ABS">ASA / ABS</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="sp-hex" class="block font-mono text-[10px] uppercase text-studio-muted mb-1">Tinta</label>
+                            <input id="sp-hex" type="color" value="#F07F19" class="w-full h-[38px] p-1 rounded-lg bg-studio-bg border border-studio-line cursor-pointer">
+                        </div>
+                        <div>
+                            <label for="sp-grams" class="block font-mono text-[10px] uppercase text-studio-muted mb-1">Grammi attuali</label>
+                            <input id="sp-grams" type="number" min="0" max="10000" value="1000" class="w-full px-3 py-2 rounded-lg bg-studio-bg border border-studio-line font-mono text-studio-ink focus:border-studio-orange focus:outline-none">
+                        </div>
+                        <div>
+                            <label for="sp-cost" class="block font-mono text-[10px] uppercase text-studio-muted mb-1">Costo €/kg</label>
+                            <input id="sp-cost" type="number" step="0.5" min="1" value="22" class="w-full px-3 py-2 rounded-lg bg-studio-bg border border-studio-line font-mono text-studio-ink focus:border-studio-orange focus:outline-none">
+                        </div>
+                    </div>
+
+                    <div class="flex justify-end">
+                        <button type="submit" class="px-5 py-2.5 rounded-lg bg-studio-orange hover:bg-[#ff8d29] text-black font-bold text-xs sm:text-sm transition-colors">
+                            Salva Bobina
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Griglia Bobine -->
+                <div id="spools-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+            </section>
+
+            <!-- =========================================================
+                 TAB 3: GUADAGNI, STORICO MENSILE & EXPORT CSV
+            ========================================================== -->
+            <section id="panel-finance" class="hidden space-y-5">
+                <div class="grid sm:grid-cols-3 gap-4">
+                    <div class="rounded-xl bg-studio-paper border border-studio-line p-5">
+                        <div class="font-mono text-[10px] uppercase text-studio-muted">Incasso Totale Storico</div>
+                        <div id="fin-total-rev" class="font-display text-3xl font-bold text-studio-ink mt-1 tabular">€ 0,00</div>
+                        <div id="fin-total-count" class="text-xs text-studio-muted mt-1">0 ordini pagati</div>
+                    </div>
+                    <div class="rounded-xl bg-studio-paper border border-studio-line p-5">
+                        <div class="font-mono text-[10px] uppercase text-studio-muted">Costi Filamento Stimati</div>
+                        <div id="fin-total-cost" class="font-display text-3xl font-bold text-studio-orange mt-1 tabular">€ 0,00</div>
+                        <div id="fin-total-grams" class="text-xs text-studio-muted mt-1">0 g stampati</div>
+                    </div>
+                    <div class="rounded-xl bg-studio-paper border border-emerald-500/40 p-5">
+                        <div class="font-mono text-[10px] uppercase text-emerald-400">Guadagno Netto Totale</div>
+                        <div id="fin-total-net" class="font-display text-3xl font-bold text-emerald-400 mt-1 tabular">€ 0,00</div>
+                        <div id="fin-avg-ticket" class="text-xs text-studio-muted mt-1">Scontrino medio: € 0,00</div>
+                    </div>
+                </div>
+
+                <div class="rounded-xl bg-studio-paper border border-studio-line overflow-hidden">
+                    <div class="px-5 py-4 bg-[#171A20] border-b border-studio-line flex flex-wrap items-center justify-between gap-3">
+                        <div>
+                            <h2 class="font-display font-bold text-base text-studio-ink">Riepilogo Mensile</h2>
+                            <p class="text-xs text-studio-muted">Calcolato sugli ordini contrassegnati come "Pagato".</p>
+                        </div>
+                        <button id="export-csv-btn" type="button" class="px-4 py-2 rounded-lg bg-studio-bg hover:bg-studio-panel border border-studio-orange/60 text-studio-orange font-mono text-xs font-semibold transition-colors">
+                            ↓ Esporta Ordini CSV (Excel)
+                        </button>
+                    </div>
+                    <div id="finance-monthly-list" class="divide-y divide-studio-line"></div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- =========================================================
+         MODALE 1: NUOVO ORDINE MANUALE (DA WHATSAPP / DAL VIVO)
+    ========================================================== -->
+    <div id="manual-order-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+        <div class="w-full max-w-lg max-h-[92vh] flex flex-col rounded-2xl bg-studio-paper border border-studio-line shadow-2xl overflow-hidden">
+            <div class="px-5 py-4 bg-[#171A20] border-b border-studio-line flex items-center justify-between">
+                <span class="font-display font-bold text-base text-studio-ink">+ Registra Ordine Manuale</span>
+                <button id="close-manual-modal-btn" type="button" class="w-8 h-8 rounded-lg hover:bg-studio-panel text-studio-muted hover:text-studio-ink flex items-center justify-center">✕</button>
+            </div>
+
+            <form id="manual-order-form" class="p-5 overflow-y-auto space-y-3.5 text-sm">
+                <div class="grid sm:grid-cols-2 gap-3">
+                    <div>
+                        <label for="mo-name" class="block font-mono text-[10px] uppercase text-studio-muted mb-1">Cliente (Nome e Cognome) *</label>
+                        <input id="mo-name" type="text" required placeholder="Es. Marco Rossi" class="w-full px-3 py-2.5 rounded-lg bg-studio-bg border border-studio-line text-studio-ink focus:border-studio-orange focus:outline-none">
+                    </div>
+                    <div>
+                        <label for="mo-phone" class="block font-mono text-[10px] uppercase text-studio-muted mb-1">WhatsApp / Tel</label>
+                        <input id="mo-phone" type="tel" placeholder="339..." class="w-full px-3 py-2.5 rounded-lg bg-studio-bg border border-studio-line font-mono text-xs text-studio-ink focus:border-studio-orange focus:outline-none">
+                    </div>
+                </div>
+
+                <div>
+                    <label for="mo-desc" class="block font-mono text-[10px] uppercase text-studio-muted mb-1">Pezzo / Descrizione *</label>
+                    <input id="mo-desc" type="text" required placeholder="Es. 20 Portachiavi NFC Bar Centrale" class="w-full px-3 py-2.5 rounded-lg bg-studio-bg border border-studio-line text-studio-ink focus:border-studio-orange focus:outline-none">
+                </div>
+
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                    <div>
+                        <label for="mo-mat" class="block font-mono text-[10px] uppercase text-studio-muted mb-1">Materiale</label>
+                        <select id="mo-mat" class="w-full px-2.5 py-2.5 rounded-lg bg-studio-bg border border-studio-line text-xs text-studio-ink focus:border-studio-orange focus:outline-none">
+                            <option value="PLA+">PLA+</option>
+                            <option value="PETG">PETG</option>
+                            <option value="TPU Flex">TPU Flex</option>
+                            <option value="ASA / ABS">ASA / ABS</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="mo-color" class="block font-mono text-[10px] uppercase text-studio-muted mb-1">Colore</label>
+                        <input id="mo-color" type="text" value="Nero Opaco" class="w-full px-2.5 py-2.5 rounded-lg bg-studio-bg border border-studio-line text-xs text-studio-ink focus:border-studio-orange focus:outline-none">
+                    </div>
+                    <div>
+                        <label for="mo-qty" class="block font-mono text-[10px] uppercase text-studio-muted mb-1">Quantità</label>
+                        <input id="mo-qty" type="number" min="1" value="1" class="w-full px-2.5 py-2.5 rounded-lg bg-studio-bg border border-studio-line font-mono text-xs text-studio-ink focus:border-studio-orange focus:outline-none">
+                    </div>
+                    <div>
+                        <label for="mo-grams" class="block font-mono text-[10px] uppercase text-studio-muted mb-1">Grammi tot.</label>
+                        <input id="mo-grams" type="number" min="1" value="50" class="w-full px-2.5 py-2.5 rounded-lg bg-studio-bg border border-studio-line font-mono text-xs text-studio-ink focus:border-studio-orange focus:outline-none">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label for="mo-price" class="block font-mono text-[10px] uppercase text-studio-muted mb-1">Prezzo concordato (€) *</label>
+                        <input id="mo-price" type="number" step="0.5" min="0" required value="15" class="w-full px-3 py-2.5 rounded-lg bg-studio-bg border border-studio-line font-mono text-studio-ink focus:border-studio-orange focus:outline-none">
+                    </div>
+                    <div>
+                        <label for="mo-status" class="block font-mono text-[10px] uppercase text-studio-muted mb-1">Stato iniziale</label>
+                        <select id="mo-status" class="w-full px-3 py-2.5 rounded-lg bg-studio-bg border border-studio-line text-xs text-studio-ink focus:border-studio-orange focus:outline-none">
+                            <option value="confirmed">Confermato</option>
+                            <option value="printing">In Stampa 🔥</option>
+                            <option value="ready">Pronto ✅</option>
+                            <option value="paid">Già Pagato 💰</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="pt-2 flex justify-end gap-2">
+                    <button id="cancel-manual-modal-btn" type="button" class="px-4 py-2.5 rounded-lg bg-studio-bg border border-studio-line text-xs text-studio-muted">Annulla</button>
+                    <button type="submit" class="px-5 py-2.5 rounded-lg bg-studio-orange hover:bg-[#ff8d29] text-black font-bold text-sm">Salva Ordine</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         MODALE 2: ANTEPRIMA 3D RAPIDA DEL FILE .STL ALLEGATO
+    ========================================================== -->
+    <div id="stl-viewer-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4">
+        <div class="w-full max-w-2xl rounded-2xl bg-studio-paper border border-studio-line shadow-2xl overflow-hidden">
+            <div class="px-5 py-3.5 bg-[#171A20] border-b border-studio-line flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                    <div id="stl-modal-name" class="font-mono text-xs sm:text-sm font-bold text-studio-ink truncate">modello.stl</div>
+                    <div id="stl-modal-dims" class="font-mono text-[10px] text-studio-orange">Caricamento...</div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                    <button id="stl-modal-dl-btn" type="button" class="px-3 py-1.5 rounded-lg bg-studio-orange text-black font-bold text-xs">↓ Scarica .STL</button>
+                    <button id="close-stl-modal-btn" type="button" class="w-8 h-8 rounded-lg bg-studio-paper border border-studio-line text-studio-muted hover:text-studio-ink flex items-center justify-center">✕</button>
+                </div>
+            </div>
+            <div id="stl-preview-canvas-wrap" class="w-full h-72 sm:h-96 relative bg-[#111317]">
+                <div class="pointer-events-none absolute bottom-3 left-3 px-2.5 py-1 rounded bg-black/70 font-mono text-[10px] text-studio-muted">
+                    Trascina per ruotare • Scroll/Pinch per zoom
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICA -->
+    <div id="toast" class="fixed bottom-4 right-4 left-4 sm:left-auto z-50 translate-y-24 opacity-0 pointer-events-none transition-all duration-300 sm:max-w-sm rounded-xl bg-studio-panel border border-studio-orange px-4 py-3 shadow-2xl flex items-center gap-3">
+        <span class="w-2 h-2 rounded-full bg-studio-orange shrink-0"></span>
+        <span id="toast-message" class="text-sm text-studio-ink font-medium"></span>
+    </div>
+
+    <!-- =========================================================
+         LOGICA GESTIONALE ORDINI + FILE STL + BOBINE + PASS SYNC
+    ========================================================== -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, getDoc, setDoc, deleteDoc, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        /* ------------------------------------------------------
+           1. CONFIGURAZIONE FIREBASE (STESSO PROGETTO lorenzorusso3d)
+        ------------------------------------------------------- */
+        const FIREBASE_CONFIG = {
+            apiKey: "AIzaSyCp-2X3mNWtN6FHsGhtbY1xpBOFA_gtwQQ",
+            authDomain: "lorenzorusso3d.firebaseapp.com",
+            projectId: "lorenzorusso3d",
+            storageBucket: "lorenzorusso3d.firebasestorage.app",
+            messagingSenderId: "1053430943063",
+            appId: "1:1053430943063:web:9649089e025b8a984a0212"
+        };
+        const appId = 'lorenzorusso3d';
+
+        let db = null;
+        let auth = null;
+        let currentUser = null;
+        let unsubOrders = null;
+        let unsubSpools = null;
+
+        const state = {
+            activeTab: 'orders',
+            orderFilter: 'all',
+            orders: [],
+            spools: [],
+            pendingDeleteOrderId: null,
+            pendingDeleteSpoolId: null,
+            cachedStlBytesByOrderId: {},
+            activePreviewOrder: null
+        };
+
+        /* ------------------------------------------------------
+           2. UTILITY BASE
+        ------------------------------------------------------- */
+        let toastTimer = null;
+        function showToast(msg) {
+            const el = document.getElementById('toast');
+            const txt = document.getElementById('toast-message');
+            if (!el || !txt) return;
+            txt.textContent = msg;
+            el.classList.remove('translate-y-24', 'opacity-0', 'pointer-events-none');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                el.classList.add('translate-y-24', 'opacity-0', 'pointer-events-none');
+            }, 3400);
+        }
+
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function formatEuro(val) {
+            return '€ ' + Number(val || 0).toFixed(2).replace('.', ',');
+        }
+
+        function formatDateShort(ts) {
+            if (!ts) return '—';
+            const d = new Date(ts);
+            return d.toLocaleDateString('it-IT', { day: '2-digit', month: 'short' }) + ' ' +
+                   d.toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' });
+        }
+
+        function formatBytes(bytes) {
+            if (!bytes) return '0 KB';
+            if (bytes < 1024 * 1024) return `${Math.max(1, Math.round(bytes / 1024))} KB`;
+            return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+        }
+
+        function slugifyName(name) {
+            return String(name || '')
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .toLowerCase()
+                .replace(/[^a-z0-9]+/g, '-')
+                .replace(/^-+|-+$/g, '')
+                .slice(0, 48);
+        }
+
+        function cleanPhoneForWa(raw) {
+            let digits = String(raw || '').replace(/[^\d]/g, '');
+            if (digits.length === 10 && digits.startsWith('3')) {
+                digits = '39' + digits;
+            }
+            return digits;
+        }
+
+        function ordersCol() { return collection(db, 'artifacts', appId, 'public', 'data', 'orders'); }
+        function orderDocRef(id) { return doc(db, 'artifacts', appId, 'public', 'data', 'orders', id); }
+        function chunkDocRef(orderId, idx) { return doc(db, 'artifacts', appId, 'public', 'data', 'order_file_chunks', `${orderId}_chunk_${idx}`); }
+        function spoolsCol() { return collection(db, 'artifacts', appId, 'public', 'data', 'spools'); }
+        function spoolDocRef(id) { return doc(db, 'artifacts', appId, 'public', 'data', 'spools', id); }
+        function passClientDocRef(slug) { return doc(db, 'artifacts', appId, 'public', 'data', 'pass_clients', slug); }
+
+        /* ------------------------------------------------------
+           3. RICOSTRUZIONE & DECOMPRESSIONE FILE .STL DA FIRESTORE
+        ------------------------------------------------------- */
+        function base64ToUint8(b64) {
+            const bin = atob(b64);
+            const len = bin.length;
+            const out = new Uint8Array(len);
+            for (let i = 0; i < len; i++) {
+                out[i] = bin.charCodeAt(i);
+            }
+            return out;
+        }
+
+        async function decompressGzip(bytes, isCompressed) {
+            if (!isCompressed) return bytes;
+            if (typeof DecompressionStream === 'undefined') {
+                throw new Error('Questo browser non supporta la decompressione gzip.');
+            }
+            const ds = new DecompressionStream('gzip');
+            const writer = ds.writable.getWriter();
+            writer.write(bytes);
+            writer.close();
+            const buf = await new Response(ds.readable).arrayBuffer();
+            return new Uint8Array(buf);
+        }
+
+        async function fetchOrderStlBytes(order) {
+            if (state.cachedStlBytesByOrderId[order.id]) {
+                return state.cachedStlBytesByOrderId[order.id];
+            }
+            const att = order.stlAttachment;
+            if (!att || !att.hasFile || !att.chunkCount) {
+                throw new Error('Nessun file STL allegato a questo ordine.');
+            }
+            let fullB64 = '';
+            for (let i = 0; i < att.chunkCount; i++) {
+                const snap = await getDoc(chunkDocRef(order.id, i));
+                if (!snap.exists()) {
+                    throw new Error(`Blocco file mancante (${i + 1}/${att.chunkCount}).`);
+                }
+                fullB64 += snap.data().data || '';
+            }
+            const packedBytes = base64ToUint8(fullB64);
+            const rawBytes = await decompressGzip(packedBytes, Boolean(att.compressed));
+            state.cachedStlBytesByOrderId[order.id] = rawBytes;
+            return rawBytes;
+        }
+
+        async function downloadOrderStl(order) {
+            showToast(`Preparazione "${order.stlAttachment.fileName}"...`);
+            try {
+                const rawBytes = await fetchOrderStlBytes(order);
+                const blob = new Blob([rawBytes], { type: 'application/octet-stream' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = order.stlAttachment.fileName || `${order.orderCode}.stl`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                setTimeout(() => URL.revokeObjectURL(url), 3000);
+                showToast(`Scaricato "${order.stlAttachment.fileName}" pronto per lo slicer!`);
+            } catch (err) {
+                console.error('Errore download STL:', err);
+                showToast(err?.message || 'Errore nel recupero del file .STL.');
+            }
+        }
+
+        /* ------------------------------------------------------
+           4. MINI VIEWER 3D THREE.JS PER VEDERE L'.STL NEL GESTIONALE
+        ------------------------------------------------------- */
+        let pvScene = null, pvCam = null, pvRend = null, pvMesh = null;
+        let pvDrag = false, pvPrev = { x: 0, y: 0 }, pvPinchDist = null;
+        let pvRotX = 0.45, pvRotY = 0.65, pvRad = 120;
+
+        function ensurePreviewViewerInit() {
+            if (pvRend || typeof THREE === 'undefined') return;
+            const wrap = document.getElementById('stl-preview-canvas-wrap');
+            pvScene = new THREE.Scene();
+            pvScene.background = new THREE.Color(0x111317);
+
+            const w = wrap.clientWidth || 500;
+            const h = wrap.clientHeight || 340;
+            pvCam = new THREE.PerspectiveCamera(42, w / h, 0.5, 3000);
+            pvRend = new THREE.WebGLRenderer({ antialias: true });
+            pvRend.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+            pvRend.setSize(w, h, false);
+            wrap.appendChild(pvRend.domElement);
+
+            pvScene.add(new THREE.AmbientLight(0xffffff, 0.6));
+            const l1 = new THREE.DirectionalLight(0xffffff, 0.85);
+            l1.position.set(100, 140, 100);
+            pvScene.add(l1);
+            const l2 = new THREE.DirectionalLight(0xf07f19, 0.35);
+            l2.position.set(-100, 60, -80);
+            pvScene.add(l2);
+            pvScene.add(new THREE.GridHelper(180, 18, 0x3b4250, 0x22262e));
+
+            const dom = pvRend.domElement;
+            dom.addEventListener('mousedown', (e) => { pvDrag = true; pvPrev = { x: e.clientX, y: e.clientY }; });
+            window.addEventListener('mouseup', () => { pvDrag = false; });
+            window.addEventListener('mousemove', (e) => {
+                if (!pvDrag) return;
+                pvRotY -= (e.clientX - pvPrev.x) * 0.008;
+                pvRotX = Math.max(-0.2, Math.min(1.45, pvRotX + (e.clientY - pvPrev.y) * 0.008));
+                pvPrev = { x: e.clientX, y: e.clientY };
+            });
+            dom.addEventListener('wheel', (e) => {
+                e.preventDefault();
+                pvRad = Math.max(25, Math.min(900, pvRad * (1 + e.deltaY * 0.001)));
+            }, { passive: false });
+            dom.addEventListener('touchstart', (e) => {
+                if (e.touches.length === 1) {
+                    pvDrag = true;
+                    pvPrev = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+                } else if (e.touches.length === 2) {
+                    pvDrag = false;
+                    pvPinchDist = Math.hypot(
+                        e.touches[0].clientX - e.touches[1].clientX,
+                        e.touches[0].clientY - e.touches[1].clientY
+                    );
+                }
+            }, { passive: true });
+            dom.addEventListener('touchmove', (e) => {
+                if (e.touches.length === 1 && pvDrag) {
+                    pvRotY -= (e.touches[0].clientX - pvPrev.x) * 0.01;
+                    pvRotX = Math.max(-0.2, Math.min(1.45, pvRotX + (e.touches[0].clientY - pvPrev.y) * 0.01));
+                    pvPrev = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+                } else if (e.touches.length === 2 && pvPinchDist) {
+                    const dist = Math.hypot(
+                        e.touches[0].clientX - e.touches[1].clientX,
+                        e.touches[0].clientY - e.touches[1].clientY
+                    );
+                    const scale = pvPinchDist / Math.max(dist, 1);
+                    pvRad = Math.max(25, Math.min(900, pvRad * scale));
+                    pvPinchDist = dist;
+                }
+            }, { passive: true });
+            dom.addEventListener('touchend', () => {
+                pvDrag = false;
+                pvPinchDist = null;
+            });
+                pvMesh = new THREE.Mesh(geom, mat);
+                pvMesh.userData.cy = size.y * 0.45;
+                pvScene.add(pvMesh);
+
+                pvRad = Math.max(size.x, size.y, size.z, 25) * 2.15;
+                pvRotX = 0.42;
+                pvRotY = 0.65;
+                document.getElementById('stl-modal-dims').textContent =
+                    `${order.stlAttachment.dimsText || ''} • ${formatBytes(order.stlAttachment.originalSize)}`;
+            } catch (err) {
+                console.error(err);
+                document.getElementById('stl-modal-dims').textContent = 'Errore anteprima 3D: usa Scarica .STL';
+            }
+        }
+
+        /* ------------------------------------------------------
+           5. SINCRONIZZAZIONE 1-TAP COL PASS CLIENTI (card.html)
+        ------------------------------------------------------- */
+        async function syncOrderWithPassClient(order) {
+            const slug = slugifyName(order.clientName);
+            if (!slug || !db || !currentUser) return;
+            try {
+                const ref = passClientDocRef(slug);
+                const snap = await getDoc(ref);
+                const jobTitle = order.stlAttachment?.fileName
+                    ? `${order.stlAttachment.fileName.replace(/\.stl$/i, '')} (${order.materialName})`
+                    : `${order.materialName} ${order.colorName} (${order.qty} pz)`;
+
+                const passStatus = order.status === 'printing'
+                    ? 'printing'
+                    : (order.status === 'ready' ? 'ready' : (order.status === 'confirmed' ? 'cad' : 'idle'));
+
+                const historyEntry = {
+                    id: `ord-${order.id}`,
+                    title: jobTitle,
+                    material: `${order.materialName || 'FDM'} ${order.colorName || ''}`.trim(),
+                    date: new Date().toLocaleDateString('it-IT', { day: '2-digit', month: 'short' })
+                };
+
+                const shouldAwardStamp = order.status === 'paid' && !order.passStampAwarded;
+
+                if (!snap.exists()) {
+                    await setDoc(ref, {
+                        name: order.clientName,
+                        stamps: shouldAwardStamp ? 1 : 0,
+                        totalPaid: shouldAwardStamp ? 1 : 0,
+                        freeRewardsRedeemed: 0,
+                        status: passStatus,
+                        currentJob: passStatus === 'idle' ? '' : jobTitle,
+                        currentNote: `Ordine #${order.orderCode}`,
+                        history: [historyEntry],
+                        referredBy: '',
+                        referredByName: '',
+                        referralRewarded: false,
+                        referralsCount: 0,
+                        firstOrderDiscountAvailable: false,
+                        createdAt: Date.now(),
+                        updatedAt: Date.now()
+                    });
+                    await setDoc(orderDocRef(order.id), {
+                        passSynced: true,
+                        passStampAwarded: Boolean(shouldAwardStamp),
+                        updatedAt: Date.now()
+                    }, { merge: true });
+                    showToast(shouldAwardStamp
+                        ? `Creato Pass di ${order.clientName} con +1 Timbro!`
+                        : `Creato Pass di ${order.clientName} e sincronizzato!`);
+                    return;
+                }
+
+                const prev = snap.data();
+                const prevHistory = Array.isArray(prev.history) ? prev.history : [];
+                const alreadyInHistory = prevHistory.some((h) => h.id === historyEntry.id);
+                const nextHistory = alreadyInHistory
+                    ? prevHistory
+                    : [historyEntry, ...prevHistory].slice(0, 20);
+
+                const patch = {
+                    status: passStatus,
+                    currentJob: passStatus === 'idle' ? '' : jobTitle,
+                    currentNote: `Ordine #${order.orderCode}`,
+                    history: nextHistory,
+                    updatedAt: Date.now()
+                };
+
+                let autoBonusReferrerName = '';
+
+                // Se l'ordine è segnato Pagato e non ha ancora accreditato il timbro -> +1 Timbro + bonus amico automatico!
+                if (shouldAwardStamp) {
+                    patch.stamps = Math.min(10, Number(prev.stamps || 0) + 1);
+                    patch.totalPaid = Number(prev.totalPaid || 0) + 1;
+                    patch.firstOrderDiscountAvailable = false;
+
+                    if (prev.referredBy && !prev.referralRewarded) {
+                        try {
+                            const invSnap = await getDoc(passClientDocRef(prev.referredBy));
+                            if (invSnap.exists()) {
+                                const inv = invSnap.data();
+                                await setDoc(passClientDocRef(prev.referredBy), {
+                                    stamps: Math.min(10, Number(inv.stamps || 0) + 1),
+                                    referralsCount: Number(inv.referralsCount || 0) + 1,
+                                    updatedAt: Date.now()
+                                }, { merge: true });
+                                autoBonusReferrerName = inv.name || prev.referredByName || 'l\'amico';
+                            }
+                            patch.referralRewarded = true;
+                        } catch (_) {}
+                    }
+                }
+
+                await setDoc(ref, patch, { merge: true });
+                await setDoc(orderDocRef(order.id), {
+                    passSynced: true,
+                    passStampAwarded: Boolean(order.passStampAwarded || shouldAwardStamp),
+                    updatedAt: Date.now()
+                }, { merge: true });
+
+                if (shouldAwardStamp && autoBonusReferrerName) {
+                    showToast(`Pass di ${order.clientName} timbrato (+1) + bonus automatico a ${autoBonusReferrerName}!`);
+                } else if (shouldAwardStamp) {
+                    showToast(`Pass di ${order.clientName} aggiornato (+1 Timbro + salvato in Ristampa 1-Clic)!`);
+                } else {
+                    showToast(`Stato live aggiornato sul Pass di ${order.clientName}!`);
+                }
+            } catch (err) {
+                console.error('Errore sync Pass:', err);
+                showToast('Errore sincronizzazione col Pass Clienti.');
+            }
+        }
+
+        /* ------------------------------------------------------
+           6. RENDERING KPI, ORDINI, BOBINE E FINANZA
+        ------------------------------------------------------- */
+        function updateDashboardKPIs() {
+            const now = new Date();
+            const curMonthKey = `${now.getFullYear()}-${now.getMonth()}`;
+
+            let newCount = 0;
+            let activeCount = 0;
+            let monthRev = 0;
+            let monthCost = 0;
+            let monthPaidCount = 0;
+
+            let totalRev = 0;
+            let totalCost = 0;
+            let totalGrams = 0;
+            let totalPaidCount = 0;
+            const byMonth = {};
+
+            state.orders.forEach((o) => {
+                if (o.status === 'new') newCount++;
+                if (o.status === 'confirmed' || o.status === 'printing' || o.status === 'ready') activeCount++;
+
+                if (o.status === 'paid') {
+                    const price = Number(o.finalPrice || 0);
+                    const cost = Number(o.estMaterialCost || 0);
+                    const grams = Number(o.estTotalGrams || 0);
+                    const d = new Date(o.paidAt || o.createdAt || Date.now());
+                    const mKey = `${d.getFullYear()}-${d.getMonth()}`;
+
+                    totalRev += price;
+                    totalCost += cost;
+                    totalGrams += grams;
+                    totalPaidCount++;
+
+                    if (mKey === curMonthKey) {
+                        monthRev += price;
+                        monthCost += cost;
+                        monthPaidCount++;
+                    }
+
+                    if (!byMonth[mKey]) {
+                        byMonth[mKey] = {
+                            sortKey: d.getFullYear() * 100 + d.getMonth(),
+                            label: d.toLocaleDateString('it-IT', { month: 'long', year: 'numeric' }),
+                            rev: 0,
+                            cost: 0,
+                            count: 0
+                        };
+                    }
+                    byMonth[mKey].rev += price;
+                    byMonth[mKey].cost += cost;
+                    byMonth[mKey].count++;
+                }
+            });
+
+            document.getElementById('kpi-new-count').textContent = String(newCount);
+            document.getElementById('kpi-active-count').textContent = String(activeCount);
+            document.getElementById('kpi-month-rev').textContent = formatEuro(monthRev);
+            document.getElementById('kpi-month-orders').textContent = `${monthPaidCount} ordini pagati`;
+            document.getElementById('kpi-month-net').textContent = formatEuro(Math.max(0, monthRev - monthCost));
+
+            const badgeNew = document.getElementById('badge-new-orders');
+            badgeNew.textContent = String(newCount);
+            badgeNew.classList.toggle('hidden', newCount === 0);
+
+            const lowSpoolsCount = state.spools.filter((s) => Number(s.remainingGrams || 0) <= 200).length;
+            document.getElementById('badge-low-spools').classList.toggle('hidden', lowSpoolsCount === 0);
+
+            // Aggiorna anche Tab Finanza
+            document.getElementById('fin-total-rev').textContent = formatEuro(totalRev);
+            document.getElementById('fin-total-count').textContent = `${totalPaidCount} ordini pagati`;
+            document.getElementById('fin-total-cost').textContent = formatEuro(totalCost);
+            document.getElementById('fin-total-grams').textContent = `${totalGrams} g stampati`;
+            document.getElementById('fin-total-net').textContent = formatEuro(Math.max(0, totalRev - totalCost));
+            document.getElementById('fin-avg-ticket').textContent = `Scontrino medio: ${formatEuro(totalPaidCount ? totalRev / totalPaidCount : 0)}`;
+
+            const monthlyEl = document.getElementById('finance-monthly-list');
+            const monthsArr = Object.values(byMonth).sort((a, b) => b.sortKey - a.sortKey);
+            monthlyEl.innerHTML = '';
+            if (monthsArr.length === 0) {
+                monthlyEl.innerHTML = `<div class="p-6 text-center font-mono text-xs text-studio-muted">Nessun ordine ancora segnato come "Pagato".</div>`;
+            } else {
+                monthsArr.forEach((m) => {
+                    const row = document.createElement('div');
+                    row.className = 'px-5 py-4 flex flex-wrap items-center justify-between gap-3';
+                    row.innerHTML = `
+                        <div>
+                            <div class="font-display font-semibold text-sm text-studio-ink capitalize">${escapeHtml(m.label)}</div>
+                            <div class="font-mono text-[11px] text-studio-muted">${m.count} ordini completati</div>
+                        </div>
+                        <div class="flex items-center gap-5 font-mono text-xs sm:text-sm tabular">
+                            <div class="text-right">
+                                <div class="text-[10px] text-studio-muted">INCASSO</div>
+                                <div class="text-studio-ink font-semibold">${formatEuro(m.rev)}</div>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-[10px] text-emerald-400">NETTO</div>
+                                <div class="text-emerald-400 font-bold">${formatEuro(Math.max(0, m.rev - m.cost))}</div>
+                            </div>
+                        </div>
+                    `;
+                    monthlyEl.appendChild(row);
+                });
+            }
+        }
+
+        function findBestSpoolForOrder(order) {
+            const matLower = String(order.materialName || '').toLowerCase();
+            const colLower = String(order.colorName || '').toLowerCase();
+            return state.spools.find((s) =>
+                String(s.material || '').toLowerCase().includes(matLower.split(' ')[0]) &&
+                String(s.name || '').toLowerCase().includes(colLower.split(' ')[0])
+            ) || state.spools.find((s) =>
+                String(s.material || '').toLowerCase().includes(matLower.split(' ')[0])
+            ) || state.spools[0] || null;
+        }
+
+        function renderOrdersList() {
+            const container = document.getElementById('orders-list');
+            const q = (document.getElementById('order-search-input')?.value || '').trim().toLowerCase();
+            if (!container) return;
+
+            const filtered = state.orders.filter((o) => {
+                if (state.orderFilter === 'new' && o.status !== 'new') return false;
+                if (state.orderFilter === 'active' && !['confirmed', 'printing'].includes(o.status)) return false;
+                if (state.orderFilter === 'ready' && o.status !== 'ready') return false;
+                if (state.orderFilter === 'paid' && o.status !== 'paid') return false;
+                if (q) {
+                    const hay = `${o.orderCode} ${o.clientName} ${o.materialName} ${o.colorName} ${o.stlAttachment?.fileName || ''} ${o.clientNotes || ''}`.toLowerCase();
+                    if (!hay.includes(q)) return false;
+                }
+                return true;
+            });
+
+            container.innerHTML = '';
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="rounded-xl bg-studio-paper border border-dashed border-studio-line p-10 text-center space-y-2">
+                        <p class="font-display font-semibold text-base text-studio-ink">Nessun ordine in questa vista</p>
+                        <p class="text-xs text-studio-muted">Appena un cliente invia una richiesta da <span class="font-mono text-studio-orange">lorenzorusso3d.it</span>, comparirà qui in tempo reale col suo file .STL!</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const statusBadgeMap = {
+                new: { label: 'NUOVO', cls: 'bg-studio-orange text-black' },
+                confirmed: { label: 'CONFERMATO', cls: 'bg-sky-500/20 text-sky-300 border border-sky-400/50' },
+                printing: { label: 'IN STAMPA 🔥', cls: 'bg-studio-orange/20 text-studio-orange border border-studio-orange' },
+                ready: { label: 'PRONTO ✅', cls: 'bg-emerald-500/20 text-emerald-300 border border-emerald-400' },
+                paid: { label: 'PAGATO 💰', cls: 'bg-emerald-500 text-black' },
+                cancelled: { label: 'ANNULLATO', cls: 'bg-red-500/20 text-red-400 border border-red-500/40' }
+            };
+
+            filtered.forEach((order) => {
+                const sb = statusBadgeMap[order.status] || statusBadgeMap.new;
+                const isConfirmDel = state.pendingDeleteOrderId === order.id;
+                const waDigits = cleanPhoneForWa(order.clientPhone);
+                const att = order.stlAttachment || {};
+                const suggestedSpool = findBestSpoolForOrder(order);
+
+                const confirmMsg = encodeURIComponent(
+                    `Ciao ${order.clientName.split(' ')[0]}! Ho verificato la tua richiesta #${order.orderCode} (${order.materialName} ${order.colorName}, ${order.qty} pz). ` +
+                    `Il prezzo definitivo confermato è ${formatEuro(order.finalPrice)}. Fammi sapere se posso avviare la stampa!`
+                );
+
+                const readyMsg = encodeURIComponent(
+                    `Ciao ${order.clientName.split(' ')[0]}! Il tuo ordine #${order.orderCode} è PRONTO ✅ (${formatEuro(order.finalPrice)}). Quando vuoi ci organizziamo per ritiro/spedizione!`
+                );
+
+                const card = document.createElement('article');
+                card.className = `rounded-2xl bg-studio-paper border ${order.status === 'new' ? 'border-studio-orange/70' : 'border-studio-line'} overflow-hidden`;
+
+                const statusBtnHtml = (key, label) => {
+                    const active = order.status === key;
+                    return `<button type="button" data-st="${key}" class="ord-st-btn py-2 px-2 rounded-lg font-mono text-[10px] font-bold transition-colors ${active ? 'bg-studio-orange text-black' : 'bg-studio-bg hover:bg-studio-panel border border-studio-line text-studio-muted hover:text-studio-ink'}">${label}</button>`;
+                };
+
+                card.innerHTML = `
+                    <!-- Intestazione Ordine -->
+                    <div class="px-4 sm:px-5 py-3.5 bg-[#171A20] border-b border-studio-line flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="px-2 py-0.5 rounded font-mono text-[10px] font-bold ${sb.cls}">${sb.label}</span>
+                            <span class="font-mono text-xs font-bold text-studio-ink">#${escapeHtml(order.orderCode)}</span>
+                            <span class="font-mono text-[11px] text-studio-muted">• ${escapeHtml(formatDateShort(order.createdAt))}</span>
+                            ${order.source === 'manuale' ? `<span class="px-1.5 py-0.5 rounded bg-studio-bg border border-studio-line font-mono text-[9px] text-studio-muted">MANUALE</span>` : ''}
+                        </div>
+
+                        <div class="flex items-center gap-1.5">
+                            ${waDigits ? `
+                                <a href="https://wa.me/${waDigits}?text=${order.status === 'ready' ? readyMsg : confirmMsg}" target="_blank" rel="noopener" class="px-2.5 py-1.5 rounded-lg bg-[#25D366]/15 hover:bg-[#25D366]/25 border border-[#25D366]/45 text-[#25D366] font-mono text-[10px] font-bold transition-colors">
+                                    ${order.status === 'ready' ? 'WA Pronto ↗' : 'WA Conferma ↗'}
+                                </a>
+                            ` : ''}
+                            ${order.clientEmail ? `
+                                <a href="mailto:${encodeURIComponent(order.clientEmail)}?subject=${encodeURIComponent(`Conferma Ordine 3D #${order.orderCode} — Lorenzo Russo 3D Lab`)}" class="px-2.5 py-1.5 rounded-lg bg-studio-bg hover:bg-studio-panel border border-studio-line font-mono text-[10px] text-studio-muted hover:text-studio-ink transition-colors">
+                                    Mail
+                                </a>
+                            ` : ''}
+                        </div>
+                    </div>
+
+                    <!-- Corpo Ordine -->
+                    <div class="p-4 sm:p-5 space-y-4">
+                        <div class="grid lg:grid-cols-12 gap-4 items-start">
+
+                            <!-- Cliente & Specifiche -->
+                            <div class="lg:col-span-7 space-y-2.5 min-w-0">
+                                <div>
+                                    <div class="font-display font-bold text-lg text-studio-ink">${escapeHtml(order.clientName)}</div>
+                                    <div class="font-mono text-xs text-studio-muted flex flex-wrap gap-x-3 gap-y-0.5 mt-0.5">
+                                        ${order.clientPhone ? `<span>Tel: <strong class="text-studio-ink">${escapeHtml(order.clientPhone)}</strong></span>` : ''}
+                                        ${order.clientEmail ? `<span>${escapeHtml(order.clientEmail)}</span>` : ''}
+                                    </div>
+                                </div>
+
+                                <!-- Chip specifiche -->
+                                <div class="flex flex-wrap items-center gap-2 text-xs">
+                                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-studio-bg border border-studio-line font-mono">
+                                        <span class="w-2.5 h-2.5 rounded-full border border-white/25" style="background-color:${escapeHtml(order.colorHex || '#F07F19')}"></span>
+                                        <strong class="text-studio-ink">${escapeHtml(order.materialName)}</strong>
+                                        <span class="text-studio-muted">${escapeHtml(order.colorName)}</span>
+                                    </span>
+                                    ${order.isCustomColor ? `<span class="px-2 py-1 rounded-md bg-amber-500/15 border border-amber-400/40 font-mono text-[10px] text-amber-300 font-semibold">COLORE DA ORDINARE</span>` : ''}
+                                    <span class="px-2.5 py-1 rounded-md bg-studio-bg border border-studio-line font-mono text-studio-ink">Qty: ${order.qty || 1}</span>
+                                    <span class="px-2.5 py-1 rounded-md bg-studio-bg border border-studio-line font-mono text-studio-orange">~${order.estTotalGrams || 0}g tot</span>
+                                    ${order.layer ? `<span class="px-2.5 py-1 rounded-md bg-studio-bg border border-studio-line font-mono text-studio-muted">${escapeHtml(order.layer)} • ${order.infill || 20}%</span>` : ''}
+                                    ${order.hasPass ? `<span class="px-2 py-1 rounded-md bg-studio-orange/20 border border-studio-orange/50 font-mono text-[10px] text-studio-orange font-bold">PASS -5%</span>` : ''}
+                                    ${order.urgency === 'express' ? `<span class="px-2 py-1 rounded-md bg-red-500/15 border border-red-400/40 font-mono text-[10px] text-red-300 font-bold">EXPRESS</span>` : ''}
+                                </div>
+
+                                ${order.clientNotes ? `
+                                    <div class="p-3 rounded-lg bg-studio-bg/80 border border-studio-line text-xs text-studio-ink leading-relaxed">
+                                        <span class="font-mono text-[10px] uppercase text-studio-muted block mb-0.5">Note cliente / Descrizione</span>
+                                        ${escapeHtml(order.clientNotes)}
+                                    </div>
+                                ` : ''}
+                            </div>
+
+                            <!-- File STL + Prezzo & Azioni Lab -->
+                            <div class="lg:col-span-5 space-y-3">
+                                <!-- BOX FILE STL -->
+                                ${att.hasFile ? `
+                                    <div class="p-3.5 rounded-xl bg-studio-bg border border-studio-orange/50 space-y-2.5">
+                                        <div class="flex items-center justify-between gap-2">
+                                            <div class="min-w-0">
+                                                <div class="font-mono text-[10px] uppercase text-studio-orange font-bold">File .STL Allegato</div>
+                                                <div class="font-mono text-xs text-studio-ink truncate mt-0.5">${escapeHtml(att.fileName)}</div>
+                                                <div class="font-mono text-[10px] text-studio-muted">${escapeHtml(att.dimsText || '')} • ${formatBytes(att.originalSize)}</div>
+                                            </div>
+                                        </div>
+                                        <div class="grid grid-cols-2 gap-2">
+                                            <button type="button" class="ord-dl-stl-btn py-2 px-3 rounded-lg bg-studio-orange hover:bg-[#ff8d29] text-black font-bold text-xs transition-colors">
+                                                ↓ Scarica .STL
+                                            </button>
+                                            <button type="button" class="ord-preview-stl-btn py-2 px-3 rounded-lg bg-studio-paper hover:bg-studio-panel border border-studio-line text-studio-ink font-mono text-xs transition-colors">
+                                                👁 Vista 3D
+                                            </button>
+                                        </div>
+                                    </div>
+                                ` : `
+                                    <div class="p-3 rounded-xl bg-studio-bg/60 border border-dashed border-studio-line font-mono text-[11px] text-studio-muted">
+                                        ${att.oversizedNote ? escapeHtml(att.oversizedNote) : `Nessun file .STL allegato ${order.sizePreset ? `(${escapeHtml(order.sizePreset)})` : ''}`}
+                                    </div>
+                                `}
+
+                                <!-- BOX PREZZO DEFINITIVO -->
+                                <div class="p-3 rounded-xl bg-studio-bg border border-studio-line flex items-center justify-between gap-3">
+                                    <div>
+                                        <div class="font-mono text-[10px] uppercase text-studio-muted">Prezzo Finale (€)</div>
+                                        ${Number(order.estPriceMin) > 0 && Number(order.estPriceMax) > 0 ? `
+                                            <div class="font-mono text-[10px] text-studio-muted mt-0.5">Stima sito: ${formatEuro(order.estPriceMin)} – ${formatEuro(order.estPriceMax)}</div>
+                                        ` : ''}
+                                        <div class="font-mono text-[10px] text-emerald-400 mt-0.5">
+                                            Netto stimato: ${formatEuro(Math.max(0, Number(order.finalPrice || 0) - Number(order.estMaterialCost || 0)))}
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center gap-1.5">
+                                        <input type="number" step="0.5" min="0" class="ord-price-input w-24 px-2.5 py-1.5 rounded-lg bg-studio-paper border border-studio-line font-mono text-sm font-bold text-studio-ink text-right focus:border-studio-orange focus:outline-none tabular" value="${Number(order.finalPrice || 0)}">
+                                        <button type="button" class="ord-save-price-btn px-2.5 py-1.5 rounded-lg bg-studio-paper hover:bg-studio-panel border border-studio-orange/50 text-studio-orange font-mono text-[11px] font-bold">
+                                            OK
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- BARRA STATI 1-TAP -->
+                        <div class="grid grid-cols-3 sm:grid-cols-6 gap-1.5 pt-3 border-t border-studio-line">
+                            ${statusBtnHtml('new', 'Nuovo')}
+                            ${statusBtnHtml('confirmed', 'Confermato')}
+                            ${statusBtnHtml('printing', 'Stampa 🔥')}
+                            ${statusBtnHtml('ready', 'Pronto ✅')}
+                            ${statusBtnHtml('paid', 'Pagato 💰')}
+                            ${statusBtnHtml('cancelled', 'Annulla')}
+                        </div>
+
+                        <!-- AUTOMAZIONI 1-TAP: SCALA BOBINA + SINCRONIZZA PASS + ELIMINA -->
+                        <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+                            <div class="flex flex-wrap items-center gap-2">
+                                ${order.spoolDeducted ? `
+                                    <span class="px-2.5 py-1.5 rounded-lg bg-emerald-500/15 border border-emerald-500/35 font-mono text-[10px] text-emerald-300">
+                                        ✓ Bobina scalata (-${order.estTotalGrams || 0}g)
+                                    </span>
+                                ` : (state.spools.length > 0 ? `
+                                    <div class="flex items-center gap-1.5">
+                                        <select class="ord-spool-select px-2 py-1.5 rounded-lg bg-studio-bg border border-studio-line font-mono text-[10px] text-studio-ink max-w-[155px]">
+                                            ${state.spools.map((s) => `<option value="${escapeHtml(s.id)}" ${suggestedSpool && suggestedSpool.id === s.id ? 'selected' : ''}>${escapeHtml(s.material)} ${escapeHtml(s.name)} (${s.remainingGrams}g)</option>`).join('')}
+                                        </select>
+                                        <button type="button" class="ord-deduct-spool-btn px-2.5 py-1.5 rounded-lg bg-studio-bg hover:bg-studio-panel border border-studio-orange/50 text-studio-orange font-mono text-[10px] font-bold transition-colors">
+                                            Scala -${order.estTotalGrams || 0}g
+                                        </button>
+                                    </div>
+                                ` : `<span class="font-mono text-[10px] text-studio-muted">Aggiungi bobine in Tab 2 per scalare i grammi</span>`)}
+
+                                <button type="button" class="ord-sync-pass-btn px-2.5 py-1.5 rounded-lg bg-studio-bg hover:bg-studio-panel border border-studio-line hover:border-studio-orange text-studio-ink font-mono text-[10px] transition-colors">
+                                    ${order.status === 'paid' && !order.passStampAwarded
+                                        ? '🎁 Aggiorna Pass (+1 Timbro)'
+                                        : (order.passStampAwarded
+                                            ? '✓ Pass Timbrato (↻ Aggiorna)'
+                                            : (order.passSynced ? '↻ Aggiorna Stato su Pass' : '⚡ Sincronizza Pass Clienti'))}
+                                </button>
+                                ${order.passSynced ? `
+                                    <a href="https://lorenzorusso3d.it/card.html?c=${encodeURIComponent(slugifyName(order.clientName))}" target="_blank" rel="noopener" class="px-2 py-1.5 rounded-lg bg-studio-orange/15 hover:bg-studio-orange/25 border border-studio-orange/45 font-mono text-[10px] text-studio-orange font-semibold transition-colors">
+                                        Apri Pass ↗
+                                    </a>
+                                ` : ''}
+                            </div>
+
+                            <div>
+                                ${isConfirmDel ? `
+                                    <div class="flex items-center gap-1.5">
+                                        <button type="button" class="ord-cancel-del px-2 py-1 rounded bg-studio-bg border border-studio-line text-[11px] text-studio-muted">No</button>
+                                        <button type="button" class="ord-confirm-del px-2.5 py-1 rounded bg-red-600 text-white font-bold text-[11px]">Elimina</button>
+                                    </div>
+                                ` : `
+                                    <button type="button" class="ord-ask-del font-mono text-[11px] text-studio-muted hover:text-red-400">Elimina</button>
+                                `}
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                // Eventi STL
+                card.querySelector('.ord-dl-stl-btn')?.addEventListener('click', () => downloadOrderStl(order));
+                card.querySelector('.ord-preview-stl-btn')?.addEventListener('click', () => openStlPreviewModal(order));
+
+                // Salva prezzo finale
+                card.querySelector('.ord-save-price-btn')?.addEventListener('click', async () => {
+                    const val = parseFloat(card.querySelector('.ord-price-input').value);
+                    if (!Number.isFinite(val) || val < 0) return;
+                    try {
+                        await setDoc(orderDocRef(order.id), { finalPrice: val, updatedAt: Date.now() }, { merge: true });
+                        showToast(`Prezzo ordine #${order.orderCode} salvato: ${formatEuro(val)}`);
+                    } catch (_) {
+                        showToast('Errore salvataggio prezzo. Riprova.');
+                    }
+                });
+
+                // Cambio stato 1-Tap
+                card.querySelectorAll('.ord-st-btn').forEach((btn) => {
+                    btn.addEventListener('click', async () => {
+                        const nextSt = btn.dataset.st;
+                        const patch = { status: nextSt, updatedAt: Date.now() };
+                        if (nextSt === 'paid' && !order.paidAt) {
+                            patch.paidAt = Date.now();
+                        }
+                        try {
+                            await setDoc(orderDocRef(order.id), patch, { merge: true });
+                            showToast(`Ordine #${order.orderCode} spostato in "${btn.textContent}"`);
+                        } catch (_) {
+                            showToast('Errore cambio stato. Riprova.');
+                        }
+                    });
+                });
+
+                // Scala Bobina 1-Tap
+                card.querySelector('.ord-deduct-spool-btn')?.addEventListener('click', async () => {
+                    const sel = card.querySelector('.ord-spool-select');
+                    const spoolId = sel?.value;
+                    const spool = state.spools.find((s) => s.id === spoolId);
+                    if (!spool) return;
+                    const grams = Number(order.estTotalGrams || 0);
+                    const nextRem = Math.max(0, Number(spool.remainingGrams || 0) - grams);
+                    const matCost = Number(((grams / 1000) * Number(spool.costPerKg || 24)).toFixed(2));
+                    try {
+                        await setDoc(spoolDocRef(spool.id), { remainingGrams: nextRem, updatedAt: Date.now() }, { merge: true });
+                        await setDoc(orderDocRef(order.id), {
+                            spoolDeducted: true,
+                            spoolDeductedId: spool.id,
+                            estMaterialCost: matCost,
+                            updatedAt: Date.now()
+                        }, { merge: true });
+                        showToast(`Scalati ${grams}g da ${spool.material} ${spool.name} (rimasti ${nextRem}g)`);
+                    } catch (_) {
+                        showToast('Errore aggiornamento bobina.');
+                    }
+                });
+
+                // Sincronizza Pass Clienti
+                card.querySelector('.ord-sync-pass-btn')?.addEventListener('click', () => syncOrderWithPassClient(order));
+
+                // Elimina Ordine (+ pulizia chunk STL e cache)
+                card.querySelector('.ord-ask-del')?.addEventListener('click', () => {
+                    state.pendingDeleteOrderId = order.id;
+                    renderOrdersList();
+                });
+                card.querySelector('.ord-cancel-del')?.addEventListener('click', () => {
+                    state.pendingDeleteOrderId = null;
+                    renderOrdersList();
+                });
+                card.querySelector('.ord-confirm-del')?.addEventListener('click', async () => {
+                    try {
+                        if (order.stlAttachment?.hasFile && order.stlAttachment.chunkCount > 0) {
+                            for (let i = 0; i < order.stlAttachment.chunkCount; i++) {
+                                await deleteDoc(chunkDocRef(order.id, i)).catch(() => {});
+                            }
+                        }
+                        await deleteDoc(orderDocRef(order.id));
+                        delete state.cachedStlBytesByOrderId[order.id];
+                        state.pendingDeleteOrderId = null;
+                        showToast(`Ordine #${order.orderCode} eliminato.`);
+                    } catch (_) {
+                        showToast('Errore eliminazione ordine.');
+                    }
+                });
+
+                container.appendChild(card);
+            });
+        }
+
+        function renderSpoolsGrid() {
+            const grid = document.getElementById('spools-grid');
+            if (!grid) return;
+            grid.innerHTML = '';
+
+            if (state.spools.length === 0) {
+                grid.innerHTML = `
+                    <div class="sm:col-span-2 lg:col-span-3 rounded-xl bg-studio-paper border border-dashed border-studio-line p-8 text-center text-xs text-studio-muted font-mono">
+                        Nessuna bobina ancora inserita. Aggiungi qui sopra i filamenti che hai in casa!
+                    </div>
+                `;
+                return;
+            }
+
+            state.spools.forEach((sp) => {
+                const rem = Math.max(0, Number(sp.remainingGrams || 0));
+                const init = Math.max(1000, Number(sp.initialGrams || 1000));
+                const pct = Math.max(0, Math.min(100, Math.round((rem / init) * 100)));
+                const isLow = rem <= 200;
+                const isConfirmDel = state.pendingDeleteSpoolId === sp.id;
+
+                const card = document.createElement('div');
+                card.className = `rounded-xl bg-studio-paper border ${isLow ? 'border-red-500/60' : 'border-studio-line'} p-4 space-y-3.5`;
+                card.innerHTML = `
+                    <div class="flex items-start justify-between gap-2">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <span class="w-8 h-8 rounded-full border-2 border-white/20 shrink-0" style="background-color:${escapeHtml(sp.hex || '#F07F19')}"></span>
+                            <div class="min-w-0">
+                                <div class="font-display font-bold text-base text-studio-ink truncate">${escapeHtml(sp.name)}</div>
+                                <div class="font-mono text-[11px] text-studio-muted">${escapeHtml(sp.material)} • ${formatEuro(sp.costPerKg || 22)}/kg</div>
+                            </div>
+                        </div>
+                        ${isLow ? `<span class="px-2 py-0.5 rounded bg-red-500/20 border border-red-500/50 font-mono text-[10px] text-red-400 font-bold shrink-0">IN ESAURIMENTO</span>` : ''}
+                    </div>
+
+                    <div class="space-y-1.5">
+                        <div class="flex items-baseline justify-between font-mono text-xs tabular">
+                            <span class="${isLow ? 'text-red-400 font-bold' : 'text-studio-ink font-semibold'}">${rem} g rimasti</span>
+                            <span class="text-studio-muted">${pct}%</span>
+                        </div>
+                        <div class="h-2.5 w-full rounded-full bg-studio-bg border border-studio-line overflow-hidden">
+                            <div class="h-full rounded-full transition-all ${isLow ? 'bg-red-500' : (pct < 45 ? 'bg-studio-orange' : 'bg-emerald-400')}" style="width:${pct}%"></div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-studio-line">
+                        <div class="flex items-center gap-1.5 font-mono text-[11px]">
+                            <button type="button" data-delta="-50" class="sp-delta-btn px-2.5 py-1.5 rounded-lg bg-studio-bg hover:bg-studio-panel border border-studio-line text-studio-ink">-50g</button>
+                            <button type="button" data-delta="-10" class="sp-delta-btn px-2 py-1.5 rounded-lg bg-studio-bg hover:bg-studio-panel border border-studio-line text-studio-muted">-10g</button>
+                            <button type="button" data-delta="1000" class="sp-delta-btn px-2.5 py-1.5 rounded-lg bg-studio-orange/15 hover:bg-studio-orange/25 border border-studio-orange/45 text-studio-orange font-bold">+1kg</button>
+                        </div>
+
+                        ${isConfirmDel ? `
+                            <div class="flex items-center gap-1">
+                                <button type="button" class="sp-cancel-del px-2 py-1 rounded bg-studio-bg text-[10px] text-studio-muted">No</button>
+                                <button type="button" class="sp-confirm-del px-2 py-1 rounded bg-red-600 text-white text-[10px] font-bold">Elimina</button>
+                            </div>
+                        ` : `
+                            <button type="button" class="sp-ask-del font-mono text-[10px] text-studio-muted hover:text-red-400">Elimina</button>
+                        `}
+                    </div>
+                `;
+
+                card.querySelectorAll('.sp-delta-btn').forEach((btn) => {
+                    btn.addEventListener('click', async () => {
+                        const delta = parseInt(btn.dataset.delta, 10);
+                        const nextRem = Math.max(0, rem + delta);
+                        const nextInit = delta >= 1000 ? Math.max(init, nextRem) : init;
+                        try {
+                            await setDoc(spoolDocRef(sp.id), { remainingGrams: nextRem, initialGrams: nextInit, updatedAt: Date.now() }, { merge: true });
+                            showToast(`${sp.material} ${sp.name}: ${nextRem} g`);
+                        } catch (_) {
+                            showToast('Errore aggiornamento grammi bobina.');
+                        }
+                    });
+                });
+
+                card.querySelector('.sp-ask-del')?.addEventListener('click', () => {
+                    state.pendingDeleteSpoolId = sp.id;
+                    renderSpoolsGrid();
+                });
+                card.querySelector('.sp-cancel-del')?.addEventListener('click', () => {
+                    state.pendingDeleteSpoolId = null;
+                    renderSpoolsGrid();
+                });
+                card.querySelector('.sp-confirm-del')?.addEventListener('click', async () => {
+                    try {
+                        await deleteDoc(spoolDocRef(sp.id));
+                        state.pendingDeleteSpoolId = null;
+                        showToast('Bobina eliminata.');
+                    } catch (_) {
+                        showToast('Errore eliminazione bobina.');
+                    }
+                });
+                });
+
+                card.querySelector('.sp-ask-del')?.addEventListener('click', () => {
+                    state.pendingDeleteSpoolId = sp.id;
+                    renderSpoolsGrid();
+                });
+                card.querySelector('.sp-cancel-del')?.addEventListener('click', () => {
+                    state.pendingDeleteSpoolId = null;
+                    renderSpoolsGrid();
+                });
+                card.querySelector('.sp-confirm-del')?.addEventListener('click', async () => {
+                    await deleteDoc(spoolDocRef(sp.id));
+                    state.pendingDeleteSpoolId = null;
+                    showToast('Bobina eliminata.');
+                });
+
+                grid.appendChild(card);
+            });
+        }
+
+        function exportOrdersToCSV() {
+            const headers = ['Codice', 'Data', 'Stato', 'Cliente', 'Telefono', 'Email', 'Materiale', 'Colore', 'Qty', 'Grammi', 'Prezzo_EUR', 'Costo_Mat_EUR', 'Netto_EUR', 'File_STL'];
+            const rows = state.orders.map((o) => {
+                const net = Math.max(0, Number(o.finalPrice || 0) - Number(o.estMaterialCost || 0));
+                return [
+                    o.orderCode,
+                    new Date(o.createdAt || Date.now()).toISOString().slice(0, 10),
+                    o.status,
+                    o.clientName,
+                    o.clientPhone || '',
+                    o.clientEmail || '',
+                    o.materialName || '',
+                    o.colorName || '',
+                    o.qty || 1,
+                    o.estTotalGrams || 0,
+                    Number(o.finalPrice || 0).toFixed(2),
+                    Number(o.estMaterialCost || 0).toFixed(2),
+                    net.toFixed(2),
+                    o.stlAttachment?.fileName || ''
+                ].map((v) => `"${String(v).replace(/"/g, '""')}"`).join(';');
+            });
+
+            const csv = '\uFEFF' + [headers.join(';'), ...rows].join('\r\n');
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Ordini_LR_3D_Lab_${new Date().toISOString().slice(0, 10)}.csv`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(url), 2500);
+            showToast('File Excel (.CSV) scaricato!');
+        }
+
+        /* ------------------------------------------------------
+           7. LISTENERS FIREBASE & AVVIO APP
+        ------------------------------------------------------- */
+        function startRealtimeStreams() {
+            if (!db || !currentUser) return;
+            if (!unsubOrders) {
+                unsubOrders = onSnapshot(
+                    ordersCol(),
+                    (snap) => {
+                        const list = [];
+                        snap.forEach((d) => list.push({ id: d.id, ...d.data() }));
+                        list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                        state.orders = list;
+                        updateDashboardKPIs();
+                        renderOrdersList();
+                    },
+                    (err) => {
+                        console.error('Errore lettura ordini:', err);
+                        showToast(err?.code === 'permission-denied'
+                            ? 'Aggiorna le Regole Firestore dalla guida!'
+                            : 'Errore lettura ordini.');
+                    }
+                );
+            }
+            if (!unsubSpools) {
+                unsubSpools = onSnapshot(
+                    spoolsCol(),
+                    (snap) => {
+                        const list = [];
+                        snap.forEach((d) => list.push({ id: d.id, ...d.data() }));
+                        list.sort((a, b) => Number(a.remainingGrams || 0) - Number(b.remainingGrams || 0));
+                        state.spools = list;
+                        updateDashboardKPIs();
+                        renderSpoolsGrid();
+                        renderOrdersList();
+                    },
+                    (err) => console.error('Errore lettura bobine:', err)
+                );
+            }
+        }
+
+        function stopRealtimeStreams() {
+            if (unsubOrders) { unsubOrders(); unsubOrders = null; }
+            if (unsubSpools) { unsubSpools(); unsubSpools = null; }
+        }
+
+        function switchMainTab(tab) {
+            state.activeTab = tab;
+            const map = {
+                orders: { btn: document.getElementById('nav-tab-orders'), panel: document.getElementById('panel-orders') },
+                spools: { btn: document.getElementById('nav-tab-spools'), panel: document.getElementById('panel-spools') },
+                finance: { btn: document.getElementById('nav-tab-finance'), panel: document.getElementById('panel-finance') }
+            };
+            Object.entries(map).forEach(([k, item]) => {
+                const active = k === tab;
+                item.panel.classList.toggle('hidden', !active);
+                item.btn.className = active
+                    ? 'nav-tab-btn px-4 py-3 font-mono text-xs uppercase tracking-wider border-b-2 border-studio-orange text-studio-orange font-bold whitespace-nowrap flex items-center gap-2'
+                    : 'nav-tab-btn px-4 py-3 font-mono text-xs uppercase tracking-wider border-b-2 border-transparent text-studio-muted hover:text-studio-ink whitespace-nowrap flex items-center gap-2';
+            });
+        }
+
+        function startApp() {
+            try {
+                const app = initializeApp(FIREBASE_CONFIG);
+                auth = getAuth(app);
+                db = getFirestore(app);
+            } catch (err) {
+                console.error('Errore init Firebase:', err);
+                showToast('Errore connessione Firebase. Ricarica la pagina.');
+                return;
+            }
+
+            onAuthStateChanged(auth, (user) => {
+                currentUser = user;
+                const loginScreen = document.getElementById('login-screen');
+                const appShell = document.getElementById('app-shell');
+                if (user) {
+                    loginScreen.classList.add('hidden');
+                    appShell.classList.remove('hidden');
+                    document.getElementById('admin-user-label').textContent = user.email || 'Admin';
+                    startRealtimeStreams();
+                } else {
+                    stopRealtimeStreams();
+                    appShell.classList.add('hidden');
+                    loginScreen.classList.remove('hidden');
+                }
+            });
+
+            // Login
+            document.getElementById('login-form').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const email = document.getElementById('login-email').value.trim();
+                const pass = document.getElementById('login-pass').value;
+                const err = document.getElementById('login-err');
+                const btn = document.getElementById('login-btn');
+                err.classList.add('hidden');
+                btn.disabled = true;
+                btn.textContent = 'Accesso...';
+                try {
+                    await signInWithEmailAndPassword(auth, email, pass);
+                } catch (eAuth) {
+                    if (eAuth?.code === 'auth/too-many-requests') {
+                        err.textContent = 'Troppi tentativi falliti. Attendi qualche minuto.';
+                    } else {
+                        err.textContent = 'Email o password non validi. Riprova.';
+                    }
+                    err.classList.remove('hidden');
+                } finally {
+                    btn.disabled = false;
+                    btn.textContent = 'Apri Gestionale';
+                }
+            });
+
+            document.getElementById('logout-btn').addEventListener('click', async () => {
+                await signOut(auth);
+                showToast('Disconnesso dal Gestionale.');
+            });
+
+            // Tab principali
+            document.getElementById('nav-tab-orders').addEventListener('click', () => switchMainTab('orders'));
+            document.getElementById('nav-tab-spools').addEventListener('click', () => switchMainTab('spools'));
+            document.getElementById('nav-tab-finance').addEventListener('click', () => switchMainTab('finance'));
+
+            // Filtri ordini + ricerca
+            document.querySelectorAll('.ord-filter-btn').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    state.orderFilter = btn.dataset.filter;
+                    document.querySelectorAll('.ord-filter-btn').forEach((b) => {
+                        const act = b === btn;
+                        b.className = act
+                            ? 'ord-filter-btn px-3 py-2 rounded-lg font-mono text-[11px] uppercase bg-studio-orange text-black font-bold'
+                            : 'ord-filter-btn px-3 py-2 rounded-lg font-mono text-[11px] uppercase bg-studio-paper border border-studio-line text-studio-muted hover:text-studio-ink';
+                    });
+                    renderOrdersList();
+                });
+            });
+            document.getElementById('order-search-input').addEventListener('input', renderOrdersList);
+
+            // Modale Ordine Manuale
+            const manualModal = document.getElementById('manual-order-modal');
+            const closeManual = () => { manualModal.classList.add('hidden'); manualModal.classList.remove('flex'); };
+            document.getElementById('open-manual-order-btn').addEventListener('click', () => {
+                manualModal.classList.remove('hidden');
+                manualModal.classList.add('flex');
+            });
+            document.getElementById('close-manual-modal-btn').addEventListener('click', closeManual);
+            document.getElementById('cancel-manual-modal-btn').addEventListener('click', closeManual);
+            manualModal.addEventListener('click', (e) => { if (e.target === manualModal) closeManual(); });
+
+            document.getElementById('manual-order-form').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                if (!db || !currentUser) return;
+                const submitBtn = e.target.querySelector('button[type="submit"]');
+                const origTxt = submitBtn ? submitBtn.textContent : 'Salva Ordine';
+                if (submitBtn) {
+                    submitBtn.disabled = true;
+                    submitBtn.textContent = 'Salvataggio...';
+                }
+                try {
+                    const now = new Date();
+                    const rnd = Math.floor(1000 + Math.random() * 9000);
+                    const code = `LR-${String(now.getFullYear()).slice(-2)}${String(now.getMonth() + 1).padStart(2, '0')}-${rnd}`;
+                    const id = `ord-${Date.now()}-${rnd}`;
+                    const grams = Math.max(1, parseInt(document.getElementById('mo-grams').value, 10) || 50);
+                    const price = Math.max(0, parseFloat(document.getElementById('mo-price').value) || 0);
+                    const statusVal = document.getElementById('mo-status').value;
+
+                    await setDoc(orderDocRef(id), {
+                        orderCode: code,
+                        createdAt: Date.now(),
+                        updatedAt: Date.now(),
+                        paidAt: statusVal === 'paid' ? Date.now() : null,
+                        source: 'manuale',
+                        status: statusVal,
+                        clientName: document.getElementById('mo-name').value.trim(),
+                        clientPhone: document.getElementById('mo-phone').value.trim(),
+                        clientEmail: '',
+                        clientNotes: document.getElementById('mo-desc').value.trim(),
+                        materialName: document.getElementById('mo-mat').value,
+                        colorName: document.getElementById('mo-color').value.trim() || 'Nero',
+                        colorHex: '#F07F19',
+                        qty: Math.max(1, parseInt(document.getElementById('mo-qty').value, 10) || 1),
+                        estTotalGrams: grams,
+                        finalPrice: price,
+                        estMaterialCost: Number(((grams / 1000) * 24).toFixed(2)),
+                        spoolDeducted: false,
+                        passSynced: false,
+                        passStampAwarded: false,
+                        stlAttachment: { hasFile: false }
+                    });
+                    e.target.reset();
+                    closeManual();
+                    showToast(`Ordine manuale #${code} salvato!`);
+                } catch (_) {
+                    showToast('Errore salvataggio ordine manuale.');
+                } finally {
+                    if (submitBtn) {
+                        submitBtn.disabled = false;
+                        submitBtn.textContent = origTxt;
+                    }
+                }
+            });
+
+            // Aggiunta Bobina
+            document.getElementById('add-spool-form').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                if (!db || !currentUser) return;
+                const submitBtn = e.target.querySelector('button[type="submit"]');
+                const origTxt = submitBtn ? submitBtn.textContent : 'Salva Bobina';
+                if (submitBtn) {
+                    submitBtn.disabled = true;
+                    submitBtn.textContent = 'Salvataggio...';
+                }
+                try {
+                    const name = document.getElementById('sp-name').value.trim();
+                    const grams = Math.max(0, parseInt(document.getElementById('sp-grams').value, 10) || 1000);
+                    const id = `sp-${Date.now()}`;
+                    await setDoc(spoolDocRef(id), {
+                        name,
+                        material: document.getElementById('sp-mat').value,
+                        hex: document.getElementById('sp-hex').value || '#F07F19',
+                        remainingGrams: grams,
+                        initialGrams: Math.max(1000, grams),
+                        costPerKg: parseFloat(document.getElementById('sp-cost').value) || 22,
+                        updatedAt: Date.now()
+                    });
+                    e.target.reset();
+                    document.getElementById('sp-grams').value = '1000';
+                    document.getElementById('sp-cost').value = '22';
+                    showToast(`Bobina "${name}" aggiunta alle scorte!`);
+                } catch (_) {
+                    showToast('Errore salvataggio bobina.');
+                } finally {
+                    if (submitBtn) {
+                        submitBtn.disabled = false;
+                        submitBtn.textContent = origTxt;
+                    }
+                }
+            });
+        }
+
+        if (document.readyState === 'complete') {
+            startApp();
+        } else {
+            window.addEventListener('load', startApp);
+        }
+    </script>
+</body>
+</html>
