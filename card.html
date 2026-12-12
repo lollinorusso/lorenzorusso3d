@@ -122,7 +122,7 @@
                 <span>LR 3D LAB // PASS</span>
             </a>
             <div class="flex items-center gap-3">
-                <a href="https://lorenzorusso3d.it/#preventivatore" class="hover:text-studio-orange transition-colors">
+                <a id="topbar-quote-link" href="https://lorenzorusso3d.it/#preventivatore" class="hover:text-studio-orange transition-colors">
                     Preventivatore ↗
                 </a>
                 <button id="top-lock-btn" type="button" title="Gestione Clienti (Lorenzo)" aria-label="Area Riservata Lorenzo" class="w-8 h-8 rounded-lg bg-studio-paper hover:bg-studio-panel border border-studio-line hover:border-studio-orange/70 text-studio-muted hover:text-studio-orange flex items-center justify-center transition-colors">
@@ -422,15 +422,20 @@
             </section>
 
             <!-- 6. AZIONI RAPIDE DEL CLIENTE -->
-            <section class="grid grid-cols-2 gap-2.5">
-                <a id="pass-wa-direct-btn" href="#" target="_blank" rel="noopener" class="py-3 px-3 rounded-xl bg-studio-paper hover:bg-studio-panel border border-studio-line text-xs font-semibold text-studio-ink flex items-center justify-center gap-2 transition-colors">
-                    <span class="text-[#25D366]">●</span>
-                    <span>Scrivi a Lorenzo</span>
+            <section class="space-y-2.5">
+                <a id="pass-quote-site-btn" href="https://lorenzorusso3d.it/?pass=1#preventivatore" class="w-full py-3.5 px-4 rounded-xl bg-studio-orange hover:bg-[#ff8d29] text-black font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-colors shadow-lg shadow-studio-orange/15">
+                    <span>Calcola Nuovo Preventivo col tuo -5% →</span>
                 </a>
-                <button id="pass-save-vcard-btn" type="button" class="py-3 px-3 rounded-xl bg-studio-paper hover:bg-studio-panel border border-studio-line text-xs font-semibold text-studio-ink flex items-center justify-center gap-2 transition-colors">
-                    <svg class="w-4 h-4 text-studio-orange shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"/></svg>
-                    <span>Salva Rubrica</span>
-                </button>
+                <div class="grid grid-cols-2 gap-2.5">
+                    <a id="pass-wa-direct-btn" href="#" target="_blank" rel="noopener" class="py-3 px-3 rounded-xl bg-studio-paper hover:bg-studio-panel border border-studio-line text-xs font-semibold text-studio-ink flex items-center justify-center gap-2 transition-colors">
+                        <span class="text-[#25D366]">●</span>
+                        <span>Scrivi a Lorenzo</span>
+                    </a>
+                    <button id="pass-save-vcard-btn" type="button" class="py-3 px-3 rounded-xl bg-studio-paper hover:bg-studio-panel border border-studio-line text-xs font-semibold text-studio-ink flex items-center justify-center gap-2 transition-colors">
+                        <svg class="w-4 h-4 text-studio-orange shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"/></svg>
+                        <span>Salva Rubrica</span>
+                    </button>
+                </div>
             </section>
 
             <!-- Suggerimento salva su Home -->
@@ -448,8 +453,8 @@
     </main>
 
     <!-- Footer discreto -->
-    <footer class="w-full max-w-md mx-auto px-4 pb-6 pt-2 flex items-center justify-between text-[11px] font-mono text-studio-muted">
-        <span>LORENZO RUSSO 3D LAB</span>
+    <footer class="w-full max-w-md mx-auto px-4 pb-6 pt-2 flex items-center justify-between gap-2 text-[11px] font-mono text-studio-muted">
+        <a href="https://lorenzorusso3d.it/" class="hover:text-studio-ink transition-colors">lorenzorusso3d.it</a>
         <button id="footer-lock-btn" type="button" class="hover:text-studio-orange flex items-center gap-1.5 transition-colors">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
             <span>Pannello Lorenzo</span>
@@ -493,7 +498,7 @@
         <div class="w-full max-w-2xl max-h-[92vh] flex flex-col rounded-2xl bg-studio-paper border border-studio-line shadow-2xl overflow-hidden">
 
             <!-- Header Pannello Lampo -->
-            <div class="px-4 sm:px-5 py-3.5 bg-[#171A20] border-b border-studio-line flex items-center justify-between gap-2 shrink-0">
+            <div class="px-4 sm:px-5 py-3.5 bg-[#171A20] border-b border-studio-line flex flex-wrap items-center justify-between gap-2 shrink-0">
                 <div class="min-w-0">
                     <div class="flex items-center gap-2">
                         <span class="font-display font-bold text-base sm:text-lg text-studio-ink truncate">Pannello Pass Clienti</span>
@@ -501,7 +506,13 @@
                     </div>
                     <p class="text-[11px] text-studio-muted truncate">1 tocco per stato stampa, timbri e bonus amici automatici.</p>
                 </div>
-                <div class="flex items-center gap-2 shrink-0">
+                <div class="flex items-center gap-1.5 shrink-0">
+                    <a href="https://lorenzorusso3d.it/gestionale.html" class="px-2.5 py-1.5 rounded-lg bg-studio-orange/15 hover:bg-studio-orange/25 border border-studio-orange/45 font-mono text-[11px] text-studio-orange font-semibold transition-colors">
+                        Gestionale ↗
+                    </a>
+                    <a href="https://lorenzorusso3d.it/" class="px-2.5 py-1.5 rounded-lg bg-studio-paper hover:bg-studio-panel border border-studio-line font-mono text-[11px] text-studio-muted hover:text-studio-ink transition-colors">
+                        Sito ↗
+                    </a>
                     <button id="admin-logout-btn" type="button" class="px-2.5 py-1.5 rounded-lg bg-studio-paper border border-studio-line font-mono text-[11px] text-studio-muted hover:text-studio-orange">
                         Esci
                     </button>
@@ -596,6 +607,8 @@
         };
         const appId = 'lorenzorusso3d';
         const BASE_CARD_URL = 'https://lorenzorusso3d.it/card.html';
+        const BASE_SITE_URL = 'https://lorenzorusso3d.it/';
+        const LAST_PASS_STORAGE_KEY = 'lr_last_pass_id';
 
         const DEMO_CLIENT = {
             id: 'marco-rossi',
@@ -627,8 +640,8 @@
         let unsubscribeAdminClients = null;
 
         const labInfo = {
-            whatsapp: '393330000000',
-            email: 'info@lorenzorusso3d.it',
+            whatsapp: '393393734653',
+            email: 'm.lorenzorusso@gmail.com',
             ownerName: 'Lorenzo Russo'
         };
 
@@ -712,7 +725,27 @@
         }
 
         function getPhoneDigits() {
-            return String(labInfo.whatsapp || '393330000000').replace(/[^\d]/g, '');
+            return String(labInfo.whatsapp || '393393734653').replace(/[^\d]/g, '');
+        }
+
+        function buildSiteQuoteUrl(clientName) {
+            if (!clientName) return `${BASE_SITE_URL}#preventivatore`;
+            return `${BASE_SITE_URL}?pass=1&client=${encodeURIComponent(clientName)}#preventivatore`;
+        }
+
+        function saveLastPassId(clientId) {
+            try {
+                if (clientId) localStorage.setItem(LAST_PASS_STORAGE_KEY, clientId);
+                else localStorage.removeItem(LAST_PASS_STORAGE_KEY);
+            } catch (_) {}
+        }
+
+        function readLastPassId() {
+            try {
+                return (localStorage.getItem(LAST_PASS_STORAGE_KEY) || '').trim();
+            } catch (_) {
+                return '';
+            }
         }
 
         function getClientPassUrl(clientId) {
@@ -765,6 +798,10 @@
             document.getElementById('view-loading').classList.toggle('hidden', viewName !== 'loading');
             document.getElementById('view-public').classList.toggle('hidden', viewName !== 'public');
             document.getElementById('view-pass').classList.toggle('hidden', viewName !== 'pass');
+            if (viewName === 'public') {
+                const topLink = document.getElementById('topbar-quote-link');
+                if (topLink) topLink.href = `${BASE_SITE_URL}#preventivatore`;
+            }
         }
 
         function renderClientPass(client, isDemo = false) {
@@ -909,19 +946,27 @@
                     row.innerHTML = `
                         <div class="min-w-0">
                             <div class="text-sm font-medium text-studio-ink truncate">${escapeHtml(h.title)}</div>
-                            <div class="font-mono text-[10px] text-studio-muted mt-0.5 truncate">
-                                ${escapeHtml(h.material || 'FDM')}${h.date ? ` • ${escapeHtml(h.date)}` : ''}
-                            </div>
+                            <div class="font-mono text-[10px] text-studio-muted mt-0.5 truncate">${escapeHtml(h.material || 'Stampa 3D FDM')}${h.date ? ` • ${escapeHtml(h.date)}` : ''}</div>
                         </div>
-                        <a href="https://wa.me/${getPhoneDigits()}?text=${reprintMsg}" target="_blank" rel="noopener" class="px-3 py-2 rounded-lg bg-studio-bg hover:bg-studio-panel border border-studio-orange/50 text-studio-orange font-mono text-[11px] font-semibold shrink-0 transition-colors">
-                            Ristampa ↻
+                        <a href="https://wa.me/${getPhoneDigits()}?text=${reprintMsg}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg bg-studio-orange/15 hover:bg-studio-orange/25 border border-studio-orange/45 font-mono text-[11px] font-semibold text-studio-orange shrink-0 transition-colors">
+                            Ristampa →
                         </a>
                     `;
                     historyList.appendChild(row);
                 });
             }
 
-            // --- LINK WHATSAPP DIRETTO PERSONALIZZATO ---
+            // --- LINK PREVENTIVATORE SITO COL PASS -5% GIÀ ATTIVO + WHATSAPP DIRETTO ---
+            const siteQuoteUrl = buildSiteQuoteUrl(isDemo ? '' : client.name);
+            const passSiteBtn = document.getElementById('pass-quote-site-btn');
+            const topQuoteLink = document.getElementById('topbar-quote-link');
+            if (passSiteBtn) {
+                passSiteBtn.href = isDemo ? `${BASE_SITE_URL}?pass=1#preventivatore` : siteQuoteUrl;
+            }
+            if (topQuoteLink) {
+                topQuoteLink.href = isDemo ? `${BASE_SITE_URL}?pass=1#preventivatore` : siteQuoteUrl;
+            }
+
             const directMsg = encodeURIComponent(`Ciao Lorenzo! Ti scrivo dal mio Pass Personale LR (${client.name} • -5% attivo):`);
             document.getElementById('pass-wa-direct-btn').href = `https://wa.me/${getPhoneDigits()}?text=${directMsg}`;
         }
@@ -942,10 +987,12 @@
                 getClientDocRef(clientId),
                 (snap) => {
                     if (!snap.exists()) {
+                        saveLastPassId('');
                         showView('public');
                         showToast('Pass non trovato: verifica il link o attivane uno nuovo!');
                         return;
                     }
+                    saveLastPassId(snap.id);
                     renderClientPass({ id: snap.id, ...snap.data() }, false);
                 },
                 (err) => {
@@ -1477,16 +1524,19 @@
 
                 if (magicNewParam) {
                     appState.pendingMagicNewName = magicNewParam;
-                    appState.pendingMagicRefId = refParam;
+                    appState.pendingMagicRefId = refParam ? slugifyName(refParam) : '';
                 }
 
                 if (clientParam) {
                     subscribeToClientPass(slugifyName(clientParam));
+                } else if (refParam && !magicNewParam) {
+                    showView('public');
+                    loadReferralInviterBanner(slugifyName(refParam));
+                } else if (!magicNewParam && readLastPassId()) {
+                    // Se il cliente riapre il Pass dalla schermata Home, ritrova subito il suo Pass salvato
+                    subscribeToClientPass(readLastPassId());
                 } else {
                     showView('public');
-                    if (refParam && !magicNewParam) {
-                        loadReferralInviterBanner(slugifyName(refParam));
-                    }
                 }
 
                 onAuthStateChanged(auth, (user) => {
@@ -1549,6 +1599,10 @@
             });
 
             // Ricerca Pass già esistente dal nome
+            document.getElementById('lookup-pass-input').addEventListener('input', () => {
+                document.getElementById('lookup-pass-error').classList.add('hidden');
+            });
+
             document.getElementById('lookup-pass-form').addEventListener('submit', async (e) => {
                 e.preventDefault();
                 const input = document.getElementById('lookup-pass-input').value.trim();
@@ -1593,6 +1647,7 @@
                     unsubscribeActivePass();
                     unsubscribeActivePass = null;
                 }
+                saveLastPassId('');
                 appState.isDemoMode = false;
                 appState.activeClient = null;
                 appState.activeClientId = null;
@@ -1640,6 +1695,12 @@
                 const errEl = document.getElementById('auth-error-msg');
                 const btn = document.getElementById('auth-submit-btn');
 
+                if (!auth) {
+                    errEl.textContent = 'Servizio di autenticazione non pronto. Riprova.';
+                    errEl.classList.remove('hidden');
+                    return;
+                }
+
                 errEl.classList.add('hidden');
                 btn.disabled = true;
                 btn.textContent = 'Accesso...';
@@ -1649,7 +1710,12 @@
                     closeAuthModal();
                     openAdminModal();
                     showToast('Accesso effettuato!');
-                } catch (_) {
+                } catch (err) {
+                    if (err?.code === 'auth/too-many-requests') {
+                        errEl.textContent = 'Troppi tentativi falliti. Attendi qualche minuto.';
+                    } else {
+                        errEl.textContent = 'Email o password errati. Riprova.';
+                    }
                     errEl.classList.remove('hidden');
                 } finally {
                     btn.disabled = false;
@@ -1672,6 +1738,10 @@
             // Creazione Nuovo Pass Cliente (Admin 1-Tap)
             document.getElementById('quick-add-client-form').addEventListener('submit', async (e) => {
                 e.preventDefault();
+                if (!db || !currentUser) {
+                    showToast('Sessione scaduta: riaccedi per creare un Pass.');
+                    return;
+                }
                 const nameInput = document.getElementById('adm-new-name');
                 const refSelect = document.getElementById('adm-new-referrer');
                 const btn = document.getElementById('adm-create-btn');
