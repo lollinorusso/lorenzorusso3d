@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="it" class="scroll-smooth overflow-x-hidden">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy &amp; Cookie Policy — Lorenzo Russo 3D Lab</title>
+
+    <!-- Meta & SEO -->
+    <meta name="description" content="Informativa sul trattamento dei dati personali (GDPR) e Cookie Policy di Lorenzo Russo 3D Lab (lorenzorusso3d.it) — Laboratorio di stampa 3D FDM e modellazione CAD ad Asti.">
+    <meta name="author" content="Lorenzo Russo">
+    <meta name="robots" content="noindex, follow">
+    <meta name="theme-color" content="#14161A">
+    <link rel="canonical" href="https://lorenzorusso3d.it/privacy.html">
+
+    <!-- Favicon & Touch Icon LR -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23272B33'/%3E%3Cpath d='M10 15H20V44H31V52H10V15Z' fill='none' stroke='%23F07F19' stroke-width='2.4'/%3E%3Cpath d='M34 16H47.5C53.2 16 57 19.6 57 25.5C57 30 54.4 33.4 50.5 34.7L57.5 52H49L43 36.5H41.5V52H34V16ZM41.5 22.5V30H46.8C49 30 50.2 28.5 50.2 26.2C50.2 24 49 22.5 46.8 22.5H41.5Z' fill='%23F07F19'/%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" sizes="180x180" href="https://lorenzorusso3d.it/logo.jpg">
+
+    <!-- Google Fonts coerenti con lorenzorusso3d.it -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        studio: {
+                            bg: '#14161A',
+                            paper: '#1B1E24',
+                            panel: '#22262E',
+                            line: '#2D323D',
+                            ink: '#F2F1EC',
+                            muted: '#949AA6',
+                            orange: '#F07F19',
+                            orangeDeep: '#C76108'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace']
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        .drafting-bg {
+            background-color: #14161A;
+            background-image:
+                linear-gradient(to right, rgba(242, 241, 236, 0.025) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(242, 241, 236, 0.025) 1px, transparent 1px);
+            background-size: 32px 32px;
+        }
+        ::-webkit-scrollbar { width: 7px; height: 7px; }
+        ::-webkit-scrollbar-track { background: #14161A; }
+        ::-webkit-scrollbar-thumb { background: #2D323D; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #F07F19; }
+    </style>
+</head>
+<body class="bg-studio-bg text-studio-ink font-sans antialiased overflow-x-hidden selection:bg-studio-orange selection:text-black">
+
+    <!-- =========================================================
+         HEADER COERENTE CON LORENZORUSSO3D.IT
+    ========================================================== -->
+    <header class="sticky top-0 z-40 bg-studio-bg/95 backdrop-blur border-b border-studio-line">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-[72px] gap-4">
+                <a href="https://lorenzorusso3d.it/" class="flex items-center gap-3 min-w-0 group focus:outline-none">
+                    <div class="w-10 h-10 rounded-lg bg-studio-paper border border-studio-line group-hover:border-studio-orange flex items-center justify-center shrink-0 transition-colors">
+                        <svg viewBox="0 0 64 64" class="w-8 h-8" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo LR">
+                            <path d="M11 16H20V43H30V50H11V16Z" stroke="#F07F19" stroke-width="1.8"/>
+                            <path d="M11 16L20 43M20 16L11 43M20 43L30 50" stroke="#F07F19" stroke-width="0.9" stroke-opacity="0.7"/>
+                            <rect x="41" y="7" width="8" height="5" rx="1" fill="#C76108"/>
+                            <path d="M42 12L45 16L48 12H42Z" fill="#F07F19"/>
+                            <path d="M45 4C47 4 49 5 50 7" stroke="#F07F19" stroke-width="1.5" stroke-linecap="round"/>
+                            <path d="M34 17H47C52.5 17 56 20.5 56 26C56 30.2 53.5 33.4 49.8 34.6L56.5 50H48.5L42.8 36H41V50H34V17ZM41 23V30H46.2C48.3 30 49.5 28.6 49.5 26.5C49.5 24.4 48.3 23 46.2 23H41Z" fill="#F07F19"/>
+                        </svg>
+                    </div>
+                    <div class="min-w-0">
+                        <span class="block font-display font-bold text-sm sm:text-base tracking-tight text-studio-ink truncate">LORENZO RUSSO</span>
+                        <span class="block font-mono text-[10px] tracking-widest uppercase text-studio-muted truncate">Privacy &amp; Cookie Policy</span>
+                    </div>
+                </a>
+
+                <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+                    <a href="https://lorenzorusso3d.it/" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-studio-paper hover:bg-studio-panel border border-studio-line hover:border-studio-orange/60 font-mono text-xs text-studio-ink transition-colors">
+                        <span aria-hidden="true">←</span>
+                        <span>Torna al Sito</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- =========================================================
+         TESTATA INFORMATIVA
+    ========================================================== -->
+    <section class="drafting-bg border-b border-studio-line">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-6">
+            <div class="space-y-3">
+                <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-studio-orange/15 border border-studio-orange/40 font-mono text-[11px] uppercase tracking-wider text-studio-orange font-semibold">
+                    Art. 13 Regolamento UE 2016/679 (GDPR)
+                </span>
+                <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-studio-ink tracking-tight">
+                    Informativa Privacy &amp; Cookie Policy
+                </h1>
+                <p class="text-sm sm:text-base text-studio-muted max-w-3xl leading-relaxed">
+                    Questa informativa descrive in modo chiaro e trasparente come vengono trattati i dati personali degli utenti che visitano <strong class="text-studio-ink">lorenzorusso3d.it</strong> e le sue pagine collegate (Preventivatore 3D, Aziende B2B, Configuratore 3D e Pass Clienti).
+                </p>
+                <p class="font-mono text-xs text-studio-muted">
+                    Ultimo aggiornamento: <span class="text-studio-ink">14 Dicembre 2026</span>
+                </p>
+            </div>
+
+            <!-- Sintesi chiara in 3 punti -->
+            <div class="grid sm:grid-cols-3 gap-3.5 pt-2">
+                <div class="p-4 rounded-xl bg-studio-paper border border-studio-line">
+                    <div class="font-mono text-[11px] uppercase font-bold text-emerald-400">✓ Zero Tracking Pubblicitario</div>
+                    <p class="text-xs text-studio-muted mt-1.5 leading-relaxed">
+                        Nessun cookie di profilazione, nessun pixel pubblicitario e nessuna vendita di dati a terzi.
+                    </p>
+                </div>
+                <div class="p-4 rounded-xl bg-studio-paper border border-studio-line">
+                    <div class="font-mono text-[11px] uppercase font-bold text-studio-orange">✓ Solo Dati Utili all'Ordine</div>
+                    <p class="text-xs text-studio-muted mt-1.5 leading-relaxed">
+                        Raccogliamo solo i contatti e i file 3D che ci invii volontariamente per elaborare preventivi e stampe.
+                    </p>
+                </div>
+                <div class="p-4 rounded-xl bg-studio-paper border border-studio-line">
+                    <div class="font-mono text-[11px] uppercase font-bold text-studio-ink">✓ Controllo Totale</div>
+                    <p class="text-xs text-studio-muted mt-1.5 leading-relaxed">
+                        Puoi chiedere in qualsiasi momento accesso, modifica o cancellazione dei tuoi dati e file con una semplice email.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         CONTENUTO COMPLETO DELL'INFORMATIVA
+    ========================================================== -->
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+        <div class="grid lg:grid-cols-12 gap-8 items-start">
+
+            <!-- Indice laterale desktop -->
+            <aside class="lg:col-span-4 lg:sticky lg:top-24">
+                <div class="rounded-xl bg-studio-paper border border-studio-line p-5 space-y-3">
+                    <div class="font-mono text-[11px] uppercase tracking-wider text-studio-orange font-semibold">Indice Rapido</div>
+                    <nav class="space-y-1.5 text-xs sm:text-sm">
+                        <a href="#titolare" class="block py-1 text-studio-muted hover:text-studio-ink transition-colors">1. Titolare del Trattamento</a>
+                        <a href="#dati-raccolti" class="block py-1 text-studio-muted hover:text-studio-ink transition-colors">2. Dati Raccolti</a>
+                        <a href="#finalita" class="block py-1 text-studio-muted hover:text-studio-ink transition-colors">3. Finalità e Base Giuridica</a>
+                        <a href="#servizi-terzi" class="block py-1 text-studio-muted hover:text-studio-ink transition-colors">4. Servizi Terzi e Sicurezza</a>
+                        <a href="#conservazione" class="block py-1 text-studio-muted hover:text-studio-ink transition-colors">5. Tempi di Conservazione</a>
+                        <a href="#cookie-policy" class="block py-1 text-studio-orange hover:underline font-medium transition-colors">6. Cookie &amp; Storage Locale</a>
+                        <a href="#diritti" class="block py-1 text-studio-muted hover:text-studio-ink transition-colors">7. Diritti dell'Interessato</a>
+                    </nav>
+                </div>
+            </aside>
+
+            <!-- Sezioni legali dettagliate -->
+            <div class="lg:col-span-8 space-y-8 text-sm sm:text-[15px] text-studio-muted leading-relaxed">
+
+                <!-- 1. TITOLARE -->
+                <section id="titolare" class="scroll-mt-24 rounded-2xl bg-studio-paper border border-studio-line p-6 sm:p-7 space-y-3">
+                    <span class="font-mono text-[11px] uppercase tracking-wider text-studio-orange font-semibold">01 / Titolare</span>
+                    <h2 class="font-display text-xl sm:text-2xl font-bold text-studio-ink">Titolare del Trattamento</h2>
+                    <p>
+                        Il Titolare del trattamento dei dati personali raccolti tramite il sito <span class="font-mono text-studio-ink">https://lorenzorusso3d.it</span> e le relative pagine collegate è:
+                    </p>
+                    <div class="p-4 rounded-xl bg-studio-bg border border-studio-line font-mono text-xs sm:text-sm space-y-1.5 text-studio-ink">
+                        <div><strong>Lorenzo Russo — Lorenzo Russo 3D Lab</strong></div>
+                        <div class="text-studio-muted">Sede operativa / Area servita: <span class="text-studio-ink">Asti (AT), Piemonte — Italia</span></div>
+                        <div class="text-studio-muted">Email: <a href="mailto:m.lorenzorusso@gmail.com" class="text-studio-orange hover:underline">m.lorenzorusso@gmail.com</a></div>
+                        <div class="text-studio-muted">Telefono / WhatsApp: <a href="tel:+393393734653" class="text-studio-ink hover:text-studio-orange">+39 339 373 4653</a></div>
+                    </div>
+                </section>
+
+                <!-- 2. DATI RACCOLTI -->
+                <section id="dati-raccolti" class="scroll-mt-24 rounded-2xl bg-studio-paper border border-studio-line p-6 sm:p-7 space-y-4">
+                    <span class="font-mono text-[11px] uppercase tracking-wider text-studio-orange font-semibold">02 / Tipologia Dati</span>
+                    <h2 class="font-display text-xl sm:text-2xl font-bold text-studio-ink">Quali Dati Personali Raccogliamo</h2>
+                    <p>
+                        Il sito non prevede registrazioni obbligatorie per la navigazione. I dati personali sono trattati esclusivamente quando l'utente compila volontariamente un modulo o richiede l'attivazione del Pass Clienti:
+                    </p>
+                    <ul class="space-y-2.5 list-disc pl-5">
+                        <li>
+                            <strong class="text-studio-ink">Dati identificativi e di contatto:</strong> Nome e Cognome, eventuale nome dell'azienda o attività locale, numero di telefono/WhatsApp e indirizzo email inseriti nei moduli di preventivo (<span class="font-mono text-xs text-studio-ink">index.html</span>, <span class="font-mono text-xs text-studio-ink">aziende.html</span>, <span class="font-mono text-xs text-studio-ink">configuratore.html</span>).
+                        </li>
+                        <li>
+                            <strong class="text-studio-ink">Dati tecnici di progetto e file 3D:</strong> file <span class="font-mono text-xs text-studio-ink">.STL</span> caricati volontariamente nel preventivatore, specifiche di stampa (materiale, colore, infill, quantità), eventuali testi/loghi o link da programmare su chip NFC/QR e note libere. I file <span class="font-mono text-xs text-studio-ink">.STL</span> vengono analizzati localmente nel browser per la stima e trasmessi al laboratorio solo quando l'utente preme il pulsante di invio richiesta.
+                        </li>
+                        <li>
+                            <strong class="text-studio-ink">Dati del Pass Clienti Nominativo (<span class="font-mono text-xs text-studio-ink">card.html</span>):</strong> Nome e Cognome, stato lavorazione della stampa, conteggio timbri fedeltà, storico sintetico dei pezzi per la funzione "Ristampa 1-Clic" ed eventuale collegamento all'invito "Porta un Amico".
+                        </li>
+                        <li>
+                            <strong class="text-studio-ink">Dati tecnici di navigazione:</strong> l'infrastruttura di hosting (GitHub Pages) può trattare automaticamente log tecnici standard (es. indirizzo IP, tipo di browser, data/ora della richiesta) strettamente necessari al funzionamento sicuro del sito.
+                        </li>
+                    </ul>
+                </section>
+
+                <!-- 3. FINALITÀ E BASE GIURIDICA -->
+                <section id="finalita" class="scroll-mt-24 rounded-2xl bg-studio-paper border border-studio-line p-6 sm:p-7 space-y-4">
+                    <span class="font-mono text-[11px] uppercase tracking-wider text-studio-orange font-semibold">03 / Scopo del Trattamento</span>
+                    <h2 class="font-display text-xl sm:text-2xl font-bold text-studio-ink">Finalità e Base Giuridica (Art. 6 GDPR)</h2>
+                    <div class="space-y-3">
+                        <div class="p-4 rounded-xl bg-studio-bg border border-studio-line">
+                            <div class="font-semibold text-studio-ink">A. Preventivi, anteprime 3D ed esecuzione degli ordini</div>
+                            <p class="text-xs sm:text-sm text-studio-muted mt-1">
+                                Rispondere alle richieste di preventivo, verificare tecnicamente i file <span class="font-mono">.STL</span>, inviare l'Anteprima 3D Verificata, realizzare la stampa 3D e gestire consegna o spedizione.<br>
+                                <span class="font-mono text-[11px] text-studio-orange">Base giuridica: esecuzione di misure precontrattuali o di un contratto (Art. 6.1.b GDPR).</span>
+                            </p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-studio-bg border border-studio-line">
+                            <div class="font-semibold text-studio-ink">B. Gestione Pass Clienti, stato stampa live e programma fedeltà</div>
+                            <p class="text-xs sm:text-sm text-studio-muted mt-1">
+                                Erogare i vantaggi richiesti dall'utente sul proprio Pass personale (sconto -5%, raccolta 10 timbri, tracciamento stato stampa e archivio ristampe).<br>
+                                <span class="font-mono text-[11px] text-studio-orange">Base giuridica: richiesta esplicita dell'interessato / esecuzione del servizio (Art. 6.1.b GDPR).</span>
+                            </p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-studio-bg border border-studio-line">
+                            <div class="font-semibold text-studio-ink">C. Sicurezza informatica e obblighi di legge</div>
+                            <p class="text-xs sm:text-sm text-studio-muted mt-1">
+                                Prevenire abusi o accessi non autorizzati e adempiere a eventuali obblighi fiscali, contabili o normativi.<br>
+                                <span class="font-mono text-[11px] text-studio-orange">Base giuridica: obbligo legale e legittimo interesse del Titolare (Art. 6.1.c e 6.1.f GDPR).</span>
+                            </p>
+                        </div>
+                    </div>
+                    <p class="text-xs text-studio-muted">
+                        Il conferimento dei dati contrassegnati come obbligatori nei moduli è necessario per poterti ricontattare e formulare il preventivo: in loro assenza non sarà possibile elaborare la richiesta. I dati non vengono mai utilizzati per invio di newsletter spam né ceduti a terzi per scopi commerciali.
+                    </p>
+                </section>
+
+                <!-- 4. SERVIZI TERZI E SICUREZZA -->
+                <section id="servizi-terzi" class="scroll-mt-24 rounded-2xl bg-studio-paper border border-studio-line p-6 sm:p-7 space-y-4">
+                    <span class="font-mono text-[11px] uppercase tracking-wider text-studio-orange font-semibold">04 / Infrastruttura Tecnica</span>
+                    <h2 class="font-display text-xl sm:text-2xl font-bold text-studio-ink">Modalità di Trattamento e Fornitori Tecnici</h2>
+                    <p>
+                        I dati sono trattati con strumenti informatici protetti (connessione cifrata HTTPS e accesso amministrativo riservato mediante autenticazione). Per il solo funzionamento tecnico del sito ci avvaliamo dei seguenti fornitori:
+                    </p>
+                    <ul class="space-y-2.5 list-disc pl-5">
+                        <li>
+                            <strong class="text-studio-ink">GitHub Pages (GitHub, Inc.):</strong> servizio di hosting delle pagine statiche del sito web.
+                        </li>
+                        <li>
+                            <strong class="text-studio-ink">Google Firebase — Cloud Firestore &amp; Authentication (Google LLC):</strong> database cloud protetto da regole di sicurezza, utilizzato per ricevere in modo riservato gli ordini, i file <span class="font-mono text-xs">.STL</span> allegati e i dati del Pass Clienti. Gli ordini e i file inviati sono accessibili esclusivamente al Titolare autenticato.
+                        </li>
+                        <li>
+                            <strong class="text-studio-ink">FormSubmit (<span class="font-mono text-xs">formsubmit.co</span>):</strong> servizio tecnico utilizzato per recapitare via email al Titolare il riepilogo della richiesta inviata dal modulo e l'email automatica di conferma ricezione al cliente.
+                        </li>
+                        <li>
+                            <strong class="text-studio-ink">WhatsApp (Meta Platforms Ireland Ltd.):</strong> utilizzato solo se l'utente sceglie attivamente di cliccare i pulsanti WhatsApp per avviare una chat diretta dal proprio dispositivo.
+                        </li>
+                        <li>
+                            <strong class="text-studio-ink">Google Fonts e CDN tecnici (Tailwind, cdnjs):</strong> utilizzati esclusivamente per il caricamento dei caratteri tipografici e della libreria grafica 3D (Three.js).
+                        </li>
+                    </ul>
+                    <p class="text-xs text-studio-muted">
+                        Alcuni fornitori tecnologici (es. Google / GitHub) possono operare su server situati anche al di fuori dello Spazio Economico Europeo nel rispetto delle garanzie previste dal GDPR (es. EU-U.S. Data Privacy Framework e Clausole Contrattuali Standard).
+                    </p>
+                </section>
+
+                <!-- 5. CONSERVAZIONE -->
+                <section id="conservazione" class="scroll-mt-24 rounded-2xl bg-studio-paper border border-studio-line p-6 sm:p-7 space-y-3">
+                    <span class="font-mono text-[11px] uppercase tracking-wider text-studio-orange font-semibold">05 / Durata</span>
+                    <h2 class="font-display text-xl sm:text-2xl font-bold text-studio-ink">Tempi di Conservazione dei Dati</h2>
+                    <ul class="space-y-2 list-disc pl-5">
+                        <li>
+                            <strong class="text-studio-ink">Richieste di preventivo non confermate:</strong> conservate fino a un massimo di <strong class="text-studio-ink">12 mesi</strong>, salvo richiesta anticipata di cancellazione.
+                        </li>
+                        <li>
+                            <strong class="text-studio-ink">File 3D (.STL) e disegni CAD di ordini eseguiti:</strong> conservati per il tempo necessario all'esecuzione del lavoro e, se il cliente lo desidera per facilitare eventuali ristampe rapide, fino a richiesta di rimozione (comunque non oltre 24 mesi dall'ultimo ordine). I file rimangono di proprietà del cliente e non vengono mai condivisi né rivenduti a terzi.
+                        </li>
+                        <li>
+                            <strong class="text-studio-ink">Dati del Pass Clienti:</strong> conservati finché il Pass resta attivo o fino alla richiesta di chiusura/cancellazione da parte del titolare del Pass.
+                        </li>
+                        <li>
+                            <strong class="text-studio-ink">Eventuali dati fiscali/amministrativi:</strong> conservati secondo i termini di legge applicabili.
+                        </li>
+                    </ul>
+                </section>
+
+                <!-- 6. COOKIE POLICY -->
+                <section id="cookie-policy" class="scroll-mt-24 rounded-2xl bg-studio-paper border border-studio-orange/45 p-6 sm:p-7 space-y-4">
+                    <span class="font-mono text-[11px] uppercase tracking-wider text-studio-orange font-semibold">06 / Cookie Policy</span>
+                    <h2 class="font-display text-xl sm:text-2xl font-bold text-studio-ink">Cookie e Archiviazione Locale (LocalStorage)</h2>
+                    <p>
+                        Questo sito <strong class="text-studio-ink">non utilizza cookie di profilazione, cookie pubblicitari né strumenti di tracciamento analitico di terze parti</strong> (come Google Analytics, Meta Pixel o TikTok Pixel). Per questo motivo, in conformità alle Linee Guida del Garante per la Protezione dei Dati Personali, non è necessario mostrare un banner di consenso alla profilazione.
+                    </p>
+
+                    <div class="overflow-x-auto rounded-xl border border-studio-line">
+                        <table class="w-full text-left text-xs sm:text-sm">
+                            <thead class="bg-[#171A20] border-b border-studio-line font-mono text-[11px] uppercase text-studio-orange">
+                                <tr>
+                                    <th class="px-4 py-3">Strumento</th>
+                                    <th class="px-4 py-3">Tipologia</th>
+                                    <th class="px-4 py-3">Finalità</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-studio-line bg-studio-bg">
+                                <tr>
+                                    <td class="px-4 py-3 font-mono text-studio-ink">lr_last_pass_id</td>
+                                    <td class="px-4 py-3">LocalStorage tecnico</td>
+                                    <td class="px-4 py-3">Memorizza sul dispositivo dell'utente l'identificativo dell'ultimo Pass aperto su <span class="font-mono">card.html</span> per riaprirlo rapidamente (cancellabile in 1 clic con "Cambia Pass").</td>
+                                </tr>
+                                <tr>
+                                    <td class="px-4 py-3 font-mono text-studio-ink">Firebase Auth / Session</td>
+                                    <td class="px-4 py-3">Storage tecnico (solo Admin)</td>
+                                    <td class="px-4 py-3">Mantiene la sessione di accesso esclusivamente nell'area riservata del Titolare. Non viene utilizzato per profilare i visitatori.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <p class="text-xs text-studio-muted">
+                        Puoi in ogni momento visualizzare, bloccare o cancellare i dati di navigazione e il LocalStorage direttamente dalle impostazioni del tuo browser (Chrome, Safari, Firefox, Edge). Qualora in futuro venissero introdotti strumenti statistici o pubblicitari non tecnici, questa informativa verrà aggiornata e verrà attivato un apposito meccanismo di gestione del consenso.
+                    </p>
+                </section>
+
+                <!-- 7. DIRITTI DELL'INTERESSATO -->
+                <section id="diritti" class="scroll-mt-24 rounded-2xl bg-studio-paper border border-studio-line p-6 sm:p-7 space-y-4">
+                    <span class="font-mono text-[11px] uppercase tracking-wider text-studio-orange font-semibold">07 / I Tuoi Diritti</span>
+                    <h2 class="font-display text-xl sm:text-2xl font-bold text-studio-ink">Diritti dell'Interessato (Artt. 15–22 GDPR)</h2>
+                    <p>
+                        In qualsiasi momento hai diritto di chiedere al Titolare:
+                    </p>
+                    <ul class="space-y-1.5 list-disc pl-5">
+                        <li>l'<strong class="text-studio-ink">accesso</strong> ai dati personali che ti riguardano;</li>
+                        <li>la <strong class="text-studio-ink">rettifica</strong> o l'aggiornamento dei dati inesatti;</li>
+                        <li>la <strong class="text-studio-ink">cancellazione</strong> dei tuoi dati, del tuo Pass Clienti e dei file <span class="font-mono text-xs">.STL</span> inviati (diritto all'oblio);</li>
+                        <li>la <strong class="text-studio-ink">limitazione</strong> o l'<strong class="text-studio-ink">opposizione</strong> al trattamento nei casi previsti dalla legge;</li>
+                        <li>la <strong class="text-studio-ink">portabilità</strong> dei dati in formato leggibile.</li>
+                    </ul>
+                    <p>
+                        Hai inoltre il diritto di proporre reclamo all'Autorità di controllo competente (<strong class="text-studio-ink">Garante per la protezione dei dati personali</strong> — <a href="https://www.garanteprivacy.it" target="_blank" rel="noopener" class="text-studio-orange hover:underline">www.garanteprivacy.it</a>).
+                    </p>
+
+                    <div class="pt-2">
+                        <a href="mailto:m.lorenzorusso@gmail.com?subject=Richiesta%20Privacy%20%E2%80%94%20lorenzorusso3d.it" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-studio-orange hover:bg-[#ff8d29] text-black font-bold text-xs sm:text-sm transition-colors">
+                            <span>Scrivi per Esercitare i Tuoi Diritti (Email) →</span>
+                        </a>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- =========================================================
+         FOOTER
+    ========================================================== -->
+    <footer class="bg-studio-bg border-t border-studio-line py-8">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-studio-muted">
+            <div class="flex flex-wrap items-center justify-center sm:justify-start gap-x-3 gap-y-1">
+                <span class="font-display font-bold text-studio-ink tracking-wider">LORENZO RUSSO 3D LAB</span>
+                <span class="text-studio-line">|</span>
+                <span class="font-mono">Asti &amp; Spedizioni Italia</span>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-4 sm:gap-5 font-mono">
+                <a href="https://lorenzorusso3d.it/" class="hover:text-studio-orange transition-colors">Home</a>
+                <a href="https://lorenzorusso3d.it/aziende.html" class="hover:text-studio-orange transition-colors">Aziende B2B</a>
+                <a href="https://lorenzorusso3d.it/configuratore.html" class="hover:text-studio-orange transition-colors">Configuratore 3D</a>
+                <a href="https://lorenzorusso3d.it/card.html" class="hover:text-studio-orange transition-colors">Pass Clienti</a>
+                <span>© <span id="year-now">2026</span></span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        (function () {
+            const yr = document.getElementById('year-now');
+            if (yr) yr.textContent = String(new Date().getFullYear());
+        })();
+    </script>
+</body>
+</html>
